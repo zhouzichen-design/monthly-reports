@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>月度汇报档案 | 巴拉巴拉 AI 创意设计</title>
+<meta name="description" content="巴拉巴拉 AI 创意设计团队 2026 年月度工作汇报合集：巴拉智绘 Bala Canvas 与巴拉视界 Bala Vision 的建设进展与业务交付。">
+<style>
+  :root{
+    --paper:#f3f2ee;--paper-2:#ebeae5;--card:#f8f7f4;--ink:#111111;--ink-2:#3a3a38;--mute:#8a8984;--faint:#b9b8b2;--line:#d6d5cf;--line-strong:#111111;
+    --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
+    --num:"Helvetica Neue","Helvetica","Arial",sans-serif;
+    --pad:clamp(16px,4.2vw,56px);
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1360px;margin:0 auto;padding:0 max(var(--pad),env(safe-area-inset-left)) 0 max(var(--pad),env(safe-area-inset-right))}
+  .label{font-family:var(--num);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+
+  /* masthead */
+  .mast{border-bottom:1px solid var(--line-strong)}
+  .mast .wrap{height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .mark{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.18em;font-weight:600}
+  .mark i{width:9px;height:9px;background:var(--ink);border-radius:50%}
+  .mast .label{color:var(--ink-2)}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding:clamp(56px,9vw,120px) 0 clamp(40px,6vw,72px);position:relative}
+  .hero-l{grid-column:1/9;min-width:0}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6.4vw,92px);line-height:1.12;letter-spacing:.02em;margin:22px 0 0}
+  .hero h1 span{display:block;color:var(--mute)}
+  .hero p{font-size:14px;color:var(--ink-2);max-width:460px;margin:34px 0 0;line-height:2}
+  .hero-r{grid-column:10/13;display:flex;justify-content:flex-end;align-items:flex-start;gap:28px;min-width:0}
+  .count{text-align:right}
+  .count b{display:block;font-family:var(--num);font-weight:200;font-size:clamp(88px,11vw,168px);line-height:.82;letter-spacing:-.04em}
+  .count .label{display:block;margin-top:16px}
+  .vert{writing-mode:vertical-rl;font-family:var(--serif);font-size:15px;letter-spacing:.5em;color:var(--ink-2);border-left:1px solid var(--line);padding-left:14px;white-space:nowrap}
+
+  /* ruler / timeline */
+  .ruler{border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line);display:grid;grid-template-columns:120px repeat(9,1fr)}
+  .ruler .head{padding:14px 0;align-self:center}
+  .tick{position:relative;padding:22px 0 14px 10px;border-left:1px solid var(--line);font-family:var(--num);font-size:13px;color:var(--ink-2);transition:background .3s}
+  .tick:before{content:"";position:absolute;left:-1px;top:0;width:1px;height:12px;background:var(--ink)}
+  .tick small{display:block;font-size:10px;letter-spacing:.16em;color:var(--mute);margin-top:2px;font-family:var(--sans)}
+  .tick:hover{background:var(--paper-2)}
+
+  /* section heads */
+  .sec{padding:clamp(56px,7vw,96px) 0 0}
+  .sec-h{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:end;margin-bottom:28px}
+  .sec-h .label{grid-column:1/4}
+  .sec-h h2{grid-column:4/10;margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.6vw,34px);letter-spacing:.06em;line-height:1.3}
+  .sec-h p{grid-column:10/13;margin:0;font-size:12px;color:var(--mute);text-align:right}
+
+  /* grid of issues */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-strong);border-left:1px solid var(--line)}
+  .card{position:relative;display:flex;flex-direction:column;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 22px 24px;background:transparent;transition:background .45s ease;min-width:0}
+  .card:hover{background:var(--card)}
+  .card .meta{display:flex;justify-content:space-between;align-items:baseline}
+  .card .no{font-family:var(--num);font-size:11px;letter-spacing:.18em;color:var(--ink)}
+  .card .mo{display:flex;align-items:flex-end;gap:6px;margin:26px 0 22px}
+  .card .mo b{font-family:var(--num);font-weight:200;font-size:76px;line-height:.78;letter-spacing:-.04em}
+  .card .mo em{font-style:normal;font-family:var(--serif);font-size:15px;color:var(--ink-2);padding-bottom:2px}
+  .card .mo .range{font-size:58px}
+  .thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--paper-2);border:1px solid var(--line)}
+  .thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;filter:grayscale(1) contrast(1.04) brightness(1.02);transform:scale(1.001);transition:filter .7s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .card:hover .thumb img,.card:focus-visible .thumb img{filter:grayscale(0);transform:scale(1.035)}
+  .card h3{font-family:var(--serif);font-weight:400;font-size:18px;line-height:1.5;letter-spacing:.03em;margin:20px 0 10px}
+  .card .tags{font-size:12px;color:var(--mute);line-height:1.9;margin:0}
+  .card .go{margin-top:auto;padding-top:22px;display:flex;justify-content:space-between;align-items:center;font-family:var(--num);font-size:10.5px;letter-spacing:.22em;color:var(--ink)}
+  .card .go i{display:block;width:28px;height:1px;background:var(--ink);position:relative;transition:width .45s ease}
+  .card .go i:after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid var(--ink);border-right:1px solid var(--ink);transform:rotate(45deg)}
+  .card:hover .go i{width:52px}
+  .card.feature{grid-column:span 2;grid-row:span 2;padding:28px 28px 30px}
+  .card.feature .mo{margin:34px 0 28px}
+  .card.feature .mo b{font-size:clamp(120px,13vw,188px)}
+  .card.feature .mo em{font-size:20px;padding-bottom:8px}
+  .card.feature h3{font-size:clamp(24px,2.4vw,32px);margin-top:26px}
+  .card.feature .lede{font-size:13.5px;color:var(--ink-2);max-width:560px;margin:0 0 6px;line-height:1.95}
+  .new{display:inline-block;font-family:var(--num);font-size:10px;letter-spacing:.2em;border:1px solid var(--ink);padding:3px 8px 2px;margin-left:10px;vertical-align:2px}
+  .colophon{background:var(--ink);color:#f3f2ee;justify-content:space-between}
+  .colophon:hover{background:#1b1b1a}
+  .colophon .label{color:#8f8e89}
+  .colophon p{font-family:var(--serif);font-size:14px;line-height:2.05;margin:24px 0 0;color:#dcdbd5}
+  .colophon .seal{font-family:var(--num);font-weight:200;font-size:46px;line-height:1;letter-spacing:-.02em;margin-top:28px}
+  .colophon .seal small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:#8f8e89;margin-top:10px;font-weight:400}
+
+  /* index list */
+  .index{border-top:1px solid var(--line-strong)}
+  .row{display:grid;grid-template-columns:90px 120px minmax(0,1.3fr) minmax(0,1fr) 40px;gap:24px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line);transition:padding .35s ease,background .35s}
+  .row:hover{background:var(--paper-2);padding-left:12px;padding-right:12px}
+  .row .n{font-family:var(--num);font-size:12px;letter-spacing:.14em;color:var(--mute)}
+  .row .d{font-family:var(--num);font-size:14px}
+  .row .t{font-family:var(--serif);font-size:17px;letter-spacing:.03em}
+  .row .k{font-size:12px;color:var(--mute)}
+  .row .a{text-align:right;font-family:var(--num)}
+
+  .foot{margin-top:clamp(64px,8vw,120px);border-top:1px solid var(--line-strong)}
+  .foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:18px;padding-bottom:max(36px,env(safe-area-inset-bottom))}
+
+  @media (max-width:1080px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .card.feature{grid-row:span 1}
+    .hero-l{grid-column:1/13}
+    .hero-r{grid-column:1/13;justify-content:space-between;margin-top:48px;align-items:flex-end}
+    .count{text-align:left}
+    .sec-h .label{grid-column:1/13;margin-bottom:10px}.sec-h h2{grid-column:1/13}.sec-h p{grid-column:1/13;text-align:left;margin-top:8px}
+    .row{grid-template-columns:70px 100px minmax(0,1fr) 30px}.row .k{display:none}
+  }
+  @media (max-width:640px){
+    .mast .label{display:none}
+    .grid{grid-template-columns:1fr}
+    .card.feature{grid-column:span 1}
+    .card .mo b{font-size:64px}
+    .ruler{grid-template-columns:repeat(9,1fr)}.ruler .head{display:none}
+    .tick{padding:16px 0 10px 5px;font-size:11px}.tick small{display:none}
+    .vert{font-size:13px;letter-spacing:.4em}
+    .row{grid-template-columns:52px minmax(0,1fr) 20px;gap:12px}.row .d{display:none}.row .t{font-size:15px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap"><a class="mark" href="#top"><i aria-hidden="true"></i>BALABALA&nbsp;/&nbsp;AI 创意设计</a><span class="label">Monthly Report Archive · 2026</span></div></header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <div class="hero-l">
+      <div class="label">Archive — 2026.03 / 2026.11</div>
+      <h1>AI 创新与应用<span>月度汇报档案</span></h1>
+      <p>巴拉巴拉 AI 创意设计团队的月度工作记录。从巴拉智绘立项、上线，到巴拉视界开启内测，每一期记录一个阶段的建设进展与业务交付。</p>
+    </div>
+    <div class="hero-r">
+      <div class="count"><b>08</b><span class="label">Issues</span></div>
+      <div class="vert" aria-hidden="true">月度汇报 · 二〇二六</div>
+    </div>
+  </section>
+
+  <nav class="ruler" aria-label="按月份跳转">
+    <div class="head label">Timeline</div>
+    <a class="tick" href="/april-report/">03<small>双月</small></a>
+    <a class="tick" href="/april-report/">04<small>双月</small></a>
+    <a class="tick" href="/may-report/">05<small>MAY</small></a>
+    <a class="tick" href="/june-report/">06<small>JUN</small></a>
+    <a class="tick" href="/july-report/">07<small>JUL</small></a>
+    <a class="tick" href="/august-report/">08<small>AUG</small></a>
+    <a class="tick" href="/september-report/">09<small>SEP</small></a>
+    <a class="tick" href="/october-report/">10<small>OCT</small></a>
+    <a class="tick" href="/november-report/">11<small>NOV</small></a>
+  </nav>
+
+  <section class="sec" id="issues">
+    <div class="sec-h"><div class="label">01 — Issues</div><h2>全部期刊</h2><p>按时间倒序 · 点击进入完整汇报</p></div>
+    <div class="grid">
+      <a class="card feature" href="/november-report/">
+        <div class="meta"><span class="no">No.08<span class="new">LATEST</span></span><span class="label">2026.11</span></div>
+        <div class="mo"><b>11</b><em>月</em></div>
+        <div class="thumb"><img src="assets/covers/november.jpg" alt="11 月汇报封面" loading="eager"></div>
+        <h3>从一张脸，到一组服装大片。</h3>
+        <p class="lede">巴拉视界上线捏脸系统、导演台与服装大片专项，开启 6 人内测；巴拉智绘升级转矢量 2.0，接入 GPT Image 2.6 双模型；支持 27 秋冬面料策略与订货会换装专项。</p>
+        <p class="tags">巴拉视界内测 / 捏脸系统 / 导演台 / 27AW 面料策略</p>
+        <div class="go"><span>READ REPORT</span><i></i></div>
+      </a>
+      <a class="card" href="/october-report/">
+        <div class="meta"><span class="no">No.07</span><span class="label">2026.10</span></div>
+        <div class="mo"><b>10</b><em>月</em></div>
+        <div class="thumb"><img src="assets/covers/october.jpg" alt="10 月汇报封面" loading="lazy"></div>
+        <h3>从一张画布，到一条视觉产线。</h3>
+        <p class="tags">覆盖率 92.6% / 巴拉视界基础搭建 / 智能出制单</p>
+        <div class="go"><span>READ</span><i></i></div>
+      </a>
+      <a class="card" href="/september-report/">
+        <div class="meta"><span class="no">No.06</span><span class="label">2026.09</span></div>
+        <div class="mo"><b>09</b><em>月</em></div>
+        <div class="thumb"><img src="assets/covers/september.jpg" alt="9 月汇报封面" loading="lazy"></div>
+        <h3>把 AI 从工具推进成业务能力。</h3>
+        <p class="tags">全员培训 / 内裤专项一期 / 3D 打印样品</p>
+        <div class="go"><span>READ</span><i></i></div>
+      </a>
+      <a class="card" href="/august-report/">
+        <div class="meta"><span class="no">No.05</span><span class="label">2026.08</span></div>
+        <div class="mo"><b>08</b><em>月</em></div>
+        <div class="thumb"><img src="assets/covers/august.jpg" alt="8 月汇报封面" loading="lazy"></div>
+        <h3>把灵感放到画布上。</h3>
+        <p class="tags">巴拉智绘进入日常 / 模特建模 / 竖屏视频适配</p>
+        <div class="go"><span>READ</span><i></i></div>
+      </a>
+      <a class="card" href="/july-report/">
+        <div class="meta"><span class="no">No.04</span><span class="label">2026.07</span></div>
+        <div class="mo"><b>07</b><em>月</em></div>
+        <div class="thumb"><img src="assets/covers/july.jpg" alt="7 月汇报封面" loading="lazy"></div>
+        <h3>巴拉智绘上线冲刺，巴拉视界筹备启动。</h3>
+        <p class="tags">完成度 90%+ / Bala Buddies / M-Box 潮玩</p>
+        <div class="go"><span>READ</span><i></i></div>
+      </a>
+      <a class="card" href="/june-report/">
+        <div class="meta"><span class="no">No.03</span><span class="label">2026.06</span></div>
+        <div class="mo"><b>06</b><em>月</em></div>
+        <div class="thumb"><img src="assets/covers/june.jpg" alt="6 月汇报封面" loading="lazy"></div>
+        <h3>系统部署闭环，跨产品线快反赋能。</h3>
+        <p class="tags">专属 AI 素材库 / AI 陈列模拟 / 女童 10D 快反</p>
+        <div class="go"><span>READ</span><i></i></div>
+      </a>
+      <a class="card" href="/may-report/">
+        <div class="meta"><span class="no">No.02</span><span class="label">2026.05</span></div>
+        <div class="mo"><b>05</b><em>月</em></div>
+        <div class="thumb"><img src="assets/covers/may.jpg" alt="5 月汇报封面" loading="lazy"></div>
+        <h3>系统基建落地，互动全栈开发。</h3>
+        <p class="tags">巴拉智绘 Agent / PS 批量抠图插件 / IP 画册</p>
+        <div class="go"><span>READ</span><i></i></div>
+      </a>
+      <a class="card" href="/april-report/">
+        <div class="meta"><span class="no">No.01</span><span class="label">2026.03—04</span></div>
+        <div class="mo"><b class="range">03—04</b><em>月</em></div>
+        <div class="thumb"><img src="assets/covers/april.jpg" alt="3-4 月汇报封面" loading="lazy"></div>
+        <h3>巴拉智绘立项，订货会虚拟换装。</h3>
+        <p class="tags">系统立项 / 426 订货会 3 天换装 / 3D 模拟</p>
+        <div class="go"><span>READ</span><i></i></div>
+      </a>
+      <div class="card colophon">
+        <div>
+          <div class="label">Colophon</div>
+          <p>本档案收录 2026 年度月度工作汇报。记录对象为巴拉智绘 Bala Canvas 与巴拉视界 Bala Vision 两个 AI 平台，以及它们所服务的设计、商品与企划业务。</p>
+        </div>
+        <div class="seal">2026<small>BALABALA · AI CREATIVE DESIGN</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="index">
+    <div class="sec-h"><div class="label">02 — Index</div><h2>目录</h2><p>共 8 期</p></div>
+    <div class="index">
+      <a class="row" href="/november-report/"><span class="n">No.08</span><span class="d">2026.11</span><span class="t">从一张脸，到一组服装大片。</span><span class="k">巴拉视界内测 · 面料策略 · 供应商寻源</span><span class="a">→</span></a>
+      <a class="row" href="/october-report/"><span class="n">No.07</span><span class="d">2026.10</span><span class="t">从一张画布，到一条视觉产线。</span><span class="k">专项闭环 · 模型升级 · 巴拉视界搭建</span><span class="a">→</span></a>
+      <a class="row" href="/september-report/"><span class="n">No.06</span><span class="d">2026.09</span><span class="t">把 AI 从工具推进成业务能力。</span><span class="k">培训 · 规模化使用 · 实体样品验证</span><span class="a">→</span></a>
+      <a class="row" href="/august-report/"><span class="n">No.05</span><span class="d">2026.08</span><span class="t">把灵感放到画布上。</span><span class="k">设计师工作流 · 模特建模 · 终端内容</span><span class="a">→</span></a>
+      <a class="row" href="/july-report/"><span class="n">No.04</span><span class="d">2026.07</span><span class="t">巴拉智绘上线冲刺，巴拉视界筹备启动。</span><span class="k">上线冲刺 · 商品视觉 · 画册资产</span><span class="a">→</span></a>
+      <a class="row" href="/june-report/"><span class="n">No.03</span><span class="d">2026.06</span><span class="t">系统部署闭环，跨产品线快反赋能。</span><span class="k">素材库 · 陈列模拟 · 视听矩阵</span><span class="a">→</span></a>
+      <a class="row" href="/may-report/"><span class="n">No.02</span><span class="d">2026.05</span><span class="t">系统基建落地，互动全栈开发。</span><span class="k">Agent 推进 · 效率插件 · 视觉资产</span><span class="a">→</span></a>
+      <a class="row" href="/april-report/"><span class="n">No.01</span><span class="d">2026.03—04</span><span class="t">巴拉智绘立项，订货会虚拟换装。</span><span class="k">平台立项 · 虚拟换装 · 互动营销</span><span class="a">→</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap"><span class="label">BALABALA / AI Creative Design</span><span class="label">Monthly Report Archive · 2026</span></div></footer>
+</body>
+</html>
