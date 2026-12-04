@@ -43,7 +43,7 @@
   .m-bars:before,.m-bars:after{content:"";display:block;height:28%;background:var(--c)}
   .m-square{}
   .m-diamond{transform:scale(.72) rotate(45deg)}
-  .m-half{border-radius:999px 999px 0 0;height:50%!important;align-self:flex-end}
+  .m-half{border-radius:999px 999px 0 0}
   .m-ring{background:none;border:solid var(--c);border-width:clamp(5px,.9vw,9px);border-radius:50%}
   .m-tri{clip-path:polygon(50% 4%,100% 96%,0 96%)}
   .m-quarter{border-radius:100% 0 0 0}
@@ -67,10 +67,10 @@
   .hero-stat span{padding-bottom:4px}
   .hero-r{grid-column:7/13;display:flex;gap:22px;align-items:stretch;min-width:0}
   .chart{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;min-width:0}
-  .tile{position:relative;aspect-ratio:1;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;padding:22%;overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .tile{position:relative;aspect-ratio:1;background:var(--c);color:#fff;overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
   .tile:hover{transform:translateY(-4px)}
-  .tile .m{width:100%;height:100%;--c:var(--paper)}
-  .tile .m-ring{border-color:var(--paper)}
+  .tile .m{position:absolute;inset:22%;--c:var(--paper)}
+  .tile .m-half{inset-block-start:50%}
   .tile .t-no{position:absolute;left:9px;top:8px;font-family:var(--num);font-size:11px;letter-spacing:.08em;opacity:.95}
   .tile .t-name{position:absolute;right:9px;bottom:7px;font-family:var(--serif);font-size:12px;letter-spacing:.2em;opacity:.95}
   .vert{writing-mode:vertical-rl;font-family:var(--serif);font-size:15px;letter-spacing:.5em;color:var(--ink-2);border-left:1px solid var(--line);padding-left:14px;white-space:nowrap}
@@ -105,7 +105,7 @@
   .card .mo em{font-style:normal;font-family:var(--serif);font-size:15px;color:var(--ink-2);padding-bottom:2px}
   .card .mo .range{font-size:56px}
   .card .mo .m{width:40px;height:40px;margin-left:auto;align-self:center}
-  .card .mo .m-half{height:20px!important;align-self:flex-end}
+  .card .mo .m-half{height:20px;align-self:flex-end}
   .thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--paper-2);border:1px solid var(--line)}
   .thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;transform:scale(1.001);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
   .card:hover .thumb img,.card:focus-visible .thumb img{transform:scale(1.035)}
