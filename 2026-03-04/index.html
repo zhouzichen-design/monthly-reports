@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3-4月 AI创新与应用双月汇总汇报 - 巴拉巴拉创意中心</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background-color: #f4f7fa;
+            color: #334155;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 1);
+            box-shadow: 0 10px 40px -10px rgba(148, 163, 184, 0.2);
+            transition: all 0.3s ease;
+            border-radius: 2rem;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #0ea5e9, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            color: #1e293b;
+        }
+
+        .section-title i {
+            margin-right: 1rem;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, #0ea5e9, #6366f1);
+            border-radius: 1.2rem;
+            color: white;
+            box-shadow: 0 5px 20px rgba(99, 102, 241, 0.3);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            background: #eef2ff;
+            border-radius: 0.7rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #4f46e5;
+            margin-bottom: 1.2rem;
+            border: 1px solid #e0e7ff;
+        }
+
+        /* 叠放容器：4月排版风格 */
+        .massive-stack {
+            position: relative;
+            height: 800px;
+            background: #fcfdfe;
+            border-radius: 1.5rem;
+            border: 1px dashed #cbd5e1;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+        .stack-item {
+            position: absolute;
+            border: 4px solid white;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+            border-radius: 12px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            background: #fff;
+        }
+        .stack-item:hover {
+            transform: scale(1.15) rotate(0deg) !important;
+            z-index: 500 !important;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+        }
+
+        /* Swiper 科技感滑动 */
+        .tech-swiper { width: 100%; padding: 20px 0; overflow: hidden; }
+        .tech-swiper .swiper-slide {
+            transition: 0.4s ease;
+            opacity: 0.4;
+            transform: scale(0.85);
+            border-radius: 1.2rem;
+            overflow: hidden;
+            width: 320px;
+            aspect-ratio: 3/4;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+        }
+        /* 亮起选中的图片 */
+        .tech-swiper .swiper-slide-active {
+            opacity: 1 !important;
+            transform: scale(1) !important;
+            box-shadow: 0 15px 40px rgba(14, 165, 233, 0.25);
+            border-color: #0ea5e9;
+            z-index: 10;
+        }
+
+        video {
+            border-radius: 2rem;
+            background: #000;
+            width: 100%;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.12);
+            margin-bottom: 2rem;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .img-full {
+            width: 100%;
+            border-radius: 1.5rem;
+            margin-bottom: 2rem;
+            object-fit: cover;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body class="py-12 px-4 sm:px-6">
+
+<div class="max-w-5xl mx-auto space-y-10">
+    <!-- Header -->
+    <header class="glass-card flex flex-col md:flex-row justify-between items-start md:items-center">
+        <div>
+            <h1 class="text-3xl md:text-4xl font-black tracking-tight mb-2 text-gradient">3-4月 AI创新与应用汇总汇报</h1>
+            <p class="text-slate-500 font-medium">涵盖平台建设、视觉赋能、快反项目及互动营销全链路成果</p>
+        </div>
+        <div class="mt-6 md:mt-0 px-6 py-3 bg-blue-50 text-blue-600 rounded-2xl font-bold border border-blue-100 flex items-center shadow-sm">
+            <i class="fa-solid fa-layer-group mr-2"></i> 巴拉巴拉AI创意设计团队
+        </div>
+    </header>
+
+    <!-- 一、品牌基建 -->
+    <div class="glass-card">
+        <div class="section-title">
+            <i class="fas fa-microchip"></i>
+            <span>一、 核心基建：巴拉智绘系统立项与视觉成果</span>
+        </div>
+        <div class="space-y-8">
+            <div class="flex flex-wrap gap-2">
+                <div class="tag">系统建设中</div>
+                <div class="tag">品牌视觉初见</div>
+            </div>
+            
+            <p class="text-slate-600 leading-relaxed text-lg">
+                AI 辅助服装设计与资产聚合平台<strong>「巴拉智绘」</strong>已正式立项并进入全面建设阶段。该平台旨在重塑服装设计流程，实现从“灵感线稿”到“成衣效果”的高效转化。目前，系统的底层架构建设与初期品牌视觉标识（Logo）设计已取得阶段性成果，正处于稳步迭代中。
+            </p>
+
+            <div class="space-y-12 mt-12">
+                <div>
+                    <div class="tag bg-indigo-50 text-indigo-600 border-indigo-100">巴拉智绘系统界面预览</div>
+                    <img src="zhihui_demo.png" class="img-full border" alt="智绘系统界面预览" onerror="this.style.display='none'">
+                </div>
+
+                <div class="space-y-6">
+                    <div class="tag bg-indigo-50 text-indigo-600 border-indigo-100">品牌视觉规范</div>
+                    <div class="flex flex-col gap-6">
+                        <img src="logo_1.png" class="rounded-2xl shadow-md border w-full h-auto object-cover" alt="Logo 规范 1" onerror="this.style.display='none'">
+                        <img src="logo_2.png" class="rounded-2xl shadow-md border w-full h-auto object-cover" alt="Logo 规范 2" onerror="this.style.display='none'">
+                        <img src="logo_3.png" class="rounded-2xl shadow-md border w-full h-auto object-cover" alt="Logo 规范 3" onerror="this.style.display='none'">
+                        <img src="logo_4.png" class="rounded-2xl shadow-md border w-full h-auto object-cover" alt="Logo 规范 4" onerror="this.style.display='none'">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 二、效率革命 -->
+    <div class="glass-card">
+        <div class="section-title">
+            <i class="fas fa-bolt"></i>
+            <span>二、 效率标杆：426 订货会虚拟换装</span>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-10">
+            <div class="bg-indigo-50/50 p-6 rounded-3xl text-center border border-indigo-100">
+                <div class="text-xs text-indigo-400 font-bold uppercase mb-1">制作周期</div>
+                <div class="text-3xl font-black text-indigo-900">3 Days</div>
+            </div>
+            <div class="bg-indigo-50/50 p-6 rounded-3xl text-center border border-indigo-100">
+                <div class="text-xs text-indigo-400 font-bold uppercase mb-1">AI 换装 Look</div>
+                <div class="text-3xl font-black text-indigo-900">334 Pcs</div>
+            </div>
+            <div class="bg-indigo-50/50 p-6 rounded-3xl text-center border border-indigo-100">
+                <div class="text-xs text-indigo-400 font-bold uppercase mb-1">单产品图</div>
+                <div class="text-3xl font-black text-indigo-900">190 Pcs</div>
+            </div>
+            <div class="bg-indigo-50/50 p-6 rounded-3xl text-center border border-indigo-100">
+                <div class="text-xs text-indigo-400 font-bold uppercase mb-1">资产总额</div>
+                <div class="text-3xl font-black text-indigo-900">500+</div>
+            </div>
+        </div>
+        <div class="tag"># 虚拟Look资产海量散落展示</div>
+        <div class="massive-stack" id="fairStack" style="height: 800px;"></div>
+    </div>
+
+    <!-- 三、业务赋能 -->
+    <div class="glass-card">
+        <div class="section-title">
+            <i class="fas fa-cube"></i>
+            <span>三、 业务赋能：3D模拟与动态视觉产出</span>
+        </div>
+        
+        <!-- 用品组视频 -->
+        <div class="mb-16">
+            <div class="tag">用品组：全周期动态视频展示</div>
+            <div class="space-y-10">
+                <div class="group">
+                    <p class="text-xs text-slate-400 font-bold mb-3 ml-2 tracking-wider">01. 3月产出：首支帽子动态展示</p>
+                    <video autoplay loop muted playsinline><source src="accessories_hat.mp4" type="video/mp4"></video>
+                </div>
+                <div class="group">
+                    <p class="text-xs text-slate-400 font-bold mb-3 ml-2 tracking-wider">02. 4月补强：用品视频 01</p>
+                    <video controls><source src="supplies_video_1.mp4" type="video/mp4"></video>
+                </div>
+                <div class="group">
+                    <p class="text-xs text-slate-400 font-bold mb-3 ml-2 tracking-wider">03. 4月补强：用品视频 02</p>
+                    <video controls><source src="supplies_video_2.mp4" type="video/mp4"></video>
+                </div>
+            </div>
+        </div>
+
+        <hr class="my-16 border-slate-100">
+
+        <!-- 3D 轮播 (Ghost & Home) -->
+        <div class="space-y-20 mb-20">
+            <div>
+                <div class="tag">Ghost Model 3D 试拍库</div>
+                <div class="swiper tech-swiper ghost-swiper">
+                    <div class="swiper-wrapper" id="ghostWrapper"></div>
+                </div>
+                <p class="text-center text-[11px] text-slate-400 mt-4"><i class="fas fa-arrows-left-right mr-2"></i>左右滑动查看素材资产库</p>
+            </div>
+            
+            <div>
+                <div class="tag">Home线：袜子物理模拟打样</div>
+                <div class="swiper tech-swiper home-swiper">
+                    <div class="swiper-wrapper" id="homeWrapper"></div>
+                </div>
+                <p class="text-center text-[11px] text-slate-400 mt-4"><i class="fas fa-arrows-left-right mr-2"></i>左右滑动查看模拟资产库</p>
+            </div>
+        </div>
+
+        <hr class="my-16 border-slate-100">
+
+        <!-- 女童快反 -->
+        <div class="mb-16">
+            <div class="tag">业务补强：女童 6D 快反项目专栏</div>
+            <div class="space-y-16">
+                <div>
+                    <p class="text-xs text-slate-400 font-bold mb-4 ml-2 tracking-wider">主视觉海报</p>
+                    <img src="girls_poster.png" class="w-full rounded-[2.5rem] shadow-2xl border-8 border-white" alt="Poster" onerror="this.style.display='none'">
+                </div>
+
+                <div>
+                    <p class="text-xs text-slate-400 font-bold mb-4 ml-2 tracking-wider">系列 Look 铺开展示</p>
+                    <div class="grid grid-cols-4 gap-4">
+                        <script>
+                            for(let i=1; i<=8; i++) {
+                                document.write(`<img src="girls_look_${i}.png" class="w-full rounded-2xl shadow-lg aspect-[9/16] object-cover" onerror="this.style.display='none'">`);
+                            }
+                        </script>
+                    </div>
+                </div>
+
+                <div>
+                    <p class="text-xs text-slate-400 font-bold mb-4 ml-2 tracking-wider">单款单品规整展示 (3行平铺)</p>
+                    <div class="grid grid-cols-4 gap-4 bg-pink-50/50 p-8 rounded-[3rem] border border-pink-100">
+                        <script>
+                            for(let i=1; i<=11; i++) {
+                                document.write(`<img src="girls_prod_${i}.jpeg" class="w-full rounded-2xl shadow-md aspect-square object-cover bg-white p-2" onerror="this.style.display='none'">`);
+                            }
+                        </script>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 面料专项 -->
+        <div class="bg-slate-50 rounded-[3.5rem] p-12 flex flex-col items-center gap-10 text-center border border-slate-200">
+            <div class="space-y-6">
+                <div class="tag bg-indigo-50 text-indigo-600 border-indigo-100 mb-0">面料专项：软软牛仔</div>
+                <h4 class="text-4xl font-bold text-slate-800 tracking-tight">高精度材质动态渲染</h4>
+                <p class="text-slate-500 text-lg leading-relaxed max-w-2xl mx-auto">
+                    专为社媒定制的竖屏短视频。通过AI模拟真实面料下垂感与折痕，精准传达材质的亲肤质感，有效降低打样沟通成本。
+                </p>
+            </div>
+            <div class="max-w-[300px] w-full shadow-2xl rounded-[2.5rem] overflow-hidden border-8 border-white bg-black aspect-[9/16]">
+                <video autoplay loop muted playsinline class="w-full h-full object-cover">
+                    <source src="soft_denim.mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+    </div>
+
+    <!-- 四、交互 -->
+    <div class="glass-card">
+        <div class="section-title">
+            <i class="fas fa-gamepad"></i>
+            <span>四、 数字化交互：小游戏升级与快闪地图</span>
+        </div>
+        
+        <div class="space-y-24">
+            <!-- 小游戏：调整为两行五列展示 -->
+            <div class="space-y-10">
+                <div>
+                    <div class="tag">微信小游戏 UI 全新升级</div>
+                    <p class="text-slate-600 text-lg leading-relaxed mb-6">
+                        配合全新 Logo 体系完成 UI 全面翻新。预计于 <span class="text-indigo-600 font-bold underline decoration-indigo-200 decoration-4">5.25 温州线下活动</span> 正式发布上线。
+                    </p>
+                </div>
+                <!-- 改为 grid-cols-5 确保两行展示 -->
+                <div class="grid grid-cols-5 gap-3 mb-10">
+                    <script>
+                        for(let i=1; i<=10; i++) {
+                            document.write(`<img src="game_ui_${i}.png" class="rounded-xl shadow-md hover:scale-110 transition-transform duration-300 w-full" onerror="this.style.display='none'">`);
+                        }
+                    </script>
+                </div>
+                <div class="text-center pt-6">
+                    <p class="text-xs text-slate-400 font-bold mb-4 uppercase tracking-widest">线下展示效果：立牌示意图</p>
+                    <img src="game_standee.jpeg" class="max-w-md w-full rounded-[2rem] mx-auto shadow-2xl" alt="Standee" onerror="this.style.display='none'">
+                </div>
+            </div>
+            
+            <hr class="border-slate-100">
+
+            <!-- 滨江地图 -->
+            <div class="space-y-10">
+                <div>
+                    <div class="tag">滨江快闪店交互地图</div>
+                    <p class="text-slate-600 text-lg leading-relaxed">
+                        为线下快闪店定制的线上导览工具。支持全景长图浏览，结合 AI 设计元素，为用户提供沉浸式导览体验。
+                    </p>
+                </div>
+                <div class="relative w-full max-w-4xl mx-auto rounded-[4rem] overflow-hidden shadow-2xl border-4 border-slate-900 bg-slate-800">
+                    <img src="phone.png" class="relative z-20 w-full h-auto pointer-events-none" alt="Phone Frame">
+                    <div class="absolute inset-0 z-10 overflow-x-auto overflow-y-hidden no-scrollbar flex items-center">
+                        <img src="binjiang_map.png" style="height: 1060px; max-height: 98.7%;" class="w-auto max-w-none block" alt="Map">
+                    </div>
+                </div>
+                <p class="text-center text-slate-400 font-medium"><i class="fas fa-arrows-left-right mr-3"></i>左右滑动手机内部区域浏览长图内容</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 五、平面设计 -->
+    <div class="glass-card">
+        <div class="section-title">
+            <i class="fas fa-pen-nib"></i>
+            <span>五、 其他辅助：全系列工服平面设计</span>
+        </div>
+        <div class="space-y-8">
+            <script>
+                for(let i=1; i<=6; i++) {
+                    document.write(`<img src="uniform_${i}.png" class="img-full border shadow-md" onerror="this.style.display='none'">`);
+                }
+            </script>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center text-slate-400 text-xs py-12">
+        <div class="flex justify-center gap-4 mb-6">
+            <div class="w-16 h-[1px] bg-slate-300 self-center"></div>
+            <span class="tracking-[0.4em] font-bold">AI CREATIVE DESIGN CENTER</span>
+            <div class="w-16 h-[1px] bg-slate-300 self-center"></div>
+        </div>
+        © 2026 巴拉创意中心 · 3-4月 AI 创新成果双月汇总汇报 · 内部绝密
+    </footer>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+    // 渲染订货会堆叠
+    function renderMassiveStack(containerId, fileArray, config = {}) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        const width = config.width || 200;
+        const containerHeight = container.offsetHeight;
+
+        fileArray.forEach((file, index) => {
+            const img = document.createElement('img');
+            img.src = file;
+            img.className = 'stack-item';
+            img.style.width = width + 'px';
+            
+            const left = 2 + (Math.random() * 78);
+            const top = 10 + (Math.random() * (containerHeight - 350));
+            const rotate = (Math.random() * 40) - 20;
+
+            img.style.left = left + '%';
+            img.style.top = top + 'px';
+            img.style.transform = `rotate(${rotate}deg)`;
+            img.style.zIndex = index;
+            
+            img.onerror = function() { this.remove(); };
+            container.appendChild(img);
+        });
+    }
+
+    const fairFiles = Array.from({length: 44}, (_, i) => `fair_look_${i+1}.png`);
+    renderMassiveStack('fairStack', fairFiles, { width: 190 });
+
+    // Ghost Model: 脚本尝试加载190张，自动剔除不存在的
+    const ghostW = document.getElementById('ghostWrapper');
+    for(let i=1; i<=190; i++) {
+        ghostW.innerHTML += `
+            <div class="swiper-slide">
+                <img src="ghost_model_${i}.png" class="w-full h-full object-cover" 
+                     onerror="this.closest('.swiper-slide').remove()">
+            </div>`;
+    }
+
+    // Home Line: 物理模拟打样
+    const homeW = document.getElementById('homeWrapper');
+    for(let i=1; i<=25; i++) {
+        homeW.innerHTML += `
+            <div class="swiper-slide">
+                <img src="home_sim_${i}.png" class="w-full h-full object-cover" 
+                     onerror="this.closest('.swiper-slide').remove()">
+            </div>`;
+    }
+
+    // 初始化 Swiper 
+    // 核心：设置 watchSlidesProgress 以确保 activeSlideClass 正确触发
+    const swiperOptions = {
+        slidesPerView: 'auto',
+        centeredSlides: true,
+        spaceBetween: 20,
+        observer: true,
+        observeParents: true,
+        watchSlidesProgress: true,
+        slideToClickedSlide: true,
+        initialSlide: 0
+    };
+
+    new Swiper('.ghost-swiper', swiperOptions);
+    new Swiper('.home-swiper', swiperOptions);
+</script>
+
+<!-- report-nav:start -->
+<style>
+html body .rn-bar{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:25;display:flex;align-items:stretch;height:44px;max-width:calc(100vw - 24px);margin:0;padding:0 4px;background:rgba(17,17,17,.9);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);color:#f3f2ee;border:1px solid rgba(255,255,255,.08);border-radius:999px;box-shadow:0 12px 32px rgba(0,0,0,.18);font:500 12px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif;letter-spacing:.08em;-webkit-font-smoothing:antialiased;transition:opacity .3s,transform .3s}
+html body .rn-bar *{box-sizing:border-box;margin:0}
+html body .rn-bar a,html body .rn-bar .rn-i{display:flex;align-items:center;gap:9px;padding:0 15px;border-radius:999px;color:#f3f2ee;text-decoration:none;white-space:nowrap;background:transparent;transition:background .25s}
+html body .rn-bar a:hover{background:rgba(255,255,255,.1)}
+html body .rn-bar a:focus-visible{outline:1px solid #f3f2ee;outline-offset:-4px}
+html body .rn-bar .rn-dot{width:7px;height:7px;border-radius:50%;background:#f3f2ee;flex:none}
+html body .rn-bar .rn-sep{width:1px;align-self:center;height:16px;background:rgba(255,255,255,.2);flex:none}
+html body .rn-bar .rn-cur{color:#9a9993;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.16em;font-size:11px}
+html body .rn-bar .rn-off{color:#5d5c58}
+html body .rn-space{height:84px}
+@media (max-width:480px){html body .rn-bar .rn-cur,html body .rn-bar .rn-sep.rn-s2{display:none}html body .rn-bar a,html body .rn-bar .rn-i{padding:0 12px}}
+@media print{html body .rn-bar,html body .rn-space{display:none}}
+</style>
+<div class="rn-space" aria-hidden="true"></div>
+<div class="rn-bar" role="navigation" aria-label="月度汇报导航"><a class="rn-home" href="/monthly-reports/"><span class="rn-dot" aria-hidden="true"></span>月报档案</a><span class="rn-sep" aria-hidden="true"></span><span class="rn-i rn-off" aria-hidden="true">← 首期</span><span class="rn-i rn-cur">No.01 · 03—04</span><a class="rn-next" href="/monthly-reports/2026-05/" aria-label="下一期：5月">5月 →</a></div>
+<!-- report-nav:end -->
+</body>
+</html>

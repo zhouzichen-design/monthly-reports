@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>6月 AI创新与应用月度汇报</title>
+  <style>
+:root {
+  color-scheme: light dark;
+  --page: #f4f1ea;
+  --panel: #e3e8f2;
+  --ink: #161514;
+  --muted: #3b3936;
+  --line: #d9d4c9;
+  --accent: #405a98;
+  --issue-color: #6a86c4;
+  --art: #1a2239;
+  --art-line: #5d6b92;
+  --art-heading: #f0f3ff;
+  --art-text: #dce4f7;
+  --glass: rgb(244 241 234 / 94%);
+  --gutter: clamp(1.125rem, 5vw, 4rem);
+  --measure: 72rem;
+  --section-gap: clamp(3rem, 5.4vw, 5rem);
+  --header-offset: 5.25rem;
+  --badge-bg: #e0e7f5;
+  --badge-ink: #354b84;
+  --display-font: "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  --label-font: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --page: #191f2f;
+    --panel: #283452;
+    --ink: #edf0fa;
+    --muted: #cbd4eb;
+    --line: #53658d;
+    --accent: #aebfef;
+    --glass: rgb(25 31 47 / 94%);
+  }
+}
+@media screen and (prefers-contrast: more) {
+  :root { --muted: #262629; --line: #77767c; }
+}
+@media screen and (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root { --muted: #eee; --line: #9d9ca2; }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--page); color: var(--ink); font-size: 1rem; line-height: 1.68; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+main:focus { outline: none; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, figure { margin: 0; }
+h2, h3 { text-wrap: pretty; }
+ul { margin: .8rem 0 0; padding-inline-start: 1.25em; }
+li + li { margin-top: .3rem; }
+
+.skip-link {
+  position: fixed;
+  z-index: 6;
+  inset: .5rem auto auto .5rem;
+  translate: 0 -150%;
+  padding: .65rem 1rem;
+  background: var(--page);
+}
+.skip-link:focus { translate: 0; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding-top: env(safe-area-inset-top, 0px);
+  border-bottom: 1px solid var(--line);
+  background: var(--page);
+}
+
+@media screen and (prefers-reduced-transparency: no-preference) and (prefers-contrast: no-preference),
+       screen and (prefers-reduced-transparency: no-preference) and (prefers-contrast: less) {
+  @supports (backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px)) {
+    .topbar {
+      background: var(--glass);
+      -webkit-backdrop-filter: saturate(1.2) blur(15px);
+      backdrop-filter: saturate(1.2) blur(15px);
+    }
+  }
+}
+
+.topbar-inner, main {
+  max-width: calc(var(--measure) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+
+.topbar-inner {
+  min-height: 3.9rem;
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+  gap: clamp(.65rem, 2vw, 1.5rem);
+  align-items: center;
+}
+
+.brand {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  min-height: 44px;
+  font-size: .875rem;
+  font-weight: 750;
+  letter-spacing: .035em;
+  white-space: nowrap;
+}
+.brand span {
+  margin-inline-start: .55rem;
+  padding-inline-start: .55rem;
+  border-inline-start: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .8125rem;
+  font-weight: 550;
+  letter-spacing: 0;
+}
+
+.chapters { display: flex; gap: .125rem; min-width: 0; }
+.short-label { display: none; }
+.chapters a, .archive-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: .72rem;
+  font-size: .875rem;
+  font-weight: 575;
+  white-space: nowrap;
+}
+.chapters a { color: var(--muted); }
+.chapters a[aria-current] { background: var(--panel); color: var(--ink); font-weight: 725; }
+.archive-link { justify-self: end; padding-inline-end: 0; color: var(--accent); }
+@media (hover: hover) {
+  .chapters a:hover { background: var(--panel); color: var(--ink); }
+  .archive-link:hover { text-decoration: underline; text-underline-offset: .25em; }
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  gap: clamp(1.65rem, 4.9vw, 4.5rem);
+  align-items: center;
+  padding-block: clamp(2.6rem, 4.9vw, 4.4rem) clamp(2.7rem, 4.5vw, 4rem);
+}
+.eyebrow, .section-index {
+  font-size: .75rem;
+  line-height: 1.45;
+  letter-spacing: .10em;
+  font-weight: 700;
+  font-family: var(--label-font);
+  color: var(--accent);
+}
+.eyebrow { border-left: 3px solid var(--issue-color); padding-left: .65rem; }
+.hero h1 {
+  margin-block: .9rem 1.3rem;
+  font-family: var(--display-font);
+  font-size: clamp(2.05rem, 4.45vw, 4rem);
+  line-height: 1.095;
+  letter-spacing: -.045em;
+  font-weight: 800;
+}
+.hero h1 em { color: var(--accent); font-style: normal; }
+.lede { max-width: 34rem; font-size: clamp(1rem, 1.45vw, 1.1875rem); color: var(--muted); }
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem 1rem;
+  margin-top: 1.55rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
+.beta {
+  padding: .36rem .7rem;
+  display: inline-block;
+  color: var(--badge-ink);
+  background: var(--badge-bg);
+  font-weight: 650;
+}
+
+.hero-art {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--art);
+  color: var(--art-text);
+}
+.viewfinder {
+  position: relative;
+  z-index: 0;
+  min-width: 0;
+  min-height: 12.25rem;
+  aspect-ratio: 2 / 1;
+  background: var(--art) url("assets/ink-weave.webp") center / cover no-repeat;
+}
+.hero-art .grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem clamp(.8rem, 2vw, 1.25rem);
+  padding: clamp(1.15rem, 2.6vw, 2rem);
+  border-top: 1px solid var(--art-line);
+}
+.hero-art .cell { min-width: 0; }
+.hero-art .cell:first-child {
+  grid-column: 1 / -1;
+  padding-bottom: clamp(.9rem, 2vw, 1.2rem);
+  border-bottom: 1px solid var(--art-line);
+}
+.hero-art strong {
+  display: block;
+  margin-block: .52rem .22rem;
+  font-size: clamp(1.075rem, 2vw, 1.6rem);
+  line-height: 1.17;
+  letter-spacing: -.04em;
+  color: var(--art-heading);
+}
+.hero-art .cell:first-child strong {
+  margin-block: .7rem .55rem;
+  font-size: clamp(1.55rem, 2.85vw, 2.85rem);
+}
+.hero-art small { display: block; font-size: .8125rem; line-height: 1.5; }
+.hero-art small:first-child {
+  font: 750 .72rem/1.5 var(--label-font);
+  letter-spacing: .095em;
+}
+
+section[id] {
+  scroll-margin-top: calc(var(--header-offset) + env(safe-area-inset-top, 0px));
+  padding-block: var(--section-gap);
+  border-top: 1px solid var(--line);
+}
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: .85rem clamp(1.35rem, 4.75vw, 4rem);
+  align-items: end;
+  margin-bottom: clamp(1.6rem, 4vw, 2.65rem);
+}
+.section-head h2 {
+  margin-top: .45rem;
+  font: 760 clamp(1.9rem, 3.7vw, 3.25rem)/1.15 var(--display-font);
+  letter-spacing: -.048em;
+}
+.section-head p, .feature p { color: var(--muted); }
+.feature h3, .group-title, .comparison h3 {
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  line-height: 1.4;
+  margin-bottom: .6rem;
+  font-weight: 720;
+}
+.feature {
+  padding: clamp(1.1rem, 3vw, 1.85rem);
+  background: var(--panel);
+  border-inline-start: 2px solid var(--accent);
+}
+.feature + .feature, .feature p + p { margin-top: .75rem; }
+.paired, .feature-split, .comparisons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(.9rem, 2.6vw, 1.8rem);
+}
+.feature-split { grid-template-columns: minmax(0, .6fr) minmax(0, 1.4fr); }
+.photo {
+  display: block;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.photo a { display: block; cursor: zoom-in; }
+.photo img { width: 100%; }
+.tile-image { aspect-ratio: var(--ratio, 16 / 10); overflow: hidden; }
+.tile-image a, .tile-image img { height: 100%; }
+.tile-image img { object-fit: contain; }
+.portrait-photo { --ratio: 3 / 4; }
+.square-photo { --ratio: 1; }
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: .65rem;
+}
+.covers { --columns: 7; }
+.covers .photo:focus-within { border-color: var(--accent); }
+.covers a:focus-visible { outline-offset: -3px; }
+@media (hover: hover) and (pointer: fine) {
+  .covers .photo:hover { border-color: var(--accent); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .covers .photo { transition: transform 180ms ease-out, box-shadow 180ms ease-out, border-color 180ms ease-out; }
+  .covers .photo:hover { transform: translateY(-3px); box-shadow: 0 5px 12px rgb(25 34 57 / 16%); }
+}
+.looks { --columns: 6; }
+.inputs { --columns: 2; }
+.outputs { --columns: 3; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .85rem; }
+.chip { background: var(--panel); padding: .25rem .65rem; font-size: .875rem; }
+.asset-caption { margin-block: .6rem 0; font-size: .875rem; }
+.comparison { min-width: 0; }
+.comparison-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.comparison-photo { background: transparent; border: 0; }
+.comparison-photo a { aspect-ratio: 4 / 3; background: var(--panel); }
+.comparison-photo img { height: 100%; object-fit: contain; }
+.comparison-photo .asset-caption { margin-top: .35rem; color: var(--muted); }
+.notice { display: block; padding: .75rem 1rem; background: var(--panel); color: var(--ink); }
+#hat-video video {
+  display: block;
+  width: 100%;
+  max-height: min(70vh, 40rem);
+  margin-top: 1rem;
+  background: var(--art);
+}
+.image-viewer {
+  width: fit-content;
+  max-width: 92vw;
+  max-height: 91vh;
+  padding: .6rem;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--page);
+}
+.image-viewer::backdrop { background: rgb(0 0 0 / 78%); }
+html:has(.image-viewer[open]) { overflow: hidden; }
+.image-viewer img { width: auto; max-width: calc(92vw - 1.4rem); max-height: 76vh; object-fit: contain; }
+.image-viewer form { display: flex; justify-content: end; padding-bottom: .35rem; }
+.viewer-close { min-width: 44px; min-height: 44px; border: 1px solid var(--line); padding: 0 .7rem;
+  font: inherit; color: var(--accent); background: var(--page); cursor: pointer; }
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .65rem 1rem;
+  padding-block: 1.4rem;
+  border-top: 1px solid var(--line);
+  font-size: .8125rem;
+  color: var(--muted);
+}
+@media (max-width: 65rem) {
+  :root { --header-offset: 7.15rem; }
+  .topbar-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; }
+  .chapters {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    overflow-x: auto;
+    scroll-padding-inline: .25rem;
+    padding: 0 .2rem .28rem;
+    scrollbar-width: thin;
+  }
+}
+
+@media (max-width: 48rem) {
+  .hero, .section-head, .paired, .feature-split { grid-template-columns: minmax(0, 1fr); }
+  .hero h1 { font-size: clamp(2.05rem, 8.15vw, 3.75rem); }
+  .lede { font-size: .975rem; }
+  .covers { --columns: 5; }
+}
+@media (max-width: 33rem) {
+  .chapters { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; padding: 0; }
+  .chapters a { padding-inline: .1rem; font-size: .8125rem; }
+  .chapters .wide-label { display: none; }
+  .chapters .short-label { display: inline; }
+  .comparisons { grid-template-columns: minmax(0, 1fr); }
+  .covers { --columns: 3; }
+  .looks { --columns: 3; }
+  .viewfinder { min-height: 10rem; }
+  .brand span { margin-inline-start: .35rem; padding-inline-start: .35rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+@page { size: A4 landscape; margin: 12mm; }
+@media print {
+  :root { color-scheme: light; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .topbar { position: static; }
+  .topbar-inner { display: block; padding-inline: 0; }
+  .chapters, .archive-link, .skip-link, .image-viewer { display: none; }
+  main { padding-inline: 0; }
+  .hero, section[id] { padding-block: 1.55rem; }
+  .hero h1 { font-size: 2.75rem; }
+  .section-head h2 { font-size: 1.9rem; }
+  .hero-art, .photo, .feature, .comparison { break-inside: avoid; }
+  .image-viewer { display: none; }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#top">跳到报告正文</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">BALABALA <span>AI 创意设计</span></a>
+      <nav class="chapters" aria-label="月报章节">
+        <a href="#platform" aria-label="平台基建"><span class="wide-label">平台基建</span><span class="short-label">平台</span></a>
+        <a href="#display" aria-label="陈列验证"><span class="wide-label">陈列验证</span><span class="short-label">陈列</span></a>
+        <a href="#lookbooks" aria-label="IP 画册"><span class="wide-label">IP 画册</span><span class="short-label">画册</span></a>
+        <a href="#projects" aria-label="产品支持"><span class="wide-label">产品支持</span><span class="short-label">产品</span></a>
+        <a href="#audio" aria-label="视听交付"><span class="wide-label">视听交付</span><span class="short-label">视听</span></a>
+      </nav>
+      <a class="archive-link" href="/monthly-reports/">月报档案</a>
+    </div>
+  </header>
+<main id="top" tabindex="-1">
+  <div class="hero" aria-labelledby="report-title">
+    <div>
+      <div class="eyebrow">JUNE 2026 / MONTHLY REPORT</div>
+      <h1 id="report-title">让设计资产<br><em>用起来。</em></h1>
+      <p class="lede">巴拉智绘完成底层框架部署，搭起可复用的 AI 素材库。同时推进陈列模拟、女童 10D 快反、IP 画册和视听交付。</p>
+      <div class="hero-meta"><span class="beta">巴拉智绘 · 底层框架已部署</span></div>
+    </div>
+    <div class="hero-art">
+      <div class="viewfinder" aria-hidden="true"></div>
+      <div class="grid">
+        <div class="cell">
+          <small>BALA CANVAS</small>
+          <strong>专属 AI 素材库</strong>
+          <small>历史款式与提示词绑定，设计师可复用</small>
+        </div>
+        <div class="cell">
+          <small>DISPLAY</small>
+          <strong>4 组</strong>
+          <small>AI 陈列前后对比</small>
+        </div>
+        <div class="cell">
+          <small>IP LOOKBOOKS</small>
+          <strong>43 本</strong>
+          <small>自有 IP 画册项目规模</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="platform">
+    <header class="section-head">
+      <div><div class="section-index">BALA CANVAS</div><h2>平台基建：巴拉智绘系统调优与提示词沉淀</h2></div>
+
+    </header>
+    <div class="paired">
+      <div>
+        <article class="feature"><h3>核心框架部署与填充</h3><p>本月，巴拉智绘系统的底层基本框架已全面部署完成。目前团队正专注于平台生态的搭建，稳步进行高质量资产库的持续填充工作，为全链路自动化打下坚实基础。</p></article>
+        <article class="feature"><h3>LoRA 模型库与提示词复用</h3><p>针对品牌过往庞大的经典款式，专属的 LoRA 模型炼化进程即将圆满收官。更为重要的是，我们搭建了<strong>「巴拉巴拉专属 AI 素材库」</strong>。</p><p>该库对所有炼化成功的款式图绑定了高精度的<strong> Prompt 提示词</strong>。设计师团队只需一键“复制链接/查看提示词”，即可实现成熟资产的高效复用，彻底打破提示词编写门槛，实现设计产能指数级跃升。</p></article>
+      </div>
+      <figure class="photo"><a href="lora_prompt_library.png" data-image-preview aria-label="查看大图：巴拉巴拉专属 AI 素材检索台"><img src="lora_prompt_library.png" alt="巴拉巴拉专属 AI 素材检索台" width="3024" height="1898" loading="lazy"></a><figcaption class="asset-caption">巴拉巴拉专属 AI 素材检索台</figcaption></figure>
+    </div>
+  </section>
+  <section id="display">
+    <header class="section-head">
+      <div><div class="section-index">DISPLAY SIMULATION</div><h2>链路突破：AI 陈列模拟技术验证 (4组)</h2></div>
+      <p>针对复杂物理场景的商业化展示需求，团队通过多轮调试克服了核心节点卡点，现已成功将“高保真 AI 陈列模拟”的技术底座初步跑通。以下为 4 组模拟前后的对比展示。</p>
+    </header>
+    <div class="comparisons">
+    <div class="comparison">
+      <h3>对比组 01</h3>
+      <div class="comparison-pair">
+        <figure class="photo comparison-photo"><a href="chenlie_before_1.png" data-image-preview aria-label="查看大图：第 1 组陈列原图"><img src="chenlie_before_1.png" alt="第 1 组陈列原图" width="1190" height="2117" loading="lazy"></a><figcaption class="asset-caption">原图</figcaption></figure>
+        <figure class="photo comparison-photo"><a href="chenlie_after_1.png" data-image-preview aria-label="查看大图：第 1 组 AI 陈列效果图"><img src="chenlie_after_1.png" alt="第 1 组 AI 陈列效果图" width="1152" height="2048" loading="lazy"></a><figcaption class="asset-caption">AI 效果</figcaption></figure>
+      </div>
+    </div>
+    <div class="comparison">
+      <h3>对比组 02</h3>
+      <div class="comparison-pair">
+        <figure class="photo comparison-photo"><a href="chenlie_before_2.png" data-image-preview aria-label="查看大图：第 2 组陈列原图"><img src="chenlie_before_2.png" alt="第 2 组陈列原图" width="701" height="394" loading="lazy"></a><figcaption class="asset-caption">原图</figcaption></figure>
+        <figure class="photo comparison-photo"><a href="chenlie_after_2.png" data-image-preview aria-label="查看大图：第 2 组 AI 陈列效果图"><img src="chenlie_after_2.png" alt="第 2 组 AI 陈列效果图" width="2048" height="1152" loading="lazy"></a><figcaption class="asset-caption">AI 效果</figcaption></figure>
+      </div>
+    </div>
+    <div class="comparison">
+      <h3>对比组 03</h3>
+      <div class="comparison-pair">
+        <figure class="photo comparison-photo"><a href="chenlie_before_3.png" data-image-preview aria-label="查看大图：第 3 组陈列原图"><img src="chenlie_before_3.png" alt="第 3 组陈列原图" width="1580" height="889" loading="lazy"></a><figcaption class="asset-caption">原图</figcaption></figure>
+        <figure class="photo comparison-photo"><a href="chenlie_after_3.png" data-image-preview aria-label="查看大图：第 3 组 AI 陈列效果图"><img src="chenlie_after_3.png" alt="第 3 组 AI 陈列效果图" width="2048" height="1152" loading="lazy"></a><figcaption class="asset-caption">AI 效果</figcaption></figure>
+      </div>
+    </div>
+    <div class="comparison">
+      <h3>对比组 04</h3>
+      <div class="comparison-pair">
+        <figure class="photo comparison-photo"><a href="chenlie_before_4.png" data-image-preview aria-label="查看大图：第 4 组陈列原图"><img src="chenlie_before_4.png" alt="第 4 组陈列原图" width="1352" height="760" loading="lazy"></a><figcaption class="asset-caption">原图</figcaption></figure>
+        <figure class="photo comparison-photo"><a href="chenlie_after_4.png" data-image-preview aria-label="查看大图：第 4 组 AI 陈列效果图"><img src="chenlie_after_4.png" alt="第 4 组 AI 陈列效果图" width="2048" height="1152" loading="lazy"></a><figcaption class="asset-caption">AI 效果</figcaption></figure>
+      </div>
+    </div>
+    </div>
+  </section>
+  <section id="lookbooks">
+    <header class="section-head">
+      <div><div class="section-index">IP LOOKBOOKS</div><h2>视觉资产：自 IP 画册推进定稿</h2></div>
+      <p>深度协同外部资源，强力推进了 <strong>43</strong> 本自有 IP 画册的项目进程。各核心线均有大量产出，目前正持续推进后续的画册修缮、内容补充以及严格的 IP 审核流。</p>
+    </header>
+    <div class="chips"><span class="chip">女中童: 3 本</span><span class="chip">用品: 9 本</span><span class="chip">HOME: 7 本</span><span class="chip">婴幼童: 18 本</span></div>
+    <div class="image-grid covers">
+      <figure class="photo tile-image"><a href="ip_cover_1.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 1"><img src="ip_cover_1.png" alt="自有 IP 画册封面 1" width="2666" height="1500" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_2.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 2"><img src="ip_cover_2.png" alt="自有 IP 画册封面 2" width="2666" height="1500" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_3.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 3"><img src="ip_cover_3.png" alt="自有 IP 画册封面 3" width="2666" height="1500" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_4.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 4"><img src="ip_cover_4.png" alt="自有 IP 画册封面 4" width="2666" height="1500" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_5.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 5"><img src="ip_cover_5.png" alt="自有 IP 画册封面 5" width="2666" height="1500" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_6.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 6"><img src="ip_cover_6.png" alt="自有 IP 画册封面 6" width="2666" height="1500" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_7.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 7"><img src="ip_cover_7.png" alt="自有 IP 画册封面 7" width="2666" height="1500" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_8.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 8"><img src="ip_cover_8.png" alt="自有 IP 画册封面 8" width="2666" height="1500" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_9.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 9"><img src="ip_cover_9.png" alt="自有 IP 画册封面 9" width="2666" height="1500" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_10.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 10"><img src="ip_cover_10.png" alt="自有 IP 画册封面 10" width="2666" height="1500" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_11.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 11"><img src="ip_cover_11.png" alt="自有 IP 画册封面 11" width="2666" height="1500" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_12.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 12"><img src="ip_cover_12.png" alt="自有 IP 画册封面 12" width="2666" height="1500" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_13.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 13"><img src="ip_cover_13.png" alt="自有 IP 画册封面 13" width="2666" height="1500" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_14.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 14"><img src="ip_cover_14.png" alt="自有 IP 画册封面 14" width="2337" height="1652" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_15.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 15"><img src="ip_cover_15.png" alt="自有 IP 画册封面 15" width="2666" height="1500" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_16.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 16"><img src="ip_cover_16.png" alt="自有 IP 画册封面 16" width="2338" height="1653" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_17.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 17"><img src="ip_cover_17.png" alt="自有 IP 画册封面 17" width="2666" height="1500" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_18.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 18"><img src="ip_cover_18.png" alt="自有 IP 画册封面 18" width="2666" height="1500" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_19.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 19"><img src="ip_cover_19.png" alt="自有 IP 画册封面 19" width="2666" height="1500" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_20.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 20"><img src="ip_cover_20.png" alt="自有 IP 画册封面 20" width="2338" height="1653" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_21.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 21"><img src="ip_cover_21.png" alt="自有 IP 画册封面 21" width="2666" height="1500" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_22.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 22"><img src="ip_cover_22.png" alt="自有 IP 画册封面 22" width="2666" height="1500" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_23.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 23"><img src="ip_cover_23.png" alt="自有 IP 画册封面 23" width="2666" height="1500" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_24.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 24"><img src="ip_cover_24.png" alt="自有 IP 画册封面 24" width="2666" height="1500" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_25.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 25"><img src="ip_cover_25.png" alt="自有 IP 画册封面 25" width="2337" height="1652" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_26.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 26"><img src="ip_cover_26.png" alt="自有 IP 画册封面 26" width="2666" height="1500" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_27.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 27"><img src="ip_cover_27.png" alt="自有 IP 画册封面 27" width="2666" height="1500" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_28.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 28"><img src="ip_cover_28.png" alt="自有 IP 画册封面 28" width="2666" height="1500" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_29.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 29"><img src="ip_cover_29.png" alt="自有 IP 画册封面 29" width="2666" height="1500" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_30.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 30"><img src="ip_cover_30.png" alt="自有 IP 画册封面 30" width="5333" height="3000" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_31.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 31"><img src="ip_cover_31.png" alt="自有 IP 画册封面 31" width="2666" height="1500" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_32.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 32"><img src="ip_cover_32.png" alt="自有 IP 画册封面 32" width="2666" height="1500" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_33.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 33"><img src="ip_cover_33.png" alt="自有 IP 画册封面 33" width="2338" height="1653" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_34.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 34"><img src="ip_cover_34.png" alt="自有 IP 画册封面 34" width="2340" height="1655" loading="lazy"></a></figure>
+      <figure class="photo tile-image"><a href="ip_cover_35.png" data-image-preview aria-label="查看大图：自有 IP 画册封面 35"><img src="ip_cover_35.png" alt="自有 IP 画册封面 35" width="2666" height="1500" loading="lazy"></a></figure>
+    </div>
+  </section>
+  <section id="projects">
+    <header class="section-head">
+      <div><div class="section-index">GIRLS 10D</div><h2>业务支持：女童产品线 10D 快反落地</h2></div>
+      <p>针对女童产品线 10D 快反项目，AI 团队提供全链路视觉包装支持，高效产出主视觉物料与海量系列 Look 款式图。</p>
+    </header>
+    <div class="feature-split">
+      <div><h3 class="group-title">主视觉海报</h3><figure class="photo"><a href="girls_10d_poster.png" data-image-preview aria-label="查看大图：女童 10D 快反主视觉海报"><img src="girls_10d_poster.png" alt="女童 10D 快反主视觉海报" width="1792" height="2400" loading="lazy"></a></figure></div>
+      <div><h3 class="group-title">系列 Look · 18 张</h3><div class="image-grid looks">
+      <figure class="photo tile-image portrait-photo"><a href="girls_10d_look_1.png" data-image-preview aria-label="查看大图：女童 10D 系列 Look 1"><img src="girls_10d_look_1.png" alt="女童 10D 系列 Look 1" width="1536" height="2752" loading="lazy"></a></figure>
+      <figure class="photo tile-image portrait-photo"><a href="girls_10d_look_2.png" data-image-preview aria-label="查看大图：女童 10D 系列 Look 2"><img src="girls_10d_look_2.png" alt="女童 10D 系列 Look 2" width="1536" height="2752" loading="lazy"></a></figure>
+      <figure class="photo tile-image portrait-photo"><a href="girls_10d_look_3.png" data-image-preview aria-label="查看大图：女童 10D 系列 Look 3"><img src="girls_10d_look_3.png" alt="女童 10D 系列 Look 3" width="1536" height="2752" loading="lazy"></a></figure>
+      <figure class="photo tile-image portrait-photo"><a href="girls_10d_look_4.png" data-image-preview aria-label="查看大图：女童 10D 系列 Look 4"><img src="girls_10d_look_4.png" alt="女童 10D 系列 Look 4" width="1536" height="2752" loading="lazy"></a></figure>
+      <figure class="photo tile-image portrait-photo"><a href="girls_10d_look_5.png" data-image-preview aria-label="查看大图：女童 10D 系列 Look 5"><img src="girls_10d_look_5.png" alt="女童 10D 系列 Look 5" width="1536" height="2752" loading="lazy"></a></figure>
+      <figure class="photo tile-image portrait-photo"><a href="girls_10d_look_6.png" data-image-preview aria-label="查看大图：女童 10D 系列 Look 6"><img src="girls_10d_look_6.png" alt="女童 10D 系列 Look 6" width="1536" height="2752" loading="lazy"></a></figure>
+      <figure class="photo tile-image portrait-photo"><a href="girls_10d_look_7.png" data-image-preview aria-label="查看大图：女童 10D 系列 Look 7"><img src="girls_10d_look_7.png" alt="女童 10D 系列 Look 7" width="1536" height="2752" loading="lazy"></a></figure>
+      <figure class="photo tile-image portrait-photo"><a href="girls_10d_look_8.png" data-image-preview aria-label="查看大图：女童 10D 系列 Look 8"><img src="girls_10d_look_8.png" alt="女童 10D 系列 Look 8" width="1536" height="2752" loading="lazy"></a></figure>
+      <figure class="photo tile-image portrait-photo"><a href="girls_10d_look_9.png" data-image-preview aria-label="查看大图：女童 10D 系列 Look 9"><img src="girls_10d_look_9.png" alt="女童 10D 系列 Look 9" width="1536" height="2752" loading="lazy"></a></figure>
+      <figure class="photo tile-image portrait-photo"><a href="girls_10d_look_10.png" data-image-preview aria-label="查看大图：女童 10D 系列 Look 10"><img src="girls_10d_look_10.png" alt="女童 10D 系列 Look 10" width="1536" height="2752" loading="lazy"></a></figure>
+      <figure class="photo tile-image portrait-photo"><a href="girls_10d_look_11.png" data-image-preview aria-label="查看大图：女童 10D 系列 Look 11"><img src="girls_10d_look_11.png" alt="女童 10D 系列 Look 11" width="1536" height="2752" loading="lazy"></a></figure>
+      <figure class="photo tile-image portrait-photo"><a href="girls_10d_look_12.png" data-image-preview aria-label="查看大图：女童 10D 系列 Look 12"><img src="girls_10d_look_12.png" alt="女童 10D 系列 Look 12" width="1536" height="2752" loading="lazy"></a></figure>
+      <figure class="photo tile-image portrait-photo"><a href="girls_10d_look_13.png" data-image-preview aria-label="查看大图：女童 10D 系列 Look 13"><img src="girls_10d_look_13.png" alt="女童 10D 系列 Look 13" width="1536" height="2752" loading="lazy"></a></figure>
+      <figure class="photo tile-image portrait-photo"><a href="girls_10d_look_14.png" data-image-preview aria-label="查看大图：女童 10D 系列 Look 14"><img src="girls_10d_look_14.png" alt="女童 10D 系列 Look 14" width="1536" height="2752" loading="lazy"></a></figure>
+      <figure class="photo tile-image portrait-photo"><a href="girls_10d_look_15.png" data-image-preview aria-label="查看大图：女童 10D 系列 Look 15"><img src="girls_10d_look_15.png" alt="女童 10D 系列 Look 15" width="1536" height="2752" loading="lazy"></a></figure>
+      <figure class="photo tile-image portrait-photo"><a href="girls_10d_look_16.png" data-image-preview aria-label="查看大图：女童 10D 系列 Look 16"><img src="girls_10d_look_16.png" alt="女童 10D 系列 Look 16" width="1536" height="2752" loading="lazy"></a></figure>
+      <figure class="photo tile-image portrait-photo"><a href="girls_10d_look_17.png" data-image-preview aria-label="查看大图：女童 10D 系列 Look 17"><img src="girls_10d_look_17.png" alt="女童 10D 系列 Look 17" width="1536" height="2752" loading="lazy"></a></figure>
+      <figure class="photo tile-image portrait-photo"><a href="girls_10d_look_18.png" data-image-preview aria-label="查看大图：女童 10D 系列 Look 18"><img src="girls_10d_look_18.png" alt="女童 10D 系列 Look 18" width="1536" height="2752" loading="lazy"></a></figure>
+    </div></div>
+    </div>
+  </section>
+  <section id="jacquard">
+    <header class="section-head">
+      <div><div class="section-index">JACQUARD</div><h2>专项攻坚：提花面料模拟验证</h2></div>
+      <p>通过算法探索，成功将平面图素直接转化为具有高逼真物理纹理的提花面料效果，大幅削减打样沟通成本。</p>
+    </header>
+    <div class="paired">
+      <div><h3 class="group-title">基础平面图素输入</h3><div class="image-grid inputs">
+      <figure class="photo tile-image square-photo"><a href="jacquard_source_1.png" data-image-preview aria-label="查看大图：提花平面图素 1"><img src="jacquard_source_1.png" alt="提花平面图素 1" width="480" height="714" loading="lazy"></a></figure>
+      <figure class="photo tile-image square-photo"><a href="jacquard_source_2.png" data-image-preview aria-label="查看大图：提花平面图素 2"><img src="jacquard_source_2.png" alt="提花平面图素 2" width="1686" height="1970" loading="lazy"></a></figure>
+    </div></div>
+      <div><h3 class="group-title">AI 提花纹理物理渲染成品</h3><div class="image-grid outputs">
+      <figure class="photo tile-image square-photo"><a href="jacquard_result_1.png" data-image-preview aria-label="查看大图：AI 提花渲染成品 1"><img src="jacquard_result_1.png" alt="AI 提花渲染成品 1" width="1254" height="1254" loading="lazy"></a></figure>
+      <figure class="photo tile-image square-photo"><a href="jacquard_result_2.png" data-image-preview aria-label="查看大图：AI 提花渲染成品 2"><img src="jacquard_result_2.png" alt="AI 提花渲染成品 2" width="1574" height="1924" loading="lazy"></a></figure>
+      <figure class="photo tile-image square-photo"><a href="jacquard_result_3.png" data-image-preview aria-label="查看大图：AI 提花渲染成品 3"><img src="jacquard_result_3.png" alt="AI 提花渲染成品 3" width="1086" height="1448" loading="lazy"></a></figure>
+    </div></div>
+    </div>
+  </section>
+  <section id="prints">
+    <header class="section-head">
+      <div><div class="section-index">PRINT DEVELOPMENT</div><h2>业务支持：男中童平面印花支持</h2></div>
+      <p>针对男中童产品线提供高维度的平面视觉与印花图案设计赋能，拓宽图形创意边界。</p>
+    </header>
+    <figure class="photo"><a href="boys_print.png" data-image-preview aria-label="查看大图：男中童平面印花设计"><img src="boys_print.png" alt="男中童平面印花设计" width="1105" height="621" loading="lazy"></a></figure>
+  </section>
+  <section id="packaging">
+    <header class="section-head">
+      <div><div class="section-index">PACKAGING</div><h2>业务支持：227 软糖系列包装推进</h2></div>
+      <p>用品与 HOME 事业部联动，全力承接 227 软糖系列产品包装的视觉设计与全链路开发。</p>
+    </header>
+    <figure class="photo"><a href="gummy_packaging.png" data-image-preview aria-label="查看大图：227 软糖系列包装设计"><img src="gummy_packaging.png" alt="227 软糖系列包装设计" width="2960" height="1269" loading="lazy"></a></figure>
+  </section>
+  <section id="audio">
+    <header class="section-head">
+      <div><div class="section-index">AUDIOVISUAL</div><h2>视听矩阵：脚本输出与摄制推进</h2></div>
+      <p>全面承接用品与 m-box 团队需求，已完成初版脚本创作及视觉分镜，摄制周期正在高速推进中。</p>
+    </header>
+    <div class="paired">
+      <figure class="photo"><a href="script_cover_1.png" data-image-preview aria-label="查看大图：M-Box 脚本案"><img src="script_cover_1.png" alt="M-Box 脚本案" width="2338" height="1652" loading="lazy"></a><figcaption class="asset-caption">M-Box 脚本案</figcaption></figure>
+      <figure class="photo"><a href="script_cover_2.png" data-image-preview aria-label="查看大图：用品线脚本案"><img src="script_cover_2.png" alt="用品线脚本案" width="2338" height="1652" loading="lazy"></a><figcaption class="asset-caption">用品线脚本案</figcaption></figure>
+    </div>
+  </section>
+  <section id="hat-video">
+    <header class="section-head">
+      <div><div class="section-index">DELIVERY</div><h2>终端交付：426 帽子动态视频</h2></div>
+      <p>针对 426 订货会打造的帽子专项宣传视频。历经精细修改调优，现已全面通过内容审核，并正式外发至各路终端渠道投入使用。</p>
+    </header>
+    <p class="notice"><strong>审核通过 · 交付外发</strong></p>
+    <video src="hat_video.mp4" controls autoplay muted loop playsinline aria-label="温暖帽险之旅"></video>
+  </section>
+
+  <div class="footer"><span>BALABALA / AI创意设计</span><span>JUNE 2026 · INTERNAL REPORT</span></div>
+</main>
+<!-- report-nav:start -->
+<style>
+html body .rn-bar{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:25;display:flex;align-items:stretch;height:44px;max-width:calc(100vw - 24px);margin:0;padding:0 4px;background:rgba(17,17,17,.9);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);color:#f3f2ee;border:1px solid rgba(255,255,255,.08);border-radius:999px;box-shadow:0 12px 32px rgba(0,0,0,.18);font:500 12px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif;letter-spacing:.08em;-webkit-font-smoothing:antialiased;transition:opacity .3s,transform .3s}
+html body .rn-bar *{box-sizing:border-box;margin:0}
+html body .rn-bar a,html body .rn-bar .rn-i{display:flex;align-items:center;gap:9px;padding:0 15px;border-radius:999px;color:#f3f2ee;text-decoration:none;white-space:nowrap;background:transparent;transition:background .25s}
+html body .rn-bar a:hover{background:rgba(255,255,255,.1)}
+html body .rn-bar a:focus-visible{outline:1px solid #f3f2ee;outline-offset:-4px}
+html body .rn-bar .rn-dot{width:7px;height:7px;border-radius:50%;background:#f3f2ee;flex:none}
+html body .rn-bar .rn-sep{width:1px;align-self:center;height:16px;background:rgba(255,255,255,.2);flex:none}
+html body .rn-bar .rn-cur{color:#9a9993;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.16em;font-size:11px}
+html body .rn-bar .rn-off{color:#5d5c58}
+html body .rn-space{height:84px}
+@media (max-width:480px){html body .rn-bar .rn-cur,html body .rn-bar .rn-sep.rn-s2{display:none}html body .rn-bar a,html body .rn-bar .rn-i{padding:0 12px}}
+@media print{html body .rn-bar,html body .rn-space{display:none}}
+</style>
+<div class="rn-space" aria-hidden="true"></div>
+<div class="rn-bar" role="navigation" aria-label="月度汇报导航"><a class="rn-home" href="/monthly-reports/"><span class="rn-dot" aria-hidden="true"></span>月报档案</a><span class="rn-sep" aria-hidden="true"></span><a class="rn-prev" href="/monthly-reports/2026-05/" aria-label="上一期：5月">← 5月</a><span class="rn-i rn-cur">No.03 · 06</span><a class="rn-next" href="/monthly-reports/2026-07/" aria-label="下一期：7月">7月 →</a></div>
+<!-- report-nav:end -->
+  <script>
+    const nav = document.querySelector('.chapters');
+    const links = [...nav.querySelectorAll('a')];
+    const sections = links.map(link => document.querySelector(link.hash));
+    const header = document.querySelector('.topbar');
+    let observer;
+
+    function observeChapters() {
+      observer?.disconnect();
+      const offset = Math.min(innerHeight - 1, Math.ceil(header.getBoundingClientRect().bottom + 50));
+      observer = new IntersectionObserver(() => {
+        const active = sections.findLastIndex(section => section.getBoundingClientRect().top <= offset);
+        links.forEach((link, index) => {
+          if (index === active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+        const link = links[active];
+        if (!link) return;
+        const { left, right } = link.getBoundingClientRect();
+        const bounds = nav.getBoundingClientRect();
+        if (left < bounds.left || right > bounds.right) {
+          nav.scrollLeft += (left + right - bounds.left - bounds.right) / 2;
+        }
+      }, { rootMargin: `-${offset}px 0px -${innerHeight - offset - 1}px 0px` });
+      sections.forEach(section => observer.observe(section));
+    }
+
+    addEventListener('resize', observeChapters);
+    observeChapters();
+  </script>
+  <dialog class="image-viewer" aria-label="图片预览">
+    <form method="dialog"><button class="viewer-close" aria-label="关闭图片预览">关闭</button></form>
+    <img alt="">
+  </dialog>
+  <script>
+    const viewer = document.querySelector('.image-viewer');
+    const preview = viewer.querySelector('img');
+    document.querySelectorAll('[data-image-preview]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !viewer.showModal) return;
+        event.preventDefault();
+        preview.src = link.href;
+        preview.alt = link.querySelector('img').alt;
+        viewer.showModal();
+      });
+    });
+    viewer.addEventListener('click', event => {
+      if (event.target === viewer) viewer.close();
+    });
+  </script>
+</body>
+</html>

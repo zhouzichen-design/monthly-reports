@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>7月 AI创新与应用月度汇报</title>
+  <style>
+:root {
+  color-scheme: light dark;
+  --page: #f4f1ea;
+  --panel: #e0ece8;
+  --ink: #161514;
+  --muted: #3b3936;
+  --line: #d9d4c9;
+  --accent: #00666f;
+  --issue-color: #0f9fae;
+  --art: #10272d;
+  --art-line: #54777a;
+  --art-heading: #ebf8f4;
+  --art-text: #cedfdb;
+  --glass: rgb(244 241 234 / 94%);
+  --gutter: clamp(1.125rem, 5vw, 4rem);
+  --measure: 72rem;
+  --section-gap: clamp(3rem, 5.4vw, 5rem);
+  --header-offset: 5.25rem;
+  --badge-bg: #dbeeea;
+  --badge-ink: #13575c;
+  --display-font: "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  --label-font: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --page: #14252a;
+    --panel: #20363b;
+    --ink: #e8f1ed;
+    --muted: #c1d8d4;
+    --line: #49686a;
+    --accent: #8ce0e2;
+    --glass: rgb(20 37 42 / 94%);
+  }
+}
+@media screen and (prefers-contrast: more) {
+  :root { --muted: #262629; --line: #77767c; }
+}
+@media screen and (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root { --muted: #eee; --line: #9d9ca2; }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--page); color: var(--ink); font-size: 1rem; line-height: 1.68; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+main:focus { outline: none; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, figure { margin: 0; }
+h2, h3 { text-wrap: pretty; }
+ul { margin: .8rem 0 0; padding-inline-start: 1.25em; }
+li + li { margin-top: .3rem; }
+
+.skip-link {
+  position: fixed;
+  z-index: 6;
+  inset: .5rem auto auto .5rem;
+  translate: 0 -150%;
+  padding: .65rem 1rem;
+  background: var(--page);
+}
+.skip-link:focus { translate: 0; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding-top: env(safe-area-inset-top, 0px);
+  border-bottom: 1px solid var(--line);
+  background: var(--page);
+}
+
+@media screen and (prefers-reduced-transparency: no-preference) and (prefers-contrast: no-preference),
+       screen and (prefers-reduced-transparency: no-preference) and (prefers-contrast: less) {
+  @supports (backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px)) {
+    .topbar {
+      background: var(--glass);
+      -webkit-backdrop-filter: saturate(1.2) blur(15px);
+      backdrop-filter: saturate(1.2) blur(15px);
+    }
+  }
+}
+
+.topbar-inner, main {
+  max-width: calc(var(--measure) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+
+.topbar-inner {
+  min-height: 3.9rem;
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+  gap: clamp(.65rem, 2vw, 1.5rem);
+  align-items: center;
+}
+
+.brand {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  min-height: 44px;
+  font-size: .875rem;
+  font-weight: 750;
+  letter-spacing: .035em;
+  white-space: nowrap;
+}
+.brand span {
+  margin-inline-start: .55rem;
+  padding-inline-start: .55rem;
+  border-inline-start: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .8125rem;
+  font-weight: 550;
+  letter-spacing: 0;
+}
+
+.chapters { display: flex; gap: .125rem; min-width: 0; }
+.short-label { display: none; }
+.chapters a, .archive-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: .72rem;
+  font-size: .875rem;
+  font-weight: 575;
+  white-space: nowrap;
+}
+.chapters a { color: var(--muted); }
+.chapters a[aria-current] { background: var(--panel); color: var(--ink); font-weight: 725; }
+.archive-link { justify-self: end; padding-inline-end: 0; color: var(--accent); }
+@media (hover: hover) {
+  .chapters a:hover { background: var(--panel); color: var(--ink); }
+  .archive-link:hover { text-decoration: underline; text-underline-offset: .25em; }
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  gap: clamp(1.65rem, 4.9vw, 4.5rem);
+  align-items: center;
+  padding-block: clamp(2.6rem, 4.9vw, 4.4rem) clamp(2.7rem, 4.5vw, 4rem);
+}
+.eyebrow, .section-index {
+  font-size: .75rem;
+  line-height: 1.45;
+  letter-spacing: .10em;
+  font-weight: 700;
+  font-family: var(--label-font);
+  color: var(--accent);
+}
+.eyebrow { border-left: 3px solid var(--issue-color); padding-left: .65rem; }
+.hero h1 {
+  margin-block: .9rem 1.3rem;
+  font-family: var(--display-font);
+  font-size: clamp(2.05rem, 4.45vw, 4rem);
+  line-height: 1.095;
+  letter-spacing: -.045em;
+  font-weight: 800;
+}
+.hero h1 em { color: var(--accent); font-style: normal; }
+.lede { max-width: 34rem; font-size: clamp(1rem, 1.45vw, 1.1875rem); color: var(--muted); }
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem 1rem;
+  margin-top: 1.55rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
+.beta {
+  padding: .36rem .7rem;
+  display: inline-block;
+  color: var(--badge-ink);
+  background: var(--badge-bg);
+  font-weight: 650;
+}
+
+.hero-art {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--art);
+  color: var(--art-text);
+}
+.viewfinder {
+  position: relative;
+  z-index: 0;
+  min-width: 0;
+  min-height: 12.25rem;
+  aspect-ratio: 2 / 1;
+  background: var(--art) url("assets/ink-plates.webp") center / cover no-repeat;
+}
+.hero-art .grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem clamp(.8rem, 2vw, 1.25rem);
+  padding: clamp(1.15rem, 2.6vw, 2rem);
+  border-top: 1px solid var(--art-line);
+}
+.hero-art .cell { min-width: 0; }
+.hero-art .cell:first-child {
+  grid-column: 1 / -1;
+  padding-bottom: clamp(.9rem, 2vw, 1.2rem);
+  border-bottom: 1px solid var(--art-line);
+}
+.hero-art strong {
+  display: block;
+  margin-block: .52rem .22rem;
+  font-size: clamp(1.075rem, 2vw, 1.6rem);
+  line-height: 1.17;
+  letter-spacing: -.04em;
+  color: var(--art-heading);
+}
+.hero-art .cell:first-child strong {
+  margin-block: .7rem .55rem;
+  font-size: clamp(1.55rem, 2.85vw, 2.85rem);
+}
+.hero-art small { display: block; font-size: .8125rem; line-height: 1.5; }
+.hero-art small:first-child {
+  font: 750 .72rem/1.5 var(--label-font);
+  letter-spacing: .095em;
+}
+
+section[id] {
+  scroll-margin-top: calc(var(--header-offset) + env(safe-area-inset-top, 0px));
+  padding-block: var(--section-gap);
+  border-top: 1px solid var(--line);
+}
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: .85rem clamp(1.35rem, 4.75vw, 4rem);
+  align-items: end;
+  margin-bottom: clamp(1.6rem, 4vw, 2.65rem);
+}
+.section-head h2 {
+  margin-top: .45rem;
+  font: 760 clamp(1.9rem, 3.7vw, 3.25rem)/1.15 var(--display-font);
+  letter-spacing: -.048em;
+}
+.section-head > p, .feature p, .note p { color: var(--muted); }
+.feature, .note { min-width: 0; }
+.feature {
+  background: var(--panel);
+  border-inline-start: 3px solid var(--accent);
+  padding: clamp(1.2rem, 3.2vw, 2.5rem);
+}
+.feature h3, .note h3 {
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  line-height: 1.35;
+  margin-bottom: .65rem;
+}
+.feature p + p { margin-top: .65rem; }
+.note + .note { border-top: 1px solid var(--line); margin-top: 1.2rem; padding-top: 1.2rem; }
+.tag-row { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .85rem; }
+.tag { background: var(--page); color: var(--muted); padding: .19rem .5rem; font-size: .8125rem; }
+.paired, .gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.85rem, 2.9vw, 2rem);
+  align-items: start;
+}
+.portrait { align-items: center; }
+.gallery { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); }
+.photo-stack, .image-grid { display: grid; gap: .75rem; }
+.image-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.photo {
+  aspect-ratio: var(--ratio);
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.vertical { --ratio: 3 / 4; }
+.landscape { --ratio: 4 / 3; }
+.photo a, .photo img { display: block; width: 100%; height: 100%; }
+.photo a { cursor: zoom-in; }
+.photo img { object-fit: contain; }
+video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(70vh, 40rem);
+  background: var(--art);
+}
+.image-viewer {
+  width: fit-content;
+  max-width: 92vw;
+  max-height: 91vh;
+  padding: .6rem;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--page);
+}
+.image-viewer::backdrop { background: rgb(0 0 0 / 78%); }
+html:has(.image-viewer[open]) { overflow: hidden; }
+.image-viewer img {
+  width: auto;
+  max-width: calc(92vw - 1.4rem);
+  max-height: 76vh;
+  object-fit: contain;
+}
+.image-viewer form { display: flex; justify-content: end; padding-bottom: .35rem; }
+.viewer-close {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  padding: 0 .7rem;
+  font: inherit;
+  color: var(--accent);
+  background: var(--page);
+  cursor: pointer;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .65rem 1rem;
+  padding-block: 1.4rem;
+  border-top: 1px solid var(--line);
+  font-size: .8125rem;
+  color: var(--muted);
+}
+@media (max-width: 65rem) {
+  :root { --header-offset: 7.15rem; }
+  .topbar-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; }
+  .chapters {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    overflow-x: auto;
+    scroll-padding-inline: .25rem;
+    padding: 0 .2rem .28rem;
+    scrollbar-width: thin;
+  }
+}
+
+@media (max-width: 48rem) {
+  .hero, .section-head, .paired, .gallery { grid-template-columns: minmax(0, 1fr); }
+  .hero h1 { font-size: clamp(2.05rem, 8.15vw, 3.75rem); }
+  .lede { font-size: .975rem; }
+}
+
+@media (max-width: 33rem) {
+  .chapters { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; padding: 0; }
+  .chapters a { padding-inline: .1rem; font-size: .8125rem; }
+  .chapters .wide-label { display: none; }
+  .chapters .short-label { display: inline; }
+  .image-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .viewfinder { min-height: 10rem; }
+  .brand span { margin-inline-start: .35rem; padding-inline-start: .35rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+@page { size: A4 landscape; margin: 12mm; }
+@media print {
+  :root { color-scheme: light; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .topbar { position: static; }
+  .topbar-inner { display: block; padding-inline: 0; }
+  .chapters, .archive-link, .skip-link { display: none; }
+  main { padding-inline: 0; }
+  .hero, section[id] { padding-block: 1.55rem; }
+  .hero h1 { font-size: 2.75rem; }
+  .section-head h2 { font-size: 1.9rem; }
+  .hero-art, .photo, .feature { break-inside: avoid; }
+  .image-viewer { display: none; }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#top">跳到报告正文</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">BALABALA <span>AI 创意设计</span></a>
+      <nav class="chapters" aria-label="月报章节">
+        <a href="#canvas" aria-label="巴拉智绘"><span class="wide-label">巴拉智绘</span><span class="short-label">智绘</span></a>
+        <a href="#vision" aria-label="巴拉视界"><span class="wide-label">巴拉视界</span><span class="short-label">视界</span></a>
+        <a href="#buddies" aria-label="夏日软糖"><span class="wide-label">夏日软糖</span><span class="short-label">软糖</span></a>
+        <a href="#mbox-video" aria-label="M-Box 视频"><span class="wide-label">M-Box 视频</span><span class="short-label">视频</span></a>
+        <a href="#home" aria-label="HOME 画册"><span class="wide-label">HOME 画册</span><span class="short-label">画册</span></a>
+        <a href="#mbox-store" aria-label="M-Box 陈列"><span class="wide-label">M-Box 陈列</span><span class="short-label">陈列</span></a>
+        <a href="#insight" aria-label="行业研学"><span class="wide-label">行业研学</span><span class="short-label">研学</span></a>
+      </nav>
+      <a class="archive-link" href="/monthly-reports/">月报档案</a>
+    </div>
+  </header>
+<main id="top" tabindex="-1">
+  <div class="hero" aria-labelledby="report-title">
+    <div>
+      <div class="eyebrow">JULY 2026 / MONTHLY REPORT</div>
+      <h1 id="report-title">巴拉智绘，<br><em>进入上线冲刺。</em></h1>
+      <p class="lede">巴拉智绘收束调试 / 巴拉视界筹备启动 / 商品视觉与画册资产持续落地</p>
+      <div class="hero-meta"><span class="beta">巴拉智绘 · 运维协议已明确</span></div>
+    </div>
+    <div class="hero-art">
+      <div class="viewfinder" aria-hidden="true"></div>
+      <div class="grid">
+        <div class="cell">
+          <small>BALA CANVAS</small>
+          <strong>项目完成度已达 90%+</strong>
+          <small>核心能力与主要流程基本落定</small>
+        </div>
+        <div class="cell">
+          <small>BALA VISION</small>
+          <strong>筹备启动</strong>
+          <small>项目申请与合同推进中</small>
+        </div>
+        <div class="cell">
+          <small>BUSINESS DELIVERY</small>
+          <strong>门店与画册</strong>
+          <small>Bala Buddies · M-Box · HOME</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <section id="canvas">
+    <header class="section-head">
+      <div><div class="section-index">BALA CANVAS</div><h2>核心基建：巴拉智绘进入上线冲刺</h2></div>
+
+    </header>
+    <div class="feature">
+          <h3>项目完成度已达 90%+</h3>
+
+          <p>本月，“巴拉智绘”AI辅助设计平台已进入最后调试阶段。核心能力与主要流程基本落定，当前重点集中在参数细节、异常场景与使用稳定性的收尾验证。</p>
+          <p>更关键的是，配套的<strong>后续运维协议已经明确</strong>，为上线后的问题响应、版本迭代与长期推广提供了更稳定的保障。</p>
+          <div class="tag-row">
+            <span class="tag">最后调试</span>
+            <span class="tag">运维协议明确</span>
+            <span class="tag">上线前验证</span>
+          </div>
+        </div>
+  </section>
+
+  <section id="vision">
+    <header class="section-head">
+      <div><div class="section-index">BALA VISION</div><h2>全新管线：巴拉视界开始筹备</h2></div>
+
+    </header>
+    <div class="feature">
+          <h3>申请与合同正在推进中</h3>
+          <p>继“智绘”打通静态视觉生成链路后，面向动态影像、空间视觉与更丰富内容表达的<strong>“巴拉视界”</strong>已经开始着手准备。</p>
+          <p>目前项目申请和合同流程正在推进。下一阶段将继续明确业务场景、交付边界、协同方式与评估标准，避免项目启动后目标发散。</p>
+          <div class="tag-row">
+            <span class="tag">立项准备</span>
+            <span class="tag">合同推进</span>
+            <span class="tag">场景拆解</span>
+          </div>
+        </div>
+  </section>
+
+  <section id="buddies">
+    <header class="section-head">
+      <div><div class="section-index">BALA BUDDIES</div><h2>终端落地：Bala Buddies 夏日软糖主题上新</h2></div>
+      <p>“夏日软糖主题”Bala Buddies 用品与家居系列已完成落地上线。现场陈列不仅呈现了主题色彩与角色资产，也验证了该主题在终端空间中的商品化表达能力。</p>
+    </header>
+    <div class="paired portrait">
+        <div>
+          <div class="note">
+            <h3>主题视觉已进入内评环节</h3>
+            <p>用品与家居系列完成从主题资产到陈列方案的转化，现场照片中的色彩、角色与包装语言形成了稳定统一的识别。</p>
+          </div>
+          <div class="note">
+            <h3>陈列效果可直接验证商品化表达</h3>
+            <p>竖构图照片保留完整货架信息，重点呈现主题在门店空间中的整体露出，而不是只展示单个商品细节。</p>
+          </div>
+        </div>
+        <div>
+          <div class="photo vertical">
+            <a href="assets/images/gummy_display.jpg" aria-label="放大查看：夏日软糖主题Bala Buddies用品和家居系列现场陈列"><img src="assets/images/gummy_display.jpg" alt="夏日软糖主题Bala Buddies用品和家居系列现场陈列" loading="lazy"></a>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section id="mbox-video">
+    <header class="section-head">
+      <div><div class="section-index">M-BOX VIDEO</div><h2>视听矩阵：M-Box 潮玩全系出击</h2></div>
+      <p>为127订货会现场制作的专属视频<strong>《M-Box 潮玩全系出击》</strong>已完成交付并用于现场展示。</p>
+    </header>
+    <video src="assets/video/mbox_video.mp4" autoplay loop muted playsinline controls></video>
+  </section>
+
+  <section id="home">
+    <header class="section-head">
+      <div><div class="section-index">HOME LOOKBOOK</div><h2>资产复用：HOME 画册视觉延展</h2></div>
+      <p>高质量画册资产正在跨产品线复用。HOME 产品线已在陈列主视觉与产品细节场景中使用相关画册物料，说明我们的视觉资产不只停留在单次交付，也开始承担更长链路的内容效率价值。</p>
+    </header>
+    <div class="gallery">
+        <div>
+          <div class="photo vertical">
+            <a href="assets/images/home_main.jpg" aria-label="放大查看：HOME陈列主图"><img src="assets/images/home_main.jpg" alt="HOME陈列主图" loading="lazy"></a>
+          </div>
+        </div>
+
+        <div class="photo-stack">
+          <div class="image-grid">
+            <div class="photo landscape"><a href="assets/images/home_detail_land_1.jpg" aria-label="放大查看：HOME 4:3细节图1"><img src="assets/images/home_detail_land_1.jpg" alt="HOME 4:3细节图1" loading="lazy"></a></div>
+            <div class="photo landscape"><a href="assets/images/home_detail_land_2.jpg" aria-label="放大查看：HOME 4:3细节图2"><img src="assets/images/home_detail_land_2.jpg" alt="HOME 4:3细节图2" loading="lazy"></a></div>
+            <div class="photo landscape"><a href="assets/images/home_detail_land_3.jpg" aria-label="放大查看：HOME 4:3细节图3"><img src="assets/images/home_detail_land_3.jpg" alt="HOME 4:3细节图3" loading="lazy"></a></div>
+            <div class="photo landscape"><a href="assets/images/home_detail_land_4.jpg" aria-label="放大查看：HOME 4:3细节图4"><img src="assets/images/home_detail_land_4.jpg" alt="HOME 4:3细节图4" loading="lazy"></a></div>
+          </div>
+          <div class="image-grid">
+            <div class="photo vertical"><a href="assets/images/home_detail_port_1.jpg" aria-label="放大查看：HOME 3:4细节图1"><img src="assets/images/home_detail_port_1.jpg" alt="HOME 3:4细节图1" loading="lazy"></a></div>
+            <div class="photo vertical"><a href="assets/images/home_detail_port_2.jpg" aria-label="放大查看：HOME 3:4细节图2"><img src="assets/images/home_detail_port_2.jpg" alt="HOME 3:4细节图2" loading="lazy"></a></div>
+            <div class="photo vertical"><a href="assets/images/home_detail_port_3.jpg" aria-label="放大查看：HOME 3:4细节图3"><img src="assets/images/home_detail_port_3.jpg" alt="HOME 3:4细节图3" loading="lazy"></a></div>
+            <div class="photo vertical"><a href="assets/images/home_detail_port_4.jpg" aria-label="放大查看：HOME 3:4细节图4"><img src="assets/images/home_detail_port_4.jpg" alt="HOME 3:4细节图4" loading="lazy"></a></div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section id="mbox-store">
+    <header class="section-head">
+      <div><div class="section-index">M-BOX DISPLAY</div><h2>资产复用：M-Box 终端体验与产品细节</h2></div>
+      <p>除《M-Box 潮玩全系出击》在门头大屏和现场场景中的使用外，M-Box 产品陈列与产品细节也采用了我们输出的画册资源，进一步放大了既有资产的使用半径。</p>
+    </header>
+    <div class="paired">
+        <div class="photo-stack">
+          <div class="photo landscape"><a href="assets/images/mbox_store_1.jpg" aria-label="放大查看：M-Box门头现场图1"><img src="assets/images/mbox_store_1.jpg" alt="M-Box门头现场图1" loading="lazy"></a></div>
+          <div class="photo landscape"><a href="assets/images/mbox_store_2.jpg" aria-label="放大查看：M-Box门头现场图2"><img src="assets/images/mbox_store_2.jpg" alt="M-Box门头现场图2" loading="lazy"></a></div>
+        </div>
+        <div class="photo-stack">
+          <div class="photo landscape"><a href="assets/images/mbox_product_1.jpg" aria-label="放大查看：M-Box产品细节图1"><img src="assets/images/mbox_product_1.jpg" alt="M-Box产品细节图1" loading="lazy"></a></div>
+          <div class="photo landscape"><a href="assets/images/mbox_product_2.jpg" aria-label="放大查看：M-Box产品细节图2"><img src="assets/images/mbox_product_2.jpg" alt="M-Box产品细节图2" loading="lazy"></a></div>
+        </div>
+      </div>
+  </section>
+
+  <section id="insight">
+    <header class="section-head">
+      <div><div class="section-index">INDUSTRY INSIGHT</div><h2>行业前沿：阿里 × 安踏 研学情报</h2></div>
+      <p>本月同步了阿里侧关键进展：安踏鞋品模型的开发路径说明，垂类模型仍有现实价值，但成本、数据体量与模型代际变化会持续影响后续路线选择。</p>
+    </header>
+    <div class="paired">
+        <div>
+          <div class="photo landscape">
+            <a href="assets/images/industry_insight.jpg" aria-label="放大查看：阿里安踏研学情报配图"><img src="assets/images/industry_insight.jpg" alt="阿里安踏研学情报配图" loading="lazy"></a>
+          </div>
+        </div>
+        <div>
+          <div class="note">
+            <h3>外部头部品牌也在加速验证</h3>
+            <p>阿里协助安踏研发的“灵龙设计模型”依托通义千问大模型基础开发，目前主要聚焦草图概念阶段。这个案例说明，AI设计已经进入头部品牌的重点探索方向，且<strong>天猫、淘宝等消费数据</strong>正在被纳入趋势洞察链路。</p>
+          </div>
+          <div class="note">
+            <h3>行业投入证明赛道价值</h3>
+            <p>安踏侧投入<strong>1名PM、1名算法、1名工作流同学</strong>，阿里侧投入<strong>约10人团队</strong>，围绕鞋品模型开发<strong>半年</strong>。训练体量达到<strong>15万张</strong>通用特征学习、<strong>3万张</strong>细节特征学习和<strong>5千张</strong>短板补足，说明品牌专属AI设计能力已经值得被系统性投入。</p>
+          </div>
+          <div class="note">
+            <h3>我们的轻量化路径更具弹性</h3>
+            <p>他们选择垂类模型，主要因为<strong>推理成本更可控</strong>，且项目启动时通用模型的服饰理解与细节控制能力还在快速发展。随着通用模型持续迭代，我们有机会用更轻的工作流、更快的试错节奏持续接近业务结果，同时为后续专属能力沉淀保留升级空间。</p>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <div class="footer"><span>BALABALA / AI创意设计</span><span>JULY 2026 · INTERNAL REPORT</span></div>
+</main>
+<!-- report-nav:start -->
+<style>
+html body .rn-bar{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:25;display:flex;align-items:stretch;height:44px;max-width:calc(100vw - 24px);margin:0;padding:0 4px;background:rgba(17,17,17,.9);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);color:#f3f2ee;border:1px solid rgba(255,255,255,.08);border-radius:999px;box-shadow:0 12px 32px rgba(0,0,0,.18);font:500 12px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif;letter-spacing:.08em;-webkit-font-smoothing:antialiased;transition:opacity .3s,transform .3s}
+html body .rn-bar *{box-sizing:border-box;margin:0}
+html body .rn-bar a,html body .rn-bar .rn-i{display:flex;align-items:center;gap:9px;padding:0 15px;border-radius:999px;color:#f3f2ee;text-decoration:none;white-space:nowrap;background:transparent;transition:background .25s}
+html body .rn-bar a:hover{background:rgba(255,255,255,.1)}
+html body .rn-bar a:focus-visible{outline:1px solid #f3f2ee;outline-offset:-4px}
+html body .rn-bar .rn-dot{width:7px;height:7px;border-radius:50%;background:#f3f2ee;flex:none}
+html body .rn-bar .rn-sep{width:1px;align-self:center;height:16px;background:rgba(255,255,255,.2);flex:none}
+html body .rn-bar .rn-cur{color:#9a9993;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.16em;font-size:11px}
+html body .rn-bar .rn-off{color:#5d5c58}
+html body .rn-space{height:84px}
+@media (max-width:480px){html body .rn-bar .rn-cur,html body .rn-bar .rn-sep.rn-s2{display:none}html body .rn-bar a,html body .rn-bar .rn-i{padding:0 12px}}
+@media print{html body .rn-bar,html body .rn-space{display:none}}
+</style>
+<div class="rn-space" aria-hidden="true"></div>
+<div class="rn-bar" role="navigation" aria-label="月度汇报导航"><a class="rn-home" href="/monthly-reports/"><span class="rn-dot" aria-hidden="true"></span>月报档案</a><span class="rn-sep" aria-hidden="true"></span><a class="rn-prev" href="/monthly-reports/2026-06/" aria-label="上一期：6月">← 6月</a><span class="rn-i rn-cur">No.04 · 07</span><a class="rn-next" href="/monthly-reports/2026-08/" aria-label="下一期：8月">8月 →</a></div>
+<!-- report-nav:end -->
+  <script>
+    const nav = document.querySelector('.chapters');
+    const links = [...nav.querySelectorAll('a')];
+    const sections = links.map(link => document.querySelector(link.hash));
+    const header = document.querySelector('.topbar');
+    let observer;
+
+    function observeChapters() {
+      observer?.disconnect();
+      const offset = Math.min(innerHeight - 1, Math.ceil(header.getBoundingClientRect().bottom + 50));
+      observer = new IntersectionObserver(() => {
+        const active = sections.findLastIndex(section => section.getBoundingClientRect().top <= offset);
+        links.forEach((link, index) => {
+          if (index === active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+        const link = links[active];
+        if (!link) return;
+        const { left, right } = link.getBoundingClientRect();
+        const bounds = nav.getBoundingClientRect();
+        if (left < bounds.left || right > bounds.right) {
+          nav.scrollLeft += (left + right - bounds.left - bounds.right) / 2;
+        }
+      }, { rootMargin: `-${offset}px 0px -${innerHeight - offset - 1}px 0px` });
+      sections.forEach(section => observer.observe(section));
+    }
+
+    addEventListener('resize', observeChapters);
+    observeChapters();
+  </script>
+  <dialog class="image-viewer" aria-label="图片预览">
+    <form method="dialog"><button class="viewer-close" aria-label="关闭图片预览">关闭</button></form>
+    <img alt="">
+  </dialog>
+  <script>
+    const viewer = document.querySelector('.image-viewer');
+    const preview = viewer.querySelector('img');
+    document.querySelectorAll('.photo a').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !viewer.showModal) return;
+        event.preventDefault();
+        preview.src = link.href;
+        preview.alt = link.querySelector('img').alt;
+        viewer.showModal();
+      });
+    });
+    viewer.addEventListener('click', event => {
+      if (event.target === viewer) viewer.close();
+    });
+  </script>
+</body>
+</html>

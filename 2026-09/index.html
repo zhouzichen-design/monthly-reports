@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>9月 AI创新与应用月度汇报 | Bala Canvas &amp; Bala Vision</title>
+  <style>
+:root {
+  color-scheme: light dark;
+  --page: #f4f1ea;
+  --panel: #eae5f1;
+  --ink: #161514;
+  --muted: #3b3936;
+  --line: #d9d4c9;
+  --accent: #5a4fa0;
+  --issue-color: #5a4fa0;
+  --accent-bg: #ebe5f4;
+  --success: #385b43;
+  --art: #221d37;
+  --art-line: #76688f;
+  --art-heading: #f6efff;
+  --art-text: #e5d9ef;
+  --glass: rgb(244 241 234 / 94%);
+  --gutter: clamp(1.125rem, 5vw, 4rem);
+  --measure: 72rem;
+  --section-gap: clamp(3rem, 5.4vw, 5rem);
+  --header-offset: 5.25rem;
+  --badge-bg: #ebe5f4;
+  --badge-ink: #4e4085;
+  --display-font: "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  --label-font: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --page: #201b2b;
+    --panel: #312742;
+    --ink: #f4edf9;
+    --muted: #ded2e8;
+    --line: #675778;
+    --accent: #c8b6ff;
+    --accent-bg: #463458;
+    --success: #acd9b7;
+    --glass: rgb(32 27 43 / 94%);
+  }
+}
+@media screen and (prefers-contrast: more) {
+  :root { --muted: #262629; --line: #77767c; }
+}
+@media screen and (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root { --muted: #eee; --line: #9d9ca2; }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--page); color: var(--ink); font-size: 1rem; line-height: 1.68; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+main:focus { outline: none; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, figure { margin: 0; }
+h2, h3 { text-wrap: pretty; }
+ul { margin: .8rem 0 0; padding-inline-start: 1.25em; }
+li + li { margin-top: .3rem; }
+
+.skip-link {
+  position: fixed;
+  z-index: 6;
+  inset: .5rem auto auto .5rem;
+  translate: 0 -150%;
+  padding: .65rem 1rem;
+  background: var(--page);
+}
+.skip-link:focus { translate: 0; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding-top: env(safe-area-inset-top, 0px);
+  border-bottom: 1px solid var(--line);
+  background: var(--page);
+}
+
+@media screen and (prefers-reduced-transparency: no-preference) and (prefers-contrast: no-preference),
+       screen and (prefers-reduced-transparency: no-preference) and (prefers-contrast: less) {
+  @supports (backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px)) {
+    .topbar {
+      background: var(--glass);
+      -webkit-backdrop-filter: saturate(1.2) blur(15px);
+      backdrop-filter: saturate(1.2) blur(15px);
+    }
+  }
+}
+
+.topbar-inner, main {
+  max-width: calc(var(--measure) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+
+.topbar-inner {
+  min-height: 3.9rem;
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+  gap: clamp(.65rem, 2vw, 1.5rem);
+  align-items: center;
+}
+
+.brand {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  min-height: 44px;
+  font-size: .875rem;
+  font-weight: 750;
+  letter-spacing: .035em;
+  white-space: nowrap;
+}
+.brand span {
+  margin-inline-start: .55rem;
+  padding-inline-start: .55rem;
+  border-inline-start: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .8125rem;
+  font-weight: 550;
+  letter-spacing: 0;
+}
+
+.chapters { display: flex; gap: .125rem; min-width: 0; }
+.short-label { display: none; }
+.chapters a, .archive-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: .72rem;
+  font-size: .875rem;
+  font-weight: 575;
+  white-space: nowrap;
+}
+.chapters a { position: relative; color: var(--muted); }
+.chapters a::after {
+  content: "";
+  position: absolute;
+  inset: auto .55rem 0;
+  height: 2px;
+  background: var(--accent);
+  scale: 0 1;
+}
+.chapters a[aria-current] { background: var(--panel); color: var(--ink); font-weight: 725; }
+.chapters a[aria-current]::after { scale: 1 1; }
+.archive-link { justify-self: end; padding-inline-end: 0; color: var(--accent); }
+@media (hover: hover) {
+  .chapters a:hover { background: var(--panel); color: var(--ink); }
+  .archive-link:hover { text-decoration: underline; text-underline-offset: .25em; }
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  gap: clamp(1.65rem, 4.9vw, 4.5rem);
+  align-items: center;
+  padding-block: clamp(2.6rem, 4.9vw, 4.4rem) clamp(2.7rem, 4.5vw, 4rem);
+}
+.eyebrow, .section-index, .kicker, .phase {
+  font-size: .75rem;
+  line-height: 1.45;
+  letter-spacing: .10em;
+  font-weight: 700;
+  font-family: var(--label-font);
+  color: var(--accent);
+}
+.eyebrow { border-left: 3px solid var(--issue-color); padding-left: .65rem; }
+.hero h1 {
+  margin-block: .9rem 1.3rem;
+  font-family: var(--display-font);
+  font-size: clamp(2.05rem, 4.45vw, 4rem);
+  line-height: 1.095;
+  letter-spacing: -.045em;
+  font-weight: 800;
+}
+.hero h1 em { color: var(--accent); font-style: normal; }
+.lede { max-width: 34rem; font-size: clamp(1rem, 1.45vw, 1.1875rem); color: var(--muted); }
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem 1rem;
+  margin-top: 1.55rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
+.beta {
+  padding: .36rem .7rem;
+  display: inline-block;
+  color: var(--badge-ink);
+  background: var(--badge-bg);
+  font-weight: 650;
+}
+
+.hero-art {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--art);
+  color: var(--art-text);
+}
+.viewfinder {
+  position: relative;
+  z-index: 0;
+  min-width: 0;
+  min-height: 12.25rem;
+  aspect-ratio: 2 / 1;
+  background: var(--art) url("assets/ink-pattern.webp") center / cover no-repeat;
+}
+.hero-art .grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem clamp(.8rem, 2vw, 1.25rem);
+  padding: clamp(1.15rem, 2.6vw, 2rem);
+  border-top: 1px solid var(--art-line);
+}
+.hero-art .cell { min-width: 0; }
+.hero-art .cell:first-child {
+  grid-column: 1 / -1;
+  padding-bottom: clamp(.9rem, 2vw, 1.2rem);
+  border-bottom: 1px solid var(--art-line);
+}
+.hero-art strong {
+  display: block;
+  margin-block: .52rem .22rem;
+  font-size: clamp(1.075rem, 2vw, 1.6rem);
+  line-height: 1.17;
+  letter-spacing: -.04em;
+  color: var(--art-heading);
+}
+.hero-art .cell:first-child strong {
+  margin-block: .7rem .55rem;
+  font-size: clamp(1.55rem, 2.85vw, 2.85rem);
+}
+.hero-art small { display: block; font-size: .8125rem; line-height: 1.5; }
+.hero-art small:first-child {
+  font: 750 .72rem/1.5 var(--label-font);
+  letter-spacing: .095em;
+}
+
+section[id] {
+  scroll-margin-top: calc(var(--header-offset) + env(safe-area-inset-top, 0px));
+  padding-block: var(--section-gap);
+  border-top: 1px solid var(--line);
+}
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 1.15rem clamp(1.35rem, 4.75vw, 4rem);
+  margin-bottom: clamp(1.6rem, 4vw, 2.65rem);
+}
+.section-head h2 {
+  font-family: var(--display-font);
+  margin-top: .45rem;
+  font-size: clamp(1.9rem, 3.7vw, 3.25rem);
+  font-weight: 760;
+  letter-spacing: -.048em;
+  line-height: 1.15;
+}
+.section-head p { max-width: 33rem; }
+.section-head p, .summary-main p, article p, article ul, .roadmap-item p { color: var(--muted); }
+.summary-main h3, article h3, .roadmap-item h3 {
+  margin-block: .45rem .7rem;
+  font-size: clamp(1.19rem, 1.8vw, 1.45rem);
+  font-weight: 720;
+  line-height: 1.35;
+  letter-spacing: -.02em;
+}
+.summary-main h3 { margin-top: 0; font-size: clamp(1.3rem, 2.2vw, 1.7rem); }
+.summary-main p + p { margin-top: .65rem; }
+
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(1.3rem, 4vw, 3rem);
+  align-items: center;
+  padding: clamp(1.35rem, 3.2vw, 2.5rem);
+  border-inline-start: 3px solid var(--accent);
+  background: var(--panel);
+}
+.summary-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.9rem, 2vw, 1.5rem); }
+.metric, .stat { min-width: 0; }
+.metric .value, .stat .num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  letter-spacing: -.04em;
+  line-height: 1.12;
+}
+.metric .value { font-size: clamp(1.65rem, 3.4vw, 2.75rem); }
+.metric.accent .value { color: var(--accent); }
+.metric .label, .stat .caption {
+  margin-top: .45rem;
+  font-size: .875rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.stats { margin-top: 1.35rem; border-block: 1px solid var(--line); }
+.stat { padding: 1.25rem .85rem 1.25rem 1.25rem; }
+.stat + .stat { border-inline-start: 1px solid var(--line); }
+.stat .num { font-size: clamp(1.05rem, 2.15vw, 1.8rem); }
+
+.roadmap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.roadmap-item { min-width: 0; padding-inline: clamp(1rem, 2vw, 1.6rem); }
+.roadmap-item:first-child { padding-inline-start: 0; }
+.roadmap-item:last-child { padding-inline-end: 0; }
+.roadmap-item + .roadmap-item { border-inline-start: 1px solid var(--line); }
+.chip {
+  display: inline-block;
+  padding: .19rem .5rem;
+  border-radius: .4rem;
+  background: var(--panel);
+  font-size: .8125rem;
+  color: var(--muted);
+}
+.chip { margin: .75rem .3rem 0 0; }
+.status { margin-top: auto; padding-top: .9rem; font-size: .875rem; font-weight: 650; color: var(--success); }
+.status::before {
+  content: "";
+  display: inline-block;
+  width: .38rem;
+  height: .38rem;
+  margin-inline-end: .45rem;
+  background: currentColor;
+  vertical-align: .115rem;
+}
+.upgrade-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.upgrade, .project { min-width: 0; padding: clamp(1.2rem, 2.65vw, 2rem); background: var(--panel); }
+.upgrade.full { grid-column: 1 / -1; }
+.upgrade.full:first-child { background: var(--accent-bg); }
+.upgrade:not(.full) .chip { background: var(--page); }
+.media-card {
+  display: grid;
+  grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.45rem);
+  padding: clamp(1.05rem, 2.6vw, 2rem);
+  background: var(--panel);
+}
+.media-card img { width: 100%; object-fit: contain; }
+.media-caption { min-width: 0; }
+.preview-image { display: block; }
+.preview-image span {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  font-size: .875rem;
+}
+.preview-image:is(:hover, :focus-visible) span { text-decoration: underline; text-underline-offset: .25em; }
+.photo-viewer {
+  width: fit-content;
+  max-width: 96vw;
+  max-height: 92dvh;
+  overflow: hidden;
+  padding: clamp(.4rem, 1.2vw, 1rem);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--page);
+}
+.photo-viewer::backdrop { background: rgb(0 0 0 / 72%); }
+.photo-viewer form { display: flex; justify-content: flex-end; margin-bottom: .55rem; }
+.photo-viewer button {
+  min-height: 44px;
+  padding-inline: .75rem;
+  border: 1px solid var(--line);
+  color: var(--accent);
+  background: var(--page);
+  font: inherit;
+  cursor: pointer;
+}
+.photo-viewer button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.photo-viewer img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(92dvh - 5rem); object-fit: contain; }
+html:has(.photo-viewer[open]) { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .chapters a { transition: background-color 140ms ease-out, color 140ms ease-out; }
+  .chapters a::after { transition: scale 160ms ease-out; }
+  .photo-viewer[open] { animation: photo-in 180ms ease-out; }
+  @keyframes photo-in { from { opacity: 0; scale: .99; } }
+}
+.usage-meter {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: .4rem;
+  margin-top: .6rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: .5rem;
+  background: var(--line);
+}
+.usage-meter::-webkit-meter-bar {
+  height: .4rem;
+  border: 0;
+  background: var(--line);
+}
+.usage-meter::-webkit-meter-optimum-value { background: var(--accent); }
+.usage-meter::-moz-meter-bar { background: var(--accent); }
+.media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.media-stack { display: block; }
+.media-card video { display: block; width: 100%; height: auto; background: var(--art); }
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .65rem 1rem;
+  padding-block: 1.4rem;
+  border-top: 1px solid var(--line);
+  font-size: .8125rem;
+  color: var(--muted);
+}
+@media (max-width: 65rem) {
+  :root { --header-offset: 7.15rem; }
+  .topbar-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; }
+  .chapters {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    overflow-x: auto;
+    scroll-padding-inline: .25rem;
+    padding: 0 .2rem .28rem;
+    scrollbar-width: thin;
+  }
+}
+
+@media (max-width: 48rem) {
+  .hero, .section-head, .summary, .media-card { grid-template-columns: minmax(0, 1fr); }
+  .hero h1 { font-size: clamp(2.05rem, 8.15vw, 3.75rem); }
+  .lede { font-size: .975rem; }
+  .summary { align-items: start; }
+  .roadmap { grid-template-columns: minmax(0, 1fr); }
+  .roadmap-item, .roadmap-item:first-child, .roadmap-item:last-child { padding: 1.1rem 0; }
+  .roadmap-item + .roadmap-item { border-inline-start: 0; border-top: 1px solid var(--line); }
+}
+
+@media (max-width: 33rem) {
+  .chapters { display: grid; grid-template-columns: repeat(6, minmax(max-content, 1fr)); gap: 0; padding: 0; }
+  .chapters a { padding-inline: .1rem; font-size: .8125rem; }
+  .chapters .wide-label { display: none; }
+  .chapters .short-label { display: inline; }
+  .stats, .summary-side { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat:nth-child(3) { border-inline-start: 0; }
+  .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .upgrade-grid, .media-grid { grid-template-columns: minmax(0, 1fr); }
+  .viewfinder { min-height: 10rem; }
+  .brand span { margin-inline-start: .35rem; padding-inline-start: .35rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+@page { size: A4 landscape; margin: 12mm; }
+@media print {
+  :root { color-scheme: light; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .topbar { position: static; }
+  .topbar-inner { display: block; padding-inline: 0; }
+  .chapters, .archive-link, .skip-link, .photo-viewer { display: none; }
+  main { padding-inline: 0; }
+  .hero, section[id] { padding-block: 1.55rem; }
+  .hero h1 { font-size: 2.75rem; }
+  .section-head h2 { font-size: 1.9rem; }
+  .hero-art, .summary, .media-card, .upgrade, .project, .roadmap-item { break-inside: avoid; }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#top">跳到报告正文</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">BALABALA <span>AI 创意设计</span></a>
+      <nav class="chapters" aria-label="月报章节">
+        <a href="#overview" aria-label="本月摘要"><span class="wide-label">本月摘要</span><span class="short-label">摘要</span></a>
+        <a href="#training" aria-label="全员培训"><span class="wide-label">全员培训</span><span class="short-label">培训</span></a>
+        <a href="#upgrade" aria-label="能力升级"><span class="wide-label">能力升级</span><span class="short-label">升级</span></a>
+        <a href="#usage" aria-label="使用概览"><span class="wide-label">使用概览</span><span class="short-label">概览</span></a>
+        <a href="#projects" aria-label="项目进展"><span class="wide-label">项目进展</span><span class="short-label">项目</span></a>
+        <a href="#next">下一步</a>
+      </nav>
+      <a class="archive-link" href="/monthly-reports/">月报档案</a>
+    </div>
+  </header>
+<main id="top" tabindex="-1">
+  <div class="hero" aria-labelledby="report-title">
+    <div>
+      <div class="eyebrow">SEPTEMBER 2026 / MONTHLY REPORT</div>
+      <h1 id="report-title">把 AI 从工具<br>推进成<em>业务能力</em>。</h1>
+      <p class="lede">9 月围绕 Bala Canvas 的规模化使用、设计流程提速与实体样品验证持续落地，完成从“会用”到“用出结果”的关键推进。</p>
+      <div class="hero-meta"><span class="beta">巴拉智绘 · 全员培训完成</span></div>
+    </div>
+    <div class="hero-art">
+      <div class="viewfinder" aria-hidden="true"></div>
+      <div class="grid">
+        <div class="cell">
+          <small>BALA CANVAS</small>
+          <strong>全员培训完成</strong>
+          <small>设计师使用覆盖持续扩大</small>
+        </div>
+        <div class="cell">
+          <small>SCALE</small>
+          <strong>21.48M</strong>
+          <small>累计使用量（Token）</small>
+        </div>
+        <div class="cell">
+          <small>DELIVERY</small>
+          <strong>从画布到实物</strong>
+          <small>内裤专项与 3D 打印闭环</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="overview"><div class="section-head"><div><div class="section-index">01 / EXECUTIVE SUMMARY</div><h2>本月经营摘要</h2></div><p>9 月的核心成果，是把平台能力进一步嵌入真实业务流程：培训扩大使用面，功能升级提升单位效率，专项项目验证交付价值。</p></div>
+    <div class="summary"><div class="summary-main"><h3>从“平台上线”进入“业务复用”阶段</h3><p>截至 9 月 25 日，巴拉智绘已形成较稳定的使用规模。平台不再只是创意探索工具，而是开始承担设计表达、方案迭代、品类拓展和生产验证等连续环节。围绕设计师全员培训、内裤专项闭环、M-box 订货会支持与 3D 打印，9 月已形成可被复用的业务样板。</p></div><div class="summary-side"><div class="metric accent"><div class="value">83.33%</div><div class="label">用户已使用 / 整体活跃率</div></div><div class="metric"><div class="value">589.67%</div><div class="label">使用量较上一统计周期提升</div></div></div></div>
+    <div class="stats"><div class="stat"><div class="num">21,482,386</div><div class="caption">累计使用量（Token）</div></div><div class="stat"><div class="num">80 / 96</div><div class="caption">已使用人数 / 总人数</div><meter class="usage-meter" min="0" max="96" value="80" aria-label="设计师使用覆盖率，96 人中已有 80 人使用"></meter></div><div class="stat"><div class="num">223,775</div><div class="caption">人均使用量（Token）</div></div><div class="stat"><div class="num">16 人</div><div class="caption">尚未使用，仍有覆盖空间</div></div></div>
+  </section>
+
+  <section id="training"><div class="section-head"><div><div class="section-index">02 / ENABLEMENT</div><h2>培训完成：让更多设计师快速上手</h2></div><p>完成巴拉事业部设计师全员培训宣讲，并为未参会人员补齐 5 分钟速通教程，形成“统一启动 + 异步补课”的赋能链路。</p></div>
+    <div class="media-grid"><article class="media-card media-stack"><figure><a class="preview-image" href="assets/training.jpg" target="_blank" rel="noopener"><img src="assets/training.jpg" alt="巴拉事业部设计师全员培训宣讲现场"><span>查看大图</span></a></figure><div class="media-caption"><h3>全员宣讲已完成</h3><p>以真实设计工作流为主线，统一平台认知、入口和使用方法，推动主动尝试转化为团队共识。</p></div></article><article class="media-card media-stack"><figure><video controls preload="metadata" playsinline><source src="assets/tutorial.mp4" type="video/mp4">您的浏览器不支持视频播放。</video></figure><div class="media-caption"><h3>5 分钟速通教程已上线</h3><p>为未参会设计师提供低门槛、可重复观看的快速上手路径，降低培训遗漏带来的使用断点。</p></div></article></div>
+  </section>
+
+  <section id="upgrade"><div class="section-head"><div><div class="section-index">03 / PRODUCT UPGRADE</div><h2>巴拉智绘 Bala Canvas 9 月能力升级</h2></div><p>巴拉智绘 Bala Canvas 持续迭代中。本月升级围绕四个关键词展开：效率提速、品类细分、批量生成、低成本高频操作，产品能力进一步贴近设计与生产端的具体任务。</p></div>
+    <div class="upgrade-grid"><article class="upgrade full"><div class="kicker">CORE CAPABILITY</div><h3>「拓展 LOOKS」：从单次生成走向批量搭配</h3><p>补齐婴幼产品线，增强模特、搭配与场景约束能力，让同一设计方向可以更快形成成组方案。</p><span class="chip">男婴童 / 女婴童</span><span class="chip">最高 7 套 LOOK 同时换装</span><span class="chip">支持指定模特头部参考</span><span class="chip">自然语言场景引导</span></article><article class="upgrade"><div class="kicker">PATTERN & PRODUCT</div><h3>图案与单品延展</h3><p>让单款快速裂变为系列，支持自定义生成数量；上线单图拓展、系列图案拓展，单次可出 5 图。</p><ul><li>5 种限定修改方向自由组合</li><li>图案和产品从探索走向批量化</li></ul></article><article class="upgrade"><div class="kicker">PRODUCTION READY</div><h3>专项品类与生产端优化</h3><p>针对四角裤小类优化款式创作；线稿一键转矢量；服装实物支持定向输入，精准提取指定品类。</p><ul><li>更匹配工艺结构与细节</li><li>减少后续整理与返工成本</li></ul></article><article class="upgrade"><div class="kicker">CANVAS TOOLCHAIN</div><h3>画布交互与免算力工具</h3><p>支持快捷粘贴图片、图片裁剪，并接入纯代码抠图算法。纯色背景下可高频批量处理，不消耗算力成本。</p></article><article class="upgrade"><div class="kicker">ENABLEMENT</div><h3>内部赋能落地</h3><p>5 分钟速通视频教程上线，打通未参会人员的快速上手链路，帮助平台能力真正进入团队日常。</p></article></div>
+  </section>
+
+  <section id="usage"><div class="section-head"><div><div class="section-index">04 / USAGE SNAPSHOT</div><h2>巴拉智绘 Bala Canvas 使用概览</h2></div><p>数据来源于平台使用概览页面，统计周期为 2026.08.25 - 2026.09.25，当前覆盖已开通账号的设计团队。</p></div><div class="summary"><div class="summary-main"><h3>使用规模持续扩大，平台价值开始进入业务日常</h3><p>截至 9 月 25 日，巴拉智绘 Bala Canvas 已有 80 位用户产生使用行为，整体活跃率达到 83.33%。平台已覆盖多个设计场景，并在 HOME 产品线、M-box 项目、婴幼童设计、城市户外设计等方向形成较明确的使用基础。</p></div><div class="summary-side"><div class="metric accent"><div class="value">80 / 96</div><div class="label">已使用人数 / 总人数</div></div><div class="metric"><div class="value">83.33%</div><div class="label">整体活跃率</div></div></div></div><div class="stats"><div class="stat"><div class="num">TOP 1</div><div class="caption">HOME 产品线人均使用量 1,049,403</div></div><div class="stat"><div class="num">TOP 2</div><div class="caption">M-box 项目人均使用量 371,812</div></div><div class="stat"><div class="num">17 / 21</div><div class="caption">婴幼童设计已使用人数</div></div><div class="stat"><div class="num">8 / 8</div><div class="caption">城市户外设计已使用人数</div></div></div></section>
+
+  <section id="projects"><div class="section-head"><div><div class="section-index">05 / BUSINESS DELIVERY</div><h2>重点项目进展</h2></div><p>本月重点从“功能发布”延伸到“业务交付”，以下项目分别推进，形成可验证、可复用的业务样板。</p></div></section>
+  <section id="underwear"><div class="section-head"><div><div class="section-index">05.1 / BALA CANVAS</div><h2>内裤专项一期</h2></div><p>针对男童平角裤的专项项目已完成闭环，实际使用的业务伙伴反馈高度认可，验证了从款式创作到业务使用的落地价值。</p></div><article class="media-card"><figure><video controls preload="metadata" playsinline><source src="assets/underwear.mp4" type="video/mp4">您的浏览器不支持视频播放。</video></figure><div class="media-caption"><h3>内裤专项一期演示</h3><p>男童平角裤项目已完成从方案到使用验证的闭环，后续将以此为样板，逐步推进其他细分品类，沉淀可复用的方法和能力。</p></div></article></section>
+  <section id="vision"><div class="section-head"><div><div class="section-index">05.2 / BALA VISION</div><h2>巴拉视界 Bala Vision</h2></div><p>巴拉视界 Bala Vision 正在高速推进中，围绕模特建模与虚拟摄影持续提升模特外观、体型与镜头角度的可控性。</p></div><div class="project"><p>为服装展示和视觉内容生成提供更稳定的基础，推动模特与镜头从固定选择走向自由调整。</p><div class="status">持续推进中</div></div></section>
+  <section id="mbox"><div class="section-head"><div><div class="section-index">05.3 / M-BOX</div><h2>M-box 227 订货会视频支持</h2></div><p>支持 M-box 227 订货会视频内容制作与交付，让 AI 生成与产品表达更直接地服务业务场景。</p></div><article class="media-card"><figure><video controls preload="metadata" playsinline><source src="assets/mbox.mp4" type="video/mp4">您的浏览器不支持视频播放。</video></figure><div class="media-caption"><h3>M-box 227 订货会视频</h3><p>面向订货会场景完成内容支持，强化平台能力与具体业务节点的连接。</p></div></article></section>
+  <section id="printing"><div class="section-head"><div><div class="section-index">05.4 / 3D WORKSTATION</div><h2>M-box 样品 3D 打印支持</h2></div><p>M-box 样品 3D 打印支持已经闭环，后续推进喷色处理，进一步缩短从视觉创意到实物验证的路径。</p></div><article class="media-card"><figure><a class="preview-image" href="assets/print.jpeg" target="_blank" rel="noopener"><img src="assets/print.jpeg" alt="M-box 样品 3D 打印实例"><span>查看大图</span></a></figure><div class="media-caption"><h3>3D 打印样品已闭环</h3><p>完成样品从图像/模型到打印实物的验证，后续将推进喷色处理，让实体样品更接近最终展示与评审状态。</p></div></article></section>
+
+  <section id="next"><div class="section-head"><div><div class="section-index">06 / NEXT MOVES</div><h2>下一阶段重点</h2></div><p>以已验证的能力和项目为基础，把平台能力进一步转化为可复用、可规模化复制的业务资产。</p></div><div class="roadmap"><div class="roadmap-item"><div class="phase">01 / CATEGORY</div><h3>扩展内裤专项品类</h3><p>以男童平角裤一期为样板，逐步推进其他细分品类，沉淀可复用的方法和能力。</p></div><div class="roadmap-item"><div class="phase">02 / VISION</div><h3>推进巴拉视界 Bala Vision</h3><p>持续推进巴拉视界 Bala Vision 建设，提升模特与镜头的可控性，服务更多视觉内容场景。</p></div><div class="roadmap-item"><div class="phase">03 / DELIVERY</div><h3>完成 3D 打印后处理</h3><p>推进 M-box 样品喷色处理，进一步打通从数字创意到实体样品的交付链路。</p></div></div></section>
+  <div class="footer"><span>BALABALA / AI创意设计</span><span>SEPTEMBER 2026 · INTERNAL REPORT</span></div>
+</main>
+<dialog class="photo-viewer" aria-label="照片">
+  <form method="dialog"><button autofocus>关闭图片</button></form>
+  <img alt="">
+</dialog>
+<!-- report-nav:start -->
+<style>
+html body .rn-bar{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:25;display:flex;align-items:stretch;height:44px;max-width:calc(100vw - 24px);margin:0;padding:0 4px;background:rgba(17,17,17,.9);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);color:#f3f2ee;border:1px solid rgba(255,255,255,.08);border-radius:999px;box-shadow:0 12px 32px rgba(0,0,0,.18);font:500 12px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif;letter-spacing:.08em;-webkit-font-smoothing:antialiased;transition:opacity .3s,transform .3s}
+html body .rn-bar *{box-sizing:border-box;margin:0}
+html body .rn-bar a,html body .rn-bar .rn-i{display:flex;align-items:center;gap:9px;padding:0 15px;border-radius:999px;color:#f3f2ee;text-decoration:none;white-space:nowrap;background:transparent;transition:background .25s}
+html body .rn-bar a:hover{background:rgba(255,255,255,.1)}
+html body .rn-bar a:focus-visible{outline:1px solid #f3f2ee;outline-offset:-4px}
+html body .rn-bar .rn-dot{width:7px;height:7px;border-radius:50%;background:#f3f2ee;flex:none}
+html body .rn-bar .rn-sep{width:1px;align-self:center;height:16px;background:rgba(255,255,255,.2);flex:none}
+html body .rn-bar .rn-cur{color:#9a9993;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.16em;font-size:11px}
+html body .rn-bar .rn-off{color:#5d5c58}
+html body .rn-space{height:84px}
+@media (max-width:480px){html body .rn-bar .rn-cur,html body .rn-bar .rn-sep.rn-s2{display:none}html body .rn-bar a,html body .rn-bar .rn-i{padding:0 12px}}
+@media print{html body .rn-bar,html body .rn-space{display:none}}
+</style>
+<div class="rn-space" aria-hidden="true"></div>
+<div class="rn-bar" role="navigation" aria-label="月度汇报导航"><a class="rn-home" href="/monthly-reports/"><span class="rn-dot" aria-hidden="true"></span>月报档案</a><span class="rn-sep" aria-hidden="true"></span><a class="rn-prev" href="/monthly-reports/2026-08/" aria-label="上一期：8月">← 8月</a><span class="rn-i rn-cur">No.06 · 09</span><a class="rn-next" href="/monthly-reports/2026-10/" aria-label="下一期：10月">10月 →</a></div>
+<!-- report-nav:end -->
+  <script>
+    const nav = document.querySelector('.chapters');
+    const links = [...nav.querySelectorAll('a')];
+    const sections = links.map(link => document.querySelector(link.hash));
+    const header = document.querySelector('.topbar');
+    let pending = false;
+
+    function updateChapter() {
+      pending = false;
+      const offset = Math.ceil(header.getBoundingClientRect().bottom + 50);
+      const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      const active = atEnd ? sections.length - 1 : sections.findLastIndex(section => section.getBoundingClientRect().top <= offset);
+      const link = links[active];
+      const previous = nav.querySelector('[aria-current]');
+      if (link === previous) return;
+      previous?.removeAttribute('aria-current');
+      if (!link) return;
+      link.setAttribute('aria-current', 'location');
+      const { left, right } = link.getBoundingClientRect();
+      const bounds = nav.getBoundingClientRect();
+      if (left < bounds.left || right > bounds.right) {
+        nav.scrollLeft += (left + right - bounds.left - bounds.right) / 2;
+      }
+    }
+
+    function queueChapterUpdate() {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(updateChapter);
+    }
+
+    addEventListener('scroll', queueChapterUpdate, { passive: true });
+    addEventListener('resize', queueChapterUpdate);
+    addEventListener('load', queueChapterUpdate);
+    queueChapterUpdate();
+  </script>
+  <script src="assets/photo-viewer.js" defer></script>
+</body>
+</html>

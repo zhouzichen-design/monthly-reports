@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>8月 AI创新与应用月度汇报</title>
+  <style>
+    :root{--ink:#14202b;--muted:#71808d;--line:#e6ebee;--blue:#2b76f5;--green:#21a366;--orange:#ff9860;--cyan:#50c6da;--paper:#f7f9fa;--white:#fff}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;color:var(--ink);background:#eef2f3;font-family:Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0}
+    .shell{max-width:1440px;margin:0 auto;background:var(--paper);box-shadow:0 0 60px rgba(22,35,45,.08)}
+    .topbar{position:sticky;top:0;z-index:10;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 52px;background:rgba(247,249,250,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .brand{font-size:13px;font-weight:800;letter-spacing:.12em}.brand i{display:inline-block;width:10px;height:10px;margin-right:10px;border-radius:50%;background:var(--green)}
+    nav{display:flex;gap:24px}nav a{color:var(--muted);font-size:12px;text-decoration:none}nav a:hover{color:var(--blue)}
+    .hero{min-height:560px;padding:88px 9vw 72px;display:grid;grid-template-columns:1.1fr .9fr;gap:72px;align-items:center;background:linear-gradient(135deg,#eff9f4 0%,#f7fbfc 56%,#fff4ed 100%)}
+    .kicker{color:var(--green);font-size:12px;font-weight:800;letter-spacing:.16em}.hero h1{margin:18px 0 14px;font-size:clamp(44px,6vw,88px);line-height:.98;letter-spacing:0;font-weight:900}.hero h1 span{color:var(--green)}.hero p{max-width:570px;margin:0;color:#53626d;font-size:18px;line-height:1.8}.hero-meta{margin-top:36px;display:flex;gap:12px;flex-wrap:wrap}.pill{padding:9px 14px;border:1px solid rgba(33,163,102,.22);border-radius:999px;background:#fff;color:#2d6f51;font-size:13px;font-weight:700}
+    .hero-visual{position:relative;min-height:330px}.canvas-board{position:absolute;inset:0 0 28px 28px;border:1px solid #dce8e2;border-radius:20px;background:#fff;box-shadow:0 24px 50px rgba(52,90,73,.14);overflow:hidden}.board-head{height:42px;display:flex;align-items:center;gap:7px;padding:0 16px;border-bottom:1px solid #edf1ef;color:#8b9995;font-size:11px}.dot{width:7px;height:7px;border-radius:50%;background:#d4ddd9}.board-space{position:relative;height:calc(100% - 42px);background-image:linear-gradient(#f3f7f5 1px,transparent 1px),linear-gradient(90deg,#f3f7f5 1px,transparent 1px);background-size:28px 28px}.mini-card{position:absolute;padding:18px;border-radius:12px;background:#fff;border:1px solid #e5eee9;box-shadow:0 12px 26px rgba(45,87,66,.1)}.mini-card strong{display:block;font-size:16px}.mini-card small{display:block;margin-top:8px;color:#7b8a86;line-height:1.5}.mini-card.a{top:28px;left:34px;width:164px}.mini-card.b{right:26px;top:104px;width:166px}.mini-card.c{left:104px;bottom:20px;width:190px;background:#ecf8f0}.cursor{position:absolute;right:95px;bottom:58px;width:0;height:0;border-left:11px solid #14202b;border-top:7px solid transparent;border-bottom:7px solid transparent;transform:rotate(-20deg)}
+    section{padding:88px 9vw}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:36px}.section-no{color:var(--blue);font-size:12px;font-weight:900;letter-spacing:.12em}.section-head h2{margin:10px 0 0;font-size:38px;line-height:1.15}.section-head p{max-width:480px;margin:0;color:var(--muted);font-size:15px;line-height:1.75}
+    .usage{display:grid;grid-template-columns:1.25fr .75fr;gap:20px}.usage-main,.usage-side,.feature,.video-copy{background:#fff;border:1px solid var(--line);border-radius:18px}.usage-main{padding:34px}.usage-title{display:flex;justify-content:space-between;align-items:end;gap:16px}.usage-title h3{margin:0;font-size:24px}.usage-title b{color:var(--green);font-size:40px}.bar{height:12px;margin:28px 0 32px;border-radius:99px;background:#edf2ef;overflow:hidden}.bar span{display:block;width:74%;height:100%;border-radius:99px;background:linear-gradient(90deg,#39b878,#83d87a)}.usage-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric{padding:18px;background:#f7faf8;border-radius:12px}.metric b{display:block;font-size:22px}.metric span{display:block;margin-top:8px;color:var(--muted);font-size:12px;line-height:1.5}.usage-side{padding:28px;background:#13242b;color:#fff}.usage-side h3{margin:0 0 18px;font-size:21px}.usage-side p{margin:0;color:#bed0d2;font-size:14px;line-height:1.8}.next{margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18)}.next strong{display:block;color:#8be0a9;font-size:13px}.next span{display:block;margin-top:8px;color:#fff;font-size:16px;line-height:1.5}
+    .features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.feature{min-height:210px;padding:26px}.feature-icon{display:grid;place-items:center;width:38px;height:38px;margin-bottom:30px;border-radius:11px;color:#fff;font-weight:900}.feature:nth-child(1) .feature-icon{background:var(--green)}.feature:nth-child(2) .feature-icon{background:var(--blue)}.feature:nth-child(3) .feature-icon{background:var(--orange)}.feature:nth-child(4) .feature-icon{background:var(--cyan)}.feature h3{margin:0 0 10px;font-size:18px}.feature p{margin:0;color:var(--muted);font-size:13px;line-height:1.75}
+    .workflow{margin-top:18px;padding:25px 28px;background:#edf7f1;border-radius:16px}.workflow-label{color:#3c7d5b;font-size:12px;font-weight:800}.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:18px}.flow div{position:relative;padding-right:18px;font-size:14px;font-weight:700}.flow div:not(:last-child)::after{content:"→";position:absolute;right:0;color:#7db794}.flow small{display:block;margin-top:7px;color:#708278;font-size:12px;font-weight:500}
+    .capability-map{margin-top:18px;padding:30px 34px;border:1px solid #d9ebe0;border-radius:18px;background:linear-gradient(135deg,#eef9f1,#f8fbfa)}.capability-map-head{display:flex;justify-content:space-between;align-items:end;gap:20px}.capability-map-head h3{margin:0;font-size:21px}.capability-map-head p{margin:0;color:#73857a;font-size:12px}.cloud{display:flex;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap;max-width:900px;margin:28px auto 4px}.cloud span{display:inline-flex;align-items:center;padding:10px 15px;border-radius:999px;background:#fff;border:1px solid #dcece1;box-shadow:0 5px 14px rgba(47,105,70,.08);color:#397b58;font-size:15px;font-weight:750;white-space:nowrap}.cloud span:nth-child(3n){font-size:20px;color:#226c47}.cloud span:nth-child(4n){background:#dff3e6;color:#1f7247}.cloud span:nth-child(5n){font-size:13px;color:#638271}.case-gallery{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:18px}.case-card{overflow:hidden;border-radius:14px;background:#fff;border:1px solid var(--line)}.case-card img{display:block;width:100%;height:230px;object-fit:cover}.case-card figcaption{padding:13px 16px;color:#5c7567;font-size:13px;font-weight:700}.vision-section{background:#111817;color:#fff}.vision-section .section-no{color:#a7ed43}.vision-section .section-head p{color:#aebeb9}.vision-layout{display:grid;grid-template-columns:1fr 1.18fr;gap:24px;align-items:stretch}.vision-copy{padding:30px;border:1px solid rgba(168,237,67,.2);border-radius:18px;background:#18201e}.vision-copy h3{margin:0 0 14px;font-size:27px;line-height:1.2}.vision-copy p{margin:0;color:#b8c7c2;font-size:14px;line-height:1.85}.vision-points{display:grid;gap:10px;margin-top:24px}.vision-points div{padding:15px 16px;border-left:2px solid #a7ed43;background:rgba(255,255,255,.045);color:#e8f2ee;font-size:14px}.vision-shots{display:grid;grid-template-columns:1fr 1fr;gap:12px}.vision-shot{overflow:hidden;margin:0;border:1px solid rgba(255,255,255,.13);border-radius:14px;background:#0b100f}.vision-shot img{display:block;width:100%;height:100%;min-height:168px;object-fit:cover}.vision-shot figcaption{padding:10px 12px;color:#a9bbb5;font-size:11px}.vision-shot:first-child{grid-row:span 2}.vision-shot:first-child img{min-height:360px}.lightbox{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:30px;background:rgba(12,20,22,.86);cursor:zoom-out}.lightbox.open{display:flex}.lightbox img{max-width:94vw;max-height:92vh;object-fit:contain;border-radius:10px;box-shadow:0 22px 70px rgba(0,0,0,.36)}.print-section{background:#fff8f1}.print-section .section-no{color:#e07c42}.print-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}.print-image{overflow:hidden;border-radius:16px;border:1px solid #f0d8c7;background:#fff;box-shadow:0 18px 40px rgba(173,105,60,.12)}.print-image img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain}.print-copy{padding:32px;border-radius:18px;background:#fff;border:1px solid #f0ded0}.print-copy h3{margin:0 0 16px;font-size:28px;line-height:1.25}.print-copy p{margin:0;color:#66747a;font-size:15px;line-height:1.9}.print-points{display:grid;gap:11px;margin-top:25px}.print-points div{padding:14px 16px;border-left:3px solid #e99762;background:#fff6ee;color:#49565d;font-size:14px;font-weight:700}.print-note{margin-top:18px;color:#ae6b43;font-size:13px;line-height:1.6}
+    .video-section{background:#17252b;color:#fff}.video-section .section-no{color:#8be0a9}.video-section .section-head p{color:#a9bdc0}.video-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.65fr);gap:32px;align-items:center}.video-frame{position:relative;overflow:hidden;aspect-ratio:9/16;max-height:620px;margin:0 auto;border-radius:12px;background:#091114;border:1px solid rgba(255,255,255,.12);box-shadow:0 22px 50px rgba(0,0,0,.2)}.video-frame video{display:block;width:100%;height:100%;object-fit:cover}.video-copy{padding:32px;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.13)}.video-copy h3{margin:0 0 16px;font-size:29px;line-height:1.2}.video-copy p{margin:0;color:#b8c9cb;font-size:14px;line-height:1.9}.video-copy ul{margin:24px 0 0;padding:0;list-style:none}.video-copy li{padding:13px 0;border-top:1px solid rgba(255,255,255,.14);color:#eaf3f1;font-size:13px}.video-copy li::before{content:"•";margin-right:10px;color:#8be0a9}
+    .closing{display:flex;justify-content:space-between;align-items:center;gap:28px;padding-top:58px;padding-bottom:72px}.closing h2{margin:0;font-size:32px}.closing p{max-width:560px;margin:0;color:var(--muted);font-size:15px;line-height:1.8}.footer{padding:20px 9vw;border-top:1px solid var(--line);color:#8a969d;font-size:11px;display:flex;justify-content:space-between}
+    @media(max-width:900px){.topbar{padding:0 22px}.topbar nav{display:none}.hero{grid-template-columns:1fr;padding:64px 7vw}.hero-visual{min-height:300px}.section-head,.closing{display:block}.section-head p{margin-top:18px}.usage,.video-layout,.vision-layout,.print-layout{grid-template-columns:1fr}.features{grid-template-columns:repeat(2,1fr)}.case-gallery{grid-template-columns:1fr}.vision-shot:first-child{grid-row:auto}.vision-shot:first-child img{min-height:220px}section{padding:64px 7vw}.footer{padding:18px 7vw}}
+    @media(max-width:560px){.hero h1{font-size:54px}.features,.usage-grid,.flow{grid-template-columns:1fr}.usage-main,.usage-side,.feature,.video-copy,.vision-copy,.print-copy{padding:22px}.video-layout{gap:22px}.capability-map{padding:22px 18px}.cloud{gap:9px}.cloud span{font-size:13px;padding:8px 11px}.cloud span:nth-child(3n){font-size:16px}}
+    @media print {
+      @page { size: A4 landscape; margin: 0; }
+      html, body { margin: 0; padding: 0; background: #f7f9fa; }
+      body { display: block !important; }
+      .shell { max-width: none; margin: 0; box-shadow: none; }
+      .topbar, .footer { display: none; }
+      .hero, section { width: 297mm; height: 210mm; min-height: 210mm; max-height: 210mm; overflow: hidden; page-break-after: always; page-break-inside: avoid; }
+      .hero { grid-template-columns: 1.1fr .9fr; }
+      .section-head { display: flex; }
+      .case-gallery { grid-template-columns: 1.2fr 1fr; }
+      .vision-layout { grid-template-columns: 1fr 1.18fr; }
+      .print-layout { grid-template-columns: 1.1fr .9fr; }
+      .video-layout { grid-template-columns: minmax(0, 1.35fr) minmax(270px, .65fr); }
+      /* The Canvas section contains two report pages in the web layout. Let print flow
+         through the section and start the capability block on its own A4 page. */
+      #canvas { height: auto; min-height: 0; max-height: none; overflow: visible; page-break-inside: auto; }
+      #canvas .canvas-capability-head { break-before: page; page-break-before: always; }
+      #capabilities { height: 210mm; min-height: 210mm; max-height: 210mm; overflow: hidden; page-break-inside: avoid; }
+      .closing { page-break-after: auto; }
+      .hero { padding: 22mm; }
+      section { padding: 18mm 22mm; }
+      .section-head { margin-bottom: 20px; }
+      .section-head h2 { font-size: 30px; }
+      .section-head p { font-size: 12px; line-height: 1.55; }
+      .usage-main { padding: 22px; }
+      .usage-side { padding: 22px; }
+      .usage-title h3 { font-size: 18px; }
+      .usage-title b { font-size: 30px; }
+      .bar { margin: 18px 0 20px; }
+      .metric { padding: 13px; }
+      .metric b { font-size: 18px; }
+      .metric span, .feature p { font-size: 10px; }
+      .features { gap: 10px; }
+      .feature { min-height: 148px; padding: 16px; }
+      .feature-icon { width: 30px; height: 30px; margin-bottom: 17px; font-size: 12px; }
+      .feature h3 { font-size: 15px; }
+      .workflow { padding: 17px 20px; }
+      .flow { margin-top: 11px; }
+      .capability-map { padding: 16px 22px; }
+      .cloud { margin: 14px auto 2px; gap: 7px 9px; }
+      .cloud span { padding: 7px 10px; font-size: 11px; }
+      .cloud span:nth-child(3n) { font-size: 14px; }
+      .case-gallery { gap: 9px; margin-top: 10px; }
+      .case-card img { height: 110px; }
+      .case-card figcaption { padding: 8px 11px; font-size: 10px; }
+      #capabilities .section-head h2 { font-size: 27px; white-space: nowrap; }
+      #canvas .canvas-capability-head { padding-top: 18mm; }
+      #closing { display: none; }
+      .vision-section, .print-section { padding-top: 16mm; padding-bottom: 12mm; }
+      .vision-layout, .print-layout { gap: 14px; }
+      .vision-copy, .print-copy { padding: 22px; }
+      .vision-copy h3, .print-copy h3 { font-size: 22px; }
+      .vision-copy p, .print-copy p { font-size: 11px; line-height: 1.65; }
+      .vision-points, .print-points { margin-top: 15px; gap: 7px; }
+      .vision-points div, .print-points div { padding: 10px 12px; font-size: 11px; }
+      .vision-shot:first-child img { min-height: 215px; }
+      .vision-shot img { min-height: 95px; }
+      .print-image img { max-height: 112mm; }
+      .print-copy { padding: 18px; }
+      .print-copy p { font-size: 10.5px; line-height: 1.55; }
+      .video-section .video-layout { gap: 20px; }
+      .video-frame { max-height: 160mm; }
+      .video-copy { padding: 22px; }
+      .video-copy h3 { font-size: 23px; }
+      .video-copy p, .video-copy li { font-size: 11px; line-height: 1.6; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><div class="brand"><i></i>BALA BALA / AI DESIGN</div><nav><a href="#canvas">巴拉智绘 Bala Canvas</a><a href="#vision">巴拉视界 Bala Vision</a><a href="#video">用品拓展</a><a href="#closing">本月小结</a></nav></header>
+    <section class="hero"><div><div class="kicker">AUGUST 2026 / MONTHLY REPORT</div><h1>把灵感<br><span>放到画布上。</span></h1><p>8月的重点，聚焦在设计师工作方式的进一步升级：巴拉智绘 Bala Canvas 进入真实使用阶段，同时以竖屏视频适配终端传播场景，让内容从制作端更顺畅地走向一线。</p><div class="hero-meta"><span class="pill">平台使用推进</span><span class="pill">设计师工作流</span><span class="pill">终端内容适配</span></div></div><div class="hero-visual"><div class="canvas-board"><div class="board-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:8px">巴拉智绘 Bala Canvas / Infinite workspace</span></div><div class="board-space"><div class="mini-card a"><strong>灵感收集</strong><small>把参考、草图与方向放在同一张画布上</small></div><div class="mini-card b"><strong>提示词封装</strong><small>以设计师熟悉的方式快速调用能力</small></div><div class="mini-card c"><strong>实时保存 · 多模型适配</strong><small>从探索到输出，持续保留每一次尝试</small></div><div class="cursor"></div></div></div></div></section>
+    <section id="canvas"><div class="section-head"><div><div class="section-no">01 / BALA CANVAS</div><h2>巴拉智绘开始进入<br>设计师的日常工作流</h2></div><p>8月重点完成平台使用情况梳理与能力表达。当前统计范围为已主动联系并开通账号的部门，尚未开通的同事不计入本次数据。平台仍在持续迭代中，目标是解决设计师更多真实痛点。</p></div><div class="usage"><div class="usage-main"><div class="usage-title"><h3>主动开通账号的部门，已开始形成使用习惯</h3><b>持续中</b></div><div class="bar"><span></span></div><div class="usage-grid"><div class="metric"><b>多部门</b><span>已主动申请开通并开始尝试</span></div><div class="metric"><b>真实场景</b><span>围绕设计探索与方案表达展开使用</span></div><div class="metric"><b>9月第1周</b><span>计划进行事业部设计师全员培训</span></div></div></div><aside class="usage-side"><h3>下一步推进</h3><p>以培训作为统一启动点，把已经出现的主动使用，进一步扩展到巴拉巴拉事业部设计师团队，形成更完整的应用覆盖。</p><div class="next"><strong>SEPTEMBER / WEEK 1</strong><span>巴拉巴拉事业部设计师全员培训</span></div></aside></div><div style="height:70px"></div><div class="section-head canvas-capability-head"><div><div class="section-no">02 / WHAT IT DOES</div><h2>一张画布，串起<br>设计师的完整探索过程</h2></div><p>巴拉智绘从设计师的使用习惯出发，把生成、整理、比较与迭代放在同一空间里，降低工具切换成本，也让创意过程更容易被保留和复用。</p></div><div class="features"><article class="feature"><div class="feature-icon">01</div><h3>实时保存</h3><p>探索过程自动留存，灵感、草图、提示词和阶段性结果不容易丢失，便于随时回看和继续推进。</p></article><article class="feature"><div class="feature-icon">02</div><h3>无限画布</h3><p>不受单一页面限制，可把参考图、方向稿、方案变体和备注放在同一个可延展的工作空间里。</p></article><article class="feature"><div class="feature-icon">03</div><h3>提示词封装</h3><p>将高频需求沉淀为可复用的提示词能力，让设计师更快从想法进入可视化结果。</p></article><article class="feature"><div class="feature-icon">04</div><h3>模型持续适配</h3><p>根据任务需要适配最新、合适的模型能力，设计师无需反复研究底层工具选择，平台也会持续拓展可解决的问题。</p></article></div><div class="workflow"><div class="workflow-label">DESIGNER-FIRST WORKFLOW</div><div class="flow"><div>收集参考<small>统一放置素材与灵感</small></div><div>快速试错<small>多方向并行探索</small></div><div>对比迭代<small>保留过程与版本</small></div><div>沉淀复用<small>形成团队资产</small></div></div></div></section>
+    <section id="capabilities"><div class="section-head"><div><div class="section-no">02 / CAPABILITY MAP</div><h2>巴拉智绘 Bala Canvas 的能力云图</h2></div><p>平台持续迭代中，围绕设计师真实工作习惯不断补齐能力，让更多高频任务可以在同一张画布上完成。</p></div><div class="capability-map"><div class="capability-map-head"><h3>设计师可以在这里完成什么</h3><p>持续扩展中</p></div><div class="cloud"><span>生成线稿</span><span>生成背面图</span><span>生成内里展开图</span><span>线稿局部编辑</span><span>渲染效果图</span><span>虚拟试穿</span><span>提取服装实物图</span><span>提取服装线稿图</span><span>拓展 Looks</span><span>陈仓模拟</span><span>企划看板完善</span><span>企划看板修正</span><span>高清放大</span><span>提取图案</span><span>四方连续图案</span><span>工艺渲染</span></div></div><div class="case-gallery"><figure class="case-card"><img src="assets/images/canvas-planning-board.jpg" alt="企划看板完善与修正案例"><figcaption>企划看板完善 / 企划看板修正</figcaption></figure><figure class="case-card"><img src="assets/images/canvas-looks.jpg" alt="拓展Looks案例"><figcaption>拓展 Looks</figcaption></figure><figure class="case-card"><img src="assets/images/canvas-warehouse.jpg" alt="陈仓模拟案例"><figcaption>陈仓模拟</figcaption></figure><figure class="case-card"><img src="assets/images/canvas-lineart.jpg" alt="生成线稿与渲染效果案例"><figcaption>生成线稿 / 背面图 / 局部编辑 / 渲染效果图</figcaption></figure></div></section>
+    <section id="vision" class="vision-section"><div class="section-head"><div><div class="section-no">03 / BALA VISION</div><h2>巴拉视界 Bala Vision 开始构建<br>模特建模工具</h2></div><p>巴拉视界 Bala Vision 已启动前期构建，目标是让用户更自由地调整模特长相，并把拍摄角度控制到足够准确，为后续服装展示和视觉内容生成提供更稳定的基础。</p></div><div class="vision-layout"><div class="vision-copy"><h3>让模特与镜头都更可控</h3><p>通过模特建模与虚拟摄影工具，将人物外观和镜头视角从“固定选择”推进到“自由调整”，让设计师能够更快得到符合企划需求的展示结果。</p><div class="vision-points"><div>自由调整模特长相与身体参数</div><div>支持不同性别与体型方向的建模探索</div><div>指向准确拍摄角度，控制方位、仰俯与镜头距离</div></div></div><div class="vision-shots"><figure class="vision-shot"><img src="assets/images/vision-model-male.jpg" alt="Bala Vision男性模特建模工具"><figcaption>模特建模工具 / 男性模型</figcaption></figure><figure class="vision-shot"><img src="assets/images/vision-model-female.jpg" alt="Bala Vision女性模特建模工具"><figcaption>模特建模工具 / 女性模型</figcaption></figure><figure class="vision-shot"><img src="assets/images/vision-camera.jpg" alt="Bala Vision拍照角度工具"><figcaption>虚拟摄影工具 / 精准控制拍摄角度</figcaption></figure></div></div></section>
+    <section id="print" class="print-section"><div class="section-head"><div><div class="section-no">04 / 3D WORKSTATION</div><h2>从图片建模，到<br>建模打印</h2></div><p>3D打印工作站已进入可用阶段，支持从图片生成模型并完成建模打印，进一步打通从视觉创意到实体样品的验证路径。</p></div><div class="print-layout"><figure class="print-image"><img src="assets/images/3d-print-workstation.jpg" alt="3D打印工作站"></figure><div class="print-copy"><h3>3D打印工作站</h3><p>通过图片建模、模型调整与建模打印，将创意快速转化为可以触摸和验证的实体样品，为潮玩、配件及相关产品开发提供新的试制方式。</p><div class="print-points"><div>支持图片建模</div><div>支持建模打印</div><div>喷色工作站设备已落位</div></div><div class="print-note">从数字模型到实体样品，缩短设计验证路径。</div></div></div></section>
+    <section id="video" class="video-section"><div class="section-head"><div><div class="section-no">05 / PRODUCT CONTENT</div><h2>飞翼书包 2.0<br>竖屏内容适配</h2></div><p>在此前横版视频的基础上，完成竖版视频制作，用于用品拓展内容下发终端，适配手机端与竖屏展示场景。</p></div><div class="video-layout"><div class="video-frame"><video src="assets/video/wing-bag-2-vertical.mp4" poster="assets/images/wing-bag-poster.png" controls playsinline preload="metadata"></video></div><div class="video-copy"><h3>飞翼书包 2.0<br>竖版视频</h3><p>围绕产品卖点与视觉节奏进行竖屏重构，让同一套内容资产能够更自然地进入终端传播、社媒发布和移动端观看场景。</p><ul><li>延续横版视频的产品表达</li><li>重新适配竖屏构图与观看路径</li><li>支持用品拓展终端内容下发</li></ul></div></div></section>
+    <section id="closing" class="closing"><div><div class="section-no">AUGUST IN ONE LINE</div><h2>平台开始被使用，内容开始更贴近终端。</h2></div><p>8月完成了从工具建设到使用推进、从横版内容到竖屏适配的两项关键落地，为后续培训推广和更多产品线的内容拓展留下了清晰接口。</p></section>
+    <footer class="footer"><span>巴拉巴拉 AI 创意设计团队</span><span>8月月度汇报 / 2026</span></footer>
+  </main>
+  <div class="lightbox" id="lightbox" aria-label="查看大图"><img id="lightbox-image" alt="放大查看"></div>
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightbox-image');
+    document.querySelectorAll('img').forEach((image) => {
+      image.addEventListener('dblclick', () => {
+        lightboxImage.src = image.currentSrc || image.src;
+        lightbox.classList.add('open');
+      });
+    });
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') lightbox.classList.remove('open');
+    });
+  </script>
+<!-- report-nav:start -->
+<style>
+html body .rn-bar{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:25;display:flex;align-items:stretch;height:44px;max-width:calc(100vw - 24px);margin:0;padding:0 4px;background:rgba(17,17,17,.9);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);color:#f3f2ee;border:1px solid rgba(255,255,255,.08);border-radius:999px;box-shadow:0 12px 32px rgba(0,0,0,.18);font:500 12px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif;letter-spacing:.08em;-webkit-font-smoothing:antialiased;transition:opacity .3s,transform .3s}
+html body .rn-bar *{box-sizing:border-box;margin:0}
+html body .rn-bar a,html body .rn-bar .rn-i{display:flex;align-items:center;gap:9px;padding:0 15px;border-radius:999px;color:#f3f2ee;text-decoration:none;white-space:nowrap;background:transparent;transition:background .25s}
+html body .rn-bar a:hover{background:rgba(255,255,255,.1)}
+html body .rn-bar a:focus-visible{outline:1px solid #f3f2ee;outline-offset:-4px}
+html body .rn-bar .rn-dot{width:7px;height:7px;border-radius:50%;background:#f3f2ee;flex:none}
+html body .rn-bar .rn-sep{width:1px;align-self:center;height:16px;background:rgba(255,255,255,.2);flex:none}
+html body .rn-bar .rn-cur{color:#9a9993;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.16em;font-size:11px}
+html body .rn-bar .rn-off{color:#5d5c58}
+html body .rn-space{height:84px}
+@media (max-width:480px){html body .rn-bar .rn-cur,html body .rn-bar .rn-sep.rn-s2{display:none}html body .rn-bar a,html body .rn-bar .rn-i{padding:0 12px}}
+@media print{html body .rn-bar,html body .rn-space{display:none}}
+</style>
+<div class="rn-space" aria-hidden="true"></div>
+<div class="rn-bar" role="navigation" aria-label="月度汇报导航"><a class="rn-home" href="/monthly-reports/"><span class="rn-dot" aria-hidden="true"></span>月报档案</a><span class="rn-sep" aria-hidden="true"></span><a class="rn-prev" href="/monthly-reports/2026-07/" aria-label="上一期：7月">← 7月</a><span class="rn-i rn-cur">No.05 · 08</span><a class="rn-next" href="/monthly-reports/2026-09/" aria-label="下一期：9月">9月 →</a></div>
+<!-- report-nav:end -->
+</body>
+</html>
