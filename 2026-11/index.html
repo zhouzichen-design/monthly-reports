@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>11月 AI创新与应用月度汇报 | Bala Vision &amp; Bala Canvas</title>
+  <style>
+:root {
+  color-scheme: light dark;
+  --page: #f4f1ea;
+  --panel: #eee1dc;
+  --ink: #161514;
+  --muted: #3b3936;
+  --line: #d9d4c9;
+  --accent: #a02732;
+  --issue-color: #d23a3a;
+  --accent-bg: #f4e0dc;
+  --success: #385b43;
+  --badge-bg: #f4e0dc;
+  --badge-ink: #852833;
+  --art: #2d181d;
+  --art-line: #80535a;
+  --art-heading: #fff0e5;
+  --art-text: #efd9d4;
+  --glass: rgb(244 241 234 / 94%);
+  --gutter: clamp(1.125rem, 5vw, 4rem);
+  --measure: 72rem;
+  --section-gap: clamp(3rem, 5.4vw, 5rem);
+  --header-offset: 5.25rem;
+  --display-font: "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  --label-font: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-optical-sizing: auto;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --page: #21171b;
+    --panel: #36252b;
+    --ink: #f9ebe4;
+    --muted: #dfc9c6;
+    --line: #694952;
+    --accent: #ffacb0;
+    --accent-bg: #502831;
+    --success: #acd9b7;
+    --glass: rgb(33 23 27 / 94%);
+  }
+}
+@media screen and (prefers-contrast: more) {
+  :root { --muted: #262629; --line: #77767c; }
+}
+@media screen and (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root { --muted: #eee; --line: #9d9ca2; }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--page); color: var(--ink); font-size: 1rem; line-height: 1.68; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+main:focus { outline: none; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, figure { margin: 0; }
+h2, h3 { text-wrap: pretty; }
+ul { margin: .8rem 0 0; padding-inline-start: 1.25em; }
+li + li { margin-top: .3rem; }
+
+.skip-link {
+  position: fixed;
+  z-index: 6;
+  inset: .5rem auto auto .5rem;
+  translate: 0 -150%;
+  padding: .65rem 1rem;
+  background: var(--page);
+}
+.skip-link:focus { translate: 0; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding-top: env(safe-area-inset-top, 0px);
+  border-bottom: 1px solid var(--line);
+  background: var(--page);
+}
+
+@media screen and (prefers-reduced-transparency: no-preference) and (prefers-contrast: no-preference),
+       screen and (prefers-reduced-transparency: no-preference) and (prefers-contrast: less) {
+  @supports (backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px)) {
+    .topbar {
+      background: var(--glass);
+      -webkit-backdrop-filter: saturate(1.2) blur(15px);
+      backdrop-filter: saturate(1.2) blur(15px);
+    }
+  }
+}
+
+.topbar-inner, main {
+  max-width: calc(var(--measure) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+
+.topbar-inner {
+  min-height: 3.9rem;
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+  gap: clamp(.65rem, 2vw, 1.5rem);
+  align-items: center;
+}
+
+.brand {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  min-height: 44px;
+  font-size: .875rem;
+  font-weight: 750;
+  letter-spacing: .035em;
+  white-space: nowrap;
+}
+.brand span {
+  margin-inline-start: .55rem;
+  padding-inline-start: .55rem;
+  border-inline-start: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .8125rem;
+  font-weight: 550;
+  letter-spacing: 0;
+}
+
+.chapters { display: flex; gap: .125rem; min-width: 0; }
+.short-label { display: none; }
+.chapters a, .archive-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: .72rem;
+  font-size: .875rem;
+  font-weight: 575;
+  white-space: nowrap;
+}
+.chapters a { position: relative; color: var(--muted); }
+.chapters a::after {
+  content: "";
+  position: absolute;
+  inset: auto .55rem 0;
+  height: 2px;
+  background: var(--accent);
+  scale: 0 1;
+}
+.chapters a[aria-current] { background: var(--panel); color: var(--ink); font-weight: 725; }
+.chapters a[aria-current]::after { scale: 1 1; }
+.archive-link { justify-self: end; padding-inline-end: 0; color: var(--accent); }
+@media (hover: hover) {
+  .chapters a:hover { background: var(--panel); color: var(--ink); }
+  .archive-link:hover { text-decoration: underline; text-underline-offset: .25em; }
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  gap: clamp(1.65rem, 4.9vw, 4.5rem);
+  align-items: center;
+  padding-block: clamp(2.6rem, 4.9vw, 4.4rem) clamp(2.7rem, 4.5vw, 4rem);
+}
+.eyebrow, .section-index, .kicker, .no, .phase {
+  font-size: .75rem;
+  line-height: 1.45;
+  letter-spacing: .10em;
+  font-weight: 700;
+  font-family: var(--label-font);
+  color: var(--accent);
+}
+.eyebrow { border-left: 3px solid var(--issue-color); padding-left: .65rem; }
+.hero h1 {
+  margin-block: .9rem 1.3rem;
+  font-family: var(--display-font);
+  font-size: clamp(2.05rem, 4.45vw, 4rem);
+  line-height: 1.095;
+  letter-spacing: -.045em;
+  font-weight: 800;
+}
+.hero h1 em { color: var(--accent); font-style: normal; }
+.lede { max-width: 34rem; font-size: clamp(1rem, 1.45vw, 1.1875rem); color: var(--muted); }
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem 1rem;
+  margin-top: 1.55rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
+.beta {
+  padding: .36rem .7rem;
+  display: inline-block;
+  color: var(--badge-ink);
+  background: var(--badge-bg);
+  font-weight: 650;
+}
+
+.hero-art {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--art);
+  color: var(--art-text);
+}
+.viewfinder {
+  position: relative;
+  z-index: 0;
+  min-width: 0;
+  min-height: 12.25rem;
+  aspect-ratio: 2 / 1;
+  background: var(--art) url("assets/ink-lens.webp") center / cover no-repeat;
+}
+.hero-art .grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem clamp(.8rem, 2vw, 1.25rem);
+  padding: clamp(1.15rem, 2.6vw, 2rem);
+  border-top: 1px solid var(--art-line);
+}
+.hero-art .cell { min-width: 0; }
+.hero-art .cell:first-child {
+  grid-column: 1 / -1;
+  padding-bottom: clamp(.9rem, 2vw, 1.2rem);
+  border-bottom: 1px solid var(--art-line);
+}
+.hero-art strong {
+  display: block;
+  margin-block: .52rem .22rem;
+  font-size: clamp(1.075rem, 2vw, 1.6rem);
+  line-height: 1.17;
+  letter-spacing: -.04em;
+  color: var(--art-heading);
+}
+.hero-art .cell:first-child strong {
+  margin-block: .7rem .55rem;
+  font-size: clamp(1.55rem, 2.85vw, 2.85rem);
+}
+.hero-art small { display: block; font-size: .8125rem; line-height: 1.5; }
+.hero-art small:first-child {
+  font: 750 .72rem/1.5 var(--label-font);
+  letter-spacing: .095em;
+}
+
+section[id] {
+  scroll-margin-top: calc(var(--header-offset) + env(safe-area-inset-top, 0px));
+  padding-block: var(--section-gap);
+  border-top: 1px solid var(--line);
+}
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 1.25rem clamp(1.35rem, 4.75vw, 4rem);
+  margin-bottom: clamp(1.6rem, 4vw, 2.65rem);
+}
+.section-head h2 {
+  margin-top: .45rem;
+  font-family: var(--display-font);
+  font-size: clamp(1.9rem, 3.7vw, 3.25rem);
+  font-weight: 760;
+  letter-spacing: -.048em;
+  line-height: 1.15;
+}
+.section-head p { max-width: 33rem; }
+.section-head p, .summary-main p, article p, article ul, .roadmap-item p { color: var(--muted); }
+.summary-main h3, article h3, .roadmap-item h3 {
+  margin-block: .45rem .7rem;
+  font-size: clamp(1.19rem, 1.8vw, 1.45rem);
+  font-weight: 720;
+  line-height: 1.35;
+  letter-spacing: -.02em;
+}
+.summary-main h3 { margin-top: 0; font-size: clamp(1.3rem, 2.2vw, 1.7rem); }
+.summary-main p + p { margin-top: .65rem; }
+
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(1.3rem, 4vw, 3rem);
+  align-items: center;
+  padding: clamp(1.35rem, 3.2vw, 2.5rem);
+  border-inline-start: 3px solid var(--accent);
+  background: var(--panel);
+}
+.summary-side, .model-row, .project-grid, .supplier-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.9rem, 2vw, 1.5rem); }
+.metric, .stat { min-width: 0; }
+.metric .value, .stat .num, .mini b {
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  letter-spacing: -.04em;
+  line-height: 1.12;
+}
+.metric .value { font-size: clamp(1.65rem, 3.4vw, 2.75rem); }
+.metric.accent .value { color: var(--accent); }
+.metric .label, .stat .caption, .mini span {
+  margin-top: .45rem;
+  font-size: .875rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.stats, .mini { display: grid; }
+.stats, .media-card .mini { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.project .mini { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.stats { margin-top: 1.35rem; border-block: 1px solid var(--line); }
+.stat { padding: 1.25rem .85rem 1.25rem 1.25rem; }
+.stat + .stat { border-inline-start: 1px solid var(--line); }
+.stat .num { font-size: clamp(1.25rem, 2.5vw, 1.9rem); }
+
+.vision-grid, .roadmap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.vision, .roadmap-item { min-width: 0; padding-inline: clamp(1rem, 2vw, 1.6rem); }
+.vision:first-child, .roadmap-item:first-child { padding-inline-start: 0; }
+.vision:last-child, .roadmap-item:last-child { padding-inline-end: 0; }
+.vision + .vision, .roadmap-item + .roadmap-item { border-inline-start: 1px solid var(--line); }
+.vision { display: flex; flex-direction: column; }
+.subs { display: flex; flex-wrap: wrap; gap: .4rem .5rem; margin-top: .75rem; }
+.sub, .chip {
+  display: inline-block;
+  padding: .19rem .5rem;
+  border-radius: .4rem;
+  background: var(--panel);
+  font-size: .8125rem;
+  color: var(--muted);
+}
+.chip { margin: .75rem .3rem 0 0; }
+.status { margin-top: auto; padding-top: .9rem; font-size: .875rem; font-weight: 650; color: var(--success); }
+.status::before {
+  content: "";
+  display: inline-block;
+  width: .38rem;
+  height: .38rem;
+  margin-inline-end: .45rem;
+  background: currentColor;
+  vertical-align: .115rem;
+}
+.vision-note {
+  margin-top: 1.75rem;
+  padding: .85rem 1.05rem;
+  border-inline-start: 3px solid var(--accent);
+  background: var(--accent-bg);
+  color: var(--ink);
+  font-size: .9375rem;
+}
+
+.upgrade-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.upgrade, .project { min-width: 0; padding: clamp(1.2rem, 2.65vw, 2rem); background: var(--panel); }
+.upgrade.full { grid-column: 1 / -1; }
+.upgrade.full:first-child { background: var(--accent-bg); }
+.upgrade:not(.full) .chip, .supplier-grid .chip { background: var(--page); }
+.model-row { margin-top: 1.15rem; }
+.model { min-width: 0; padding: .82rem 1rem; border: 1px solid var(--line); background: var(--page); }
+.model b, .model span { display: block; }
+.model b { font-size: 1rem; line-height: 1.4; }
+.model span { margin-top: .24rem; color: var(--muted); font-size: .8125rem; }
+.model.on { border-color: var(--art-line); }
+
+.media-card {
+  display: grid;
+  grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.45rem);
+  padding: clamp(1.05rem, 2.6vw, 2rem);
+  background: var(--panel);
+}
+.media-card img { width: 100%; border-radius: .7rem; object-fit: contain; }
+.media-caption { min-width: 0; }
+.preview-image { display: block; border-radius: .7rem; cursor: pointer; }
+.preview-image span {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  font-size: .875rem;
+}
+.preview-image strong { font-weight: inherit; }
+.preview-image i { margin-inline-start: .35rem; font-style: normal; }
+.preview-image:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: .25em; }
+.report-viewer {
+  width: min(96vw, 94rem);
+  height: 92dvh;
+  max-width: none;
+  max-height: none;
+  padding: clamp(.4rem, 1.2vw, 1rem);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--page);
+}
+.report-viewer::backdrop { background: rgb(0 0 0 / 72%); }
+.report-viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.report-frame { width: 100%; height: 100%; min-width: 0; min-height: 0; border: 1px solid var(--line); }
+.report-actions { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .55rem; }
+.report-actions a, .report-actions button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  font: inherit;
+}
+.report-actions a { text-decoration: underline; text-underline-offset: .22em; }
+.report-actions button { padding-inline: .75rem; border: 1px solid var(--line); background: var(--page); cursor: pointer; }
+.report-actions button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+html:has(.report-viewer[open]) { overflow: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .chapters a { transition: background-color 140ms ease-out, color 140ms ease-out; }
+  .chapters a::after { transition: scale 160ms ease-out; }
+  .preview-image i { transition: translate 150ms ease-out; }
+  .preview-image:is(:hover, :focus-visible) i { translate: .18rem 0; }
+  .report-viewer[open] { animation: preview-in 180ms ease-out; }
+  @keyframes preview-in { from { opacity: 0; scale: .99; } }
+}
+.mini { gap: .6rem; margin-top: 1.05rem; }
+.mini > div { padding-top: .55rem; border-top: 1px solid var(--line); }
+.mini b { display: block; font-size: clamp(1.125rem, 1.9vw, 1.5rem); }
+.mini span { display: block; }
+.project-grid { margin-top: 1rem; }
+.project { display: flex; flex-direction: column; }
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.4rem;
+  border-top: 1px solid var(--line);
+  font-size: .8125rem;
+  color: var(--muted);
+}
+@media (max-width: 65rem) {
+  :root { --header-offset: 7.15rem; }
+  .topbar-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; }
+  .chapters {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    overflow-x: auto;
+    scroll-padding-inline: .25rem;
+    padding: 0 .2rem .28rem;
+    scrollbar-width: thin;
+  }
+}
+
+@media (max-width: 48rem) {
+  .hero, .section-head, .summary, .media-card { grid-template-columns: minmax(0, 1fr); }
+  .hero h1 { font-size: clamp(2.05rem, 8.15vw, 3.75rem); }
+  .lede { font-size: .975rem; }
+  .summary { align-items: start; }
+  .vision-grid, .roadmap { grid-template-columns: minmax(0, 1fr); }
+  .vision, .roadmap-item,
+  .vision:first-child, .roadmap-item:first-child,
+  .vision:last-child, .roadmap-item:last-child { padding: 1.1rem 0; }
+  .vision + .vision, .roadmap-item + .roadmap-item { border-inline-start: 0; border-top: 1px solid var(--line); }
+  .media-card .mini { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 33rem) {
+  .chapters { display: grid; grid-template-columns: repeat(6, minmax(max-content, 1fr)); gap: 0; padding: 0; }
+  .chapters a { padding-inline: .1rem; font-size: .8125rem; }
+  .chapters .wide-label { display: none; }
+  .chapters .short-label { display: inline; }
+  .stats, .summary-side { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat:nth-child(3) { border-inline-start: 0; }
+  .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .upgrade-grid, .supplier-grid, .project-grid, .model-row { grid-template-columns: minmax(0, 1fr); }
+  .hero-meta { gap: .45rem .65rem; }
+  .brand span { margin-inline-start: .35rem; padding-inline-start: .35rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+@page { size: A4 landscape; margin: 12mm; }
+@media print {
+  :root { color-scheme: light; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .topbar { position: static; }
+  .topbar-inner { display: block; padding-inline: 0; }
+  .chapters, .archive-link, .skip-link, .report-viewer { display: none; }
+  main { padding-inline: 0; }
+  .hero, section[id] { padding-block: 1.55rem; }
+  .hero h1 { font-size: 2.75rem; }
+  .section-head h2 { font-size: 1.9rem; }
+  .summary, .media-card, .upgrade, .project, .vision, .roadmap-item { break-inside: avoid; }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#top">跳到报告正文</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">BALABALA <span>AI 创意设计</span></a>
+      <nav class="chapters" aria-label="月报章节">
+        <a href="#overview" aria-label="本月摘要"><span class="wide-label">本月摘要</span><span class="short-label">摘要</span></a>
+        <a href="#vision" aria-label="巴拉视界"><span class="wide-label">巴拉视界</span><span class="short-label">视界</span></a>
+        <a href="#canvas" aria-label="巴拉智绘"><span class="wide-label">巴拉智绘</span><span class="short-label">智绘</span></a>
+        <a href="#projects" aria-label="业务赋能"><span class="wide-label">业务赋能</span><span class="short-label">赋能</span></a>
+        <a href="#sourcing">供应商</a>
+        <a href="#next">下一步</a>
+      </nav>
+      <a class="archive-link" href="/monthly-reports/">月报档案</a>
+    </div>
+  </header>
+<main id="top" tabindex="-1">
+  <div class="hero" aria-labelledby="report-title">
+    <div><div class="eyebrow">NOVEMBER 2026 / MONTHLY REPORT</div><h1 id="report-title">模特就位，<br><em>灯光就位。</em></h1><p class="lede">11 月巴拉视界 Bala Vision 上线捏脸系统、导演台与服装大片专项，开启 6 人内测；巴拉智绘升级转矢量 2.0 并接入 GPT Image 2.6 双模型；同时支持面料部 27 秋冬面料策略与订货会换装专项。</p><div class="hero-meta"><span class="beta">巴拉视界 · 6 人内测中</span></div></div>
+    <div class="hero-art"><div class="viewfinder" aria-hidden="true"></div><div class="grid"><div class="cell"><small>BALA VISION</small><strong>巴拉视界开启 6 人内测</strong><small>捏脸系统 · 导演台 · 换装 · 场景续写</small></div><div class="cell"><small>VIRTUAL MODEL</small><strong>8 × 230</strong><small>基础模特 × 发型（任意发色自定义）</small></div><div class="cell"><small>BUSINESS</small><strong>27AW 面料策略</strong><small>获面料部高度认可</small></div></div></div>
+  </div>
+
+  <section id="overview"><div class="section-head"><div><div class="section-index">EXECUTIVE SUMMARY</div><h2>本月工作摘要</h2></div><p>10 月完成基础搭建的巴拉视界，本月从“能出图”推进到“能导演”：先把模特捏出来，再在导演台里布光构图，最后批量换装、续写成系列大片。</p></div>
+    <div class="summary"><div class="summary-main"><h3>Vision 进入内测，Canvas 加固底座</h3><p>巴拉视界本月完成捏脸技术验证并正式上线虚拟模特系统，全面上新导演台与捏脸工作台 UI，打通从模特设定、布光构图到服装大片批量生成的完整链路，已开启 6 人内测。</p><p>巴拉智绘上线转矢量 2.0，完成平台安全加固与画布交互优化；底层接入 GPT Image 2.6 Flare 与 Sunburst，并针对出图稳定性与画面细节开展专项排查。</p></div><div class="summary-side"><div class="metric accent"><div class="value">6 人</div><div class="label">巴拉视界内测用户</div></div><div class="metric"><div class="value">496 份</div><div class="label">订货会换装仓位数据清洗交付</div></div></div></div>
+    <div class="stats"><div class="stat"><div class="num">8 款</div><div class="caption">基础虚拟模特</div></div><div class="stat"><div class="num">230 款</div><div class="caption">发型，支持任意发色自定义</div></div><div class="stat"><div class="num">14 种</div><div class="caption">导演台基础示意模型</div></div><div class="stat"><div class="num">2 个</div><div class="caption">新生图模型上线（GPT Image 2.6）</div></div></div>
+  </section>
+
+  <section id="vision"><div class="section-head"><div><div class="section-index">BALA VISION</div><h2>巴拉视界 Bala Vision 核心功能上线</h2></div><p>三条能力线组成一条虚拟商拍流程：捏脸系统定模特，导演台定光线与构图，服装大片专项负责批量换装与系列成片。</p></div>
+    <div class="vision-grid">
+      <article class="vision"><div class="no">01 / VIRTUAL MODEL</div><h3>虚拟模特与捏脸系统</h3><p>完成捏脸技术验证，正式上线虚拟模特系统，并同步完成捏脸工作台交互优化。</p><div class="subs"><span class="sub">8 款基础模特</span><span class="sub">230 款发型</span><span class="sub">任意发色自定义</span><span class="sub">表情调节</span></div><div class="status">已上线</div></article>
+      <article class="vision"><div class="no">02 / DIRECTOR DESK</div><h3>导演台核心能力</h3><p>全面上新导演台与捏脸工作台 UI，把布光与构图参考做成可视化操作。</p><ul><li><b>识图导入</b>：参考图直接导入导演台</li><li><b>打光灯</b>：自定义灯光形状与颜色</li><li><b>14 种基础示意模型</b>：完善布光与构图参考</li></ul><div class="status">已上线</div></article>
+      <article class="vision"><div class="no">03 / FASHION EDITORIAL</div><h3>服装大片生成专项</h3><p>从单张大片延展到同一场景下的全系列成片，并完成整体交互体验优化。</p><ul><li><b>换装</b>：专项功能上线，支持批量操作</li><li><b>场景续写</b>：基于单张服装大片，拓展同场景多角度、多动作全系列成片</li></ul><div class="status">已上线</div></article>
+    </div>
+    <div class="vision-note">巴拉视界 Bala Vision 已开启 6 人内测，根据内测反馈持续迭代。</div>
+  </section>
+
+  <section id="canvas"><div class="section-head"><div><div class="section-index">BALA CANVAS &amp; MODELS</div><h2>巴拉智绘能力拓展与底层模型</h2></div><p>巴拉智绘本月重点在矢量处理与平台底座；底层同步完成新模型接入，并对出图质量开展专项排查。</p></div>
+    <div class="upgrade-grid">
+      <article class="upgrade full"><div class="kicker">NEW MODELS</div><h3>新模型上线：GPT Image 2.6 双模型</h3><p>完成 GPT Image 2.6 Flare 与 GPT Image 2.6 Sunburst 两个生图模型的接入与上线，在 10 月 2.5 版本基础上完成换代。</p><div class="model-row"><div class="model on"><b>GPT Image 2.6 Flare</b><span>已接入上线</span></div><div class="model"><b>GPT Image 2.6 Sunburst</b><span>已接入上线</span></div></div></article>
+      <article class="upgrade"><div class="kicker">VECTORIZE 2.0</div><h3>「转矢量」2.0 上线</h3><p>位图转矢量后可以直接进入后续设计环节，减少手工描线与修图。</p><ul><li>矢量曲线自动闭合</li><li>支持按色块独立调整颜色</li></ul><span class="chip">转矢量 2.0</span></article>
+      <article class="upgrade"><div class="kicker">PLATFORM</div><h3>底座与交互优化</h3><p>完成平台安全加固，同时优化画布交互体验，为更多用户的日常使用打好基础。</p><span class="chip">安全加固</span><span class="chip">画布交互优化</span></article>
+      <article class="upgrade full"><div class="kicker">QUALITY CHECK</div><h3>出图质量专项排查</h3><p>针对生图稳定性与画面细节问题开展专项排查，持续推进多版本模型测试与效果比对，为下阶段的参数调优与问题闭环提供依据。</p><div class="model-row"><div class="model"><b>稳定性</b><span>生图结果一致性排查</span></div><div class="model"><b>画面细节</b><span>多版本模型测试与效果比对</span></div></div><div class="status">持续推进中</div></article>
+    </div>
+  </section>
+
+  <section id="projects"><div class="section-head"><div><div class="section-index">BUSINESS ENABLEMENT</div><h2>跨部门业务赋能与企划支持</h2></div><p>本月支持面料部与经营管理部、商品计划部两条业务线：一份面向 27AW 企划的面料策略，一项面向订货会的换装技术验证。</p></div>
+    <article class="media-card"><figure><a class="preview-image" href="assets/fabric-strategy-original.html" target="_blank" rel="noopener" aria-label="打开 27 秋冬面料策略完整报告"><img src="assets/fabric-original-cover.jpg" width="1440" height="640" alt="《27 秋冬面料策略》封面，做深什么、扩什么、砍什么"><span><strong>查看完整报告</strong><i aria-hidden="true">⤢</i></span></a></figure><div class="media-caption"><h3>《27 秋冬面料策略报告》：做深什么、扩什么、砍什么</h3><p>面向面料部输出，聚焦机会点挖掘与汰换建议。以 26 秋冬售罄与产出为底，叠加 27-28AW 面料趋势、原料行情、淘系竞品数据与消费者评价，覆盖中 / 幼 / 婴童 12 个品类，并补充渠道人群、温度带、场景冠军面料与四季策略。报告获得业务部门高度认可与正向反馈。</p><div class="mini"><div><b>12</b><span>个品类（中 / 幼 / 婴童）</span></div><div><b>491</b><span>种面料纳入分析</span></div><div><b>18 / 6</b><span>直接放大 / 先迭代面料</span></div><div><b>19 份</b><span>27-28AW 趋势报告</span></div></div></div></article>
+    <div class="project-grid">
+      <article class="project"><div class="no">FABRIC STRATEGY</div><h3>27 秋冬面料策略支持</h3><p>给出品类与材料两个视角的行动方案：做深尼龙羽绒基础盘，扩牛仔、针织裤、马甲三条增长线，收缩跑输品类，面料库“少而深”，原料分段锁价。</p><div class="status">已交付面料部 · 获高度认可</div></article>
+      <article class="project"><div class="no">ORDER FAIR</div><h3>订货会换装专项配合</h3><p>协同经营管理部与商品计划部推进订货会换装项目，完成仓位数据清洗及配套说明交付，顺利配合完成前期技术验证。</p><div class="mini"><div><b>496 份</b><span>仓位数据清洗</span></div><div><b>2 个</b><span>协同部门</span></div></div><div class="status">前期技术验证完成</div></article>
+    </div>
+  </section>
+
+  <section id="sourcing"><div class="section-head"><div><div class="section-index">SUPPLIER SOURCING</div><h2>外部供应商寻源与商务对接</h2></div><p>巴拉视界走向商用前，模特版权是必须先解决的合规问题。本月围绕这一点与外部供应商展开对接与比选。</p></div>
+    <div class="supplier-grid">
+      <article class="upgrade"><div class="kicker">MODEL COPYRIGHT</div><h3>模特版权解决方案</h3><p>与外部供应商开展专项对接会，重点解决巴拉视界商用模特的版权合规问题。</p><span class="chip">商用合规</span><span class="chip">专项对接会</span></article>
+      <article class="upgrade"><div class="kicker">COMPARE &amp; SELECT</div><h3>多方比质比价</h3><p>持续拓展接触多家潜在供应商，围绕交付质量与合作报价进行横向评估。</p><span class="chip">交付质量</span><span class="chip">合作报价</span><span class="chip">横向评估</span></article>
+    </div>
+  </section>
+
+  <section id="next"><div class="section-head"><div><div class="section-index">NEXT MOVES</div><h2>下一阶段重点</h2></div><p>在 11 月内测的基础上，继续提升巴拉视界的商拍质感，把出图质量和版权合规两件事做成闭环。</p></div><div class="roadmap"><div class="roadmap-item"><div class="phase">01 / VISION</div><h3>巴拉视界高精模型迭代</h3><p>推进更高精度虚拟模特的研发与上线，提升商拍质感。</p></div><div class="roadmap-item"><div class="phase">02 / QUALITY</div><h3>出图质量专项闭环</h3><p>完成多版本模型测试与参数调优，解决当前排查出的出图质量问题。</p></div><div class="roadmap-item"><div class="phase">03 / SOURCING</div><h3>供应商比选落地</h3><p>推进版权模特供应商的比质比价与合作敲定，保障平台合规商用。</p></div></div></section>
+  <div class="footer"><span>BALABALA / AI创意设计</span><span>NOVEMBER 2026 · INTERNAL REPORT</span></div>
+</main>
+<dialog class="report-viewer" aria-label="27 秋冬面料策略完整报告">
+  <form class="report-actions" method="dialog">
+    <a href="assets/fabric-strategy-original.html" target="_blank" rel="noopener">在新标签页打开 ↗</a>
+    <button autofocus>关闭报告</button>
+  </form>
+  <iframe class="report-frame" title="27 秋冬面料策略原报告"></iframe>
+</dialog>
+<!-- report-nav:start -->
+<style>
+html body .rn-bar{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:25;display:flex;align-items:stretch;height:44px;max-width:calc(100vw - 24px);margin:0;padding:0 4px;background:rgba(17,17,17,.9);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);color:#f3f2ee;border:1px solid rgba(255,255,255,.08);border-radius:999px;box-shadow:0 12px 32px rgba(0,0,0,.18);font:500 12px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif;letter-spacing:.08em;-webkit-font-smoothing:antialiased;transition:opacity .3s,transform .3s}
+html body .rn-bar *{box-sizing:border-box;margin:0}
+html body .rn-bar a,html body .rn-bar .rn-i{display:flex;align-items:center;gap:9px;padding:0 15px;border-radius:999px;color:#f3f2ee;text-decoration:none;white-space:nowrap;background:transparent;transition:background .25s}
+html body .rn-bar a:hover{background:rgba(255,255,255,.1)}
+html body .rn-bar a:focus-visible{outline:1px solid #f3f2ee;outline-offset:-4px}
+html body .rn-bar .rn-dot{width:7px;height:7px;border-radius:50%;background:#f3f2ee;flex:none}
+html body .rn-bar .rn-sep{width:1px;align-self:center;height:16px;background:rgba(255,255,255,.2);flex:none}
+html body .rn-bar .rn-cur{color:#9a9993;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.16em;font-size:11px}
+html body .rn-bar .rn-off{color:#5d5c58}
+html body .rn-space{height:84px}
+@media (max-width:480px){html body .rn-bar .rn-cur,html body .rn-bar .rn-sep.rn-s2{display:none}html body .rn-bar a,html body .rn-bar .rn-i{padding:0 12px}}
+@media print{html body .rn-bar,html body .rn-space{display:none}}
+</style>
+<div class="rn-space" aria-hidden="true"></div>
+<div class="rn-bar" role="navigation" aria-label="月度汇报导航"><a class="rn-home" href="/monthly-reports/"><span class="rn-dot" aria-hidden="true"></span>月报档案</a><span class="rn-sep" aria-hidden="true"></span><a class="rn-prev" href="/october-report/" aria-label="上一期：10月">← 10月</a><span class="rn-i rn-cur">No.08 · 11</span><span class="rn-i rn-off" aria-hidden="true">最新 —</span></div>
+<!-- report-nav:end -->
+  <script>
+    const nav = document.querySelector('.chapters');
+    const links = [...nav.querySelectorAll('a')];
+    const sections = links.map(link => document.querySelector(link.hash));
+    const header = document.querySelector('.topbar');
+    let observer;
+
+    function observeChapters() {
+      observer?.disconnect();
+      const offset = Math.min(innerHeight - 1, Math.ceil(header.getBoundingClientRect().bottom + 50));
+      observer = new IntersectionObserver(() => {
+        const active = sections.findLastIndex(section => section.getBoundingClientRect().top <= offset);
+        links.forEach((link, index) => {
+          if (index === active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+        const link = links[active];
+        if (!link) return;
+        const { left, right } = link.getBoundingClientRect();
+        const bounds = nav.getBoundingClientRect();
+        if (left < bounds.left || right > bounds.right) {
+          nav.scrollLeft += (left + right - bounds.left - bounds.right) / 2;
+        }
+      }, { rootMargin: `-${offset}px 0px -${innerHeight - offset - 1}px 0px` });
+      sections.forEach(section => observer.observe(section));
+    }
+
+    addEventListener('resize', observeChapters);
+    observeChapters();
+  </script>
+  <script>
+    const reportLink = document.querySelector('.preview-image');
+    const reportViewer = document.querySelector('.report-viewer');
+    const reportFrame = document.querySelector('.report-frame');
+
+    reportFrame.addEventListener('load', () => {
+      const report = reportFrame.contentDocument;
+      const trendViewer = report?.getElementById('viewer');
+      if (!trendViewer) return;
+
+      // Keep the original source file intact and fit its content to the reader.
+      const mobileLayout = report.createElement('style');
+      mobileLayout.textContent = `
+        @media (max-width: 820px) {
+          .ckpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          .ckpis > div { min-width: 0; padding: 14px 8px 14px 0; }
+          .ckpis > div:nth-child(even) { padding-left: 12px; }
+          .ckpis > div:nth-child(odd) { border-left: 0; }
+          .ckpis b { font-size: clamp(22px, 7vw, 30px); }
+          .g2 { grid-template-columns: minmax(0, 1fr); }
+          .thumbs { flex-wrap: wrap; }
+          .lib { grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); }
+          .libc { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+        }
+      `;
+      report.head.append(mobileLayout);
+      report.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && trendViewer.hidden) reportViewer.close();
+      }, { capture: true });
+    });
+
+    if (reportViewer.showModal) {
+      reportLink.setAttribute('aria-haspopup', 'dialog');
+      reportLink.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (!reportFrame.hasAttribute('src')) reportFrame.src = reportLink.href;
+        reportViewer.showModal();
+        event.preventDefault();
+      });
+      reportViewer.addEventListener('click', event => {
+        if (event.target === reportViewer) reportViewer.close();
+      });
+    }
+  </script>
+</body>
+</html>
