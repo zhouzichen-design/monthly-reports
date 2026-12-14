@@ -59,8 +59,13 @@
   /* hero */
   .hero{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:center;padding:clamp(56px,8vw,112px) 0 clamp(44px,6vw,80px)}
   .hero-l{grid-column:1/7;min-width:0}
-  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5.6vw,84px);line-height:1.14;letter-spacing:.02em;margin:22px 0 0}
-  .hero h1 span{display:block;color:var(--c08)}
+  .hero-meta{display:flex;align-items:center;gap:clamp(12px,1.5vw,22px);line-height:1.4;white-space:nowrap}
+  .hero-meta .topic{font:500 clamp(14px,1.18vw,17px)/1.4 var(--sans);letter-spacing:.12em;color:var(--c08)}
+  .hero-meta .label{display:flex;align-items:center;gap:inherit;letter-spacing:.14em}
+  .hero-meta .label::before{content:"";width:clamp(24px,3vw,44px);height:1px;background:var(--line)}
+  .hero h1{font:400 min(5.15vw,72px)/1.22 var(--serif);letter-spacing:.055em;margin:20px 0 0 -.055em;white-space:nowrap}
+  @media(max-width:1080px){.hero h1{font-size:min(12.9vw,68px)}}
+  @media(max-width:640px){.hero-meta .label{font-size:10px;letter-spacing:.08em}.hero h1{margin-top:14px}.hero{column-gap:0}}
   .hero p{font-size:14px;color:var(--ink-2);max-width:440px;margin:30px 0 0;line-height:2}
   .hero-stat{display:flex;align-items:flex-end;gap:18px;margin-top:40px}
   .hero-stat b{font-family:var(--num);font-weight:200;font-size:clamp(64px,7vw,104px);line-height:.8;letter-spacing:-.04em}
@@ -178,8 +183,11 @@
 <main class="wrap" id="top">
   <section class="hero">
     <div class="hero-l">
-      <div class="label">Archive — 2026.03 / 2026.11</div>
-      <h1>AI 创新与应用<span>月度汇报档案</span></h1>
+      <div class="hero-meta">
+        <span class="topic">AI 创新与应用</span>
+        <span class="label">2026.03 / 2026.11</span>
+      </div>
+      <h1>月度汇报档案</h1>
       <p>巴拉巴拉 AI 创意设计团队的月度工作记录。从巴拉智绘立项、上线，到巴拉视界开启内测。每一期取一枚当季的传统色，从春日薄红到深秋红叶，一年的进展排成一张色卡。</p>
       <div class="hero-stat"><b>08</b><span class="label">Issues · 2026.03 — 11</span></div>
     </div>
