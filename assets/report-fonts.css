@@ -1,25 +1,29 @@
-/* Use installed brand faces only. Preserve each issue's original fallbacks. */
+/* Brand subsets for the archive and issue pages. */
 @font-face {
   font-family: ReportLatin;
-  src: local("balabala-light"), local("balabala light");
+  src: url("/monthly-reports/assets/fonts/bala-light.woff?v=5a79140055") format("woff");
+  font-display: swap;
   font-weight: 100 349;
   unicode-range: U+0030-0039, U+0041-005A, U+0061-007A;
 }
 @font-face {
   font-family: ReportLatin;
-  src: local("balabala-Regular"), local("balabala Regular");
+  src: url("/monthly-reports/assets/fonts/bala-regular.woff?v=67746902ac") format("woff");
+  font-display: swap;
   font-weight: 350 1000;
   unicode-range: U+0030-0039, U+0041-005A, U+0061-007A;
 }
 @font-face {
   font-family: ReportHan;
-  src: local("FZLTHJW--GB1-0"), local("方正兰亭黑简体"), local("FZLanTingHeiS-R-GB");
+  src: url("/monthly-reports/assets/fonts/lanting.woff?v=1179660a3f") format("woff");
+  font-display: swap;
   font-weight: 100 549;
   unicode-range: U+3000-303F, U+3400-9FFF, U+FF01-FF60;
 }
 @font-face {
   font-family: ReportHan;
-  src: local("FZLTZHJW--GB1-0"), local("方正兰亭中黑简体"), local("FZLanTingHeiS-DB-GB");
+  src: url("/monthly-reports/assets/fonts/lanting-medium.woff?v=0643c31f03") format("woff");
+  font-display: swap;
   font-weight: 550 1000;
   unicode-range: U+3000-303F, U+3400-9FFF, U+FF01-FF60;
 }
