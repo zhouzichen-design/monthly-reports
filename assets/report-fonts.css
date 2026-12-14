@@ -15,14 +15,14 @@
 }
 @font-face {
   font-family: ReportHan;
-  src: url("/monthly-reports/assets/fonts/lanting.woff?v=1179660a3f") format("woff");
+  src: url("/monthly-reports/assets/fonts/lanting.woff?v=e8156048b2") format("woff");
   font-display: swap;
   font-weight: 100 549;
   unicode-range: U+3000-303F, U+3400-9FFF, U+FF01-FF60;
 }
 @font-face {
   font-family: ReportHan;
-  src: url("/monthly-reports/assets/fonts/lanting-medium.woff?v=0643c31f03") format("woff");
+  src: url("/monthly-reports/assets/fonts/lanting-medium.woff?v=e597517437") format("woff");
   font-display: swap;
   font-weight: 550 1000;
   unicode-range: U+3000-303F, U+3400-9FFF, U+FF01-FF60;

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>月度汇报档案 | 巴拉巴拉 AI 创意设计</title>
-<meta name="description" content="巴拉巴拉 AI 创意设计团队 2026 年月度工作汇报合集：巴拉智绘 Bala Canvas 与巴拉视界 Bala Vision 的建设进展与业务交付。">
+<meta name="description" content="巴拉巴拉 AI 创意设计团队 2026 年月报，按月查看巴拉智绘与巴拉视界的开发进展、设计师使用情况和项目交付成果。">
 <style>
   :root{
     --paper:#f4f1ea;--paper-2:#ebe7de;--ink:#161514;--ink-2:#3b3936;--mute:#8b877f;--line:#d9d4c9;--line-strong:#161514;
@@ -76,8 +76,8 @@
   .tile:hover{transform:translateY(-4px)}
   .tile .m{position:absolute;inset:22%;--c:var(--paper)}
   .tile .m-half{inset-block-start:50%}
-  .tile .t-no{position:absolute;left:9px;top:8px;font-family:var(--num);font-size:11px;letter-spacing:.08em;opacity:.95}
-  .tile .t-name{position:absolute;right:9px;bottom:7px;font-family:var(--serif);font-size:12px;letter-spacing:.2em;opacity:.95}
+  .tile .t-no{position:absolute;line-height:1;left:9px;top:8px;font-family:var(--num);font-size:11px;letter-spacing:.08em;opacity:.95}
+  .tile .t-name{position:absolute;right:9px;bottom:7px;font-family:var(--serif);font-size:12px;letter-spacing:.06em;line-height:1;opacity:.95}
   .vert{writing-mode:vertical-rl;font-family:var(--serif);font-size:15px;letter-spacing:.5em;color:var(--ink-2);border-left:1px solid var(--line);padding-left:14px;white-space:nowrap}
 
   /* ruler / timeline */
@@ -104,7 +104,7 @@
   .card:hover{background:color-mix(in srgb,var(--c) 7%,var(--paper))}
   .card .meta{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
   .card .no{font-family:var(--num);font-size:11px;letter-spacing:.18em;color:var(--ink)}
-  .card .iro{font-family:var(--serif);font-size:12px;letter-spacing:.18em;color:var(--c);white-space:nowrap}
+  .card .category{font-family:var(--serif);font-size:12px;letter-spacing:.18em;color:var(--c);white-space:nowrap}
   .card .mo{display:flex;align-items:flex-end;gap:6px;margin:24px 0 22px}
   .card .mo b{font-family:var(--num);font-weight:300;font-size:76px;line-height:.78;letter-spacing:-.04em;color:var(--c)}
   .card .mo em{font-style:normal;font-family:var(--serif);font-size:15px;color:var(--ink-2);padding-bottom:2px}
@@ -114,6 +114,7 @@
   .thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--paper-2);border:1px solid var(--line)}
   .thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;transform:scale(1.001);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
   .card:hover .thumb img,.card:focus-visible .thumb img{transform:scale(1.035)}
+  .card h3,.row .t{text-wrap:balance}
   .card h3{font-family:var(--serif);font-weight:400;font-size:18px;line-height:1.5;letter-spacing:.03em;margin:20px 0 10px}
   .card .tags{font-size:12px;color:var(--mute);line-height:1.9;margin:0}
   .card .go{margin-top:auto;padding-top:22px;display:flex;justify-content:space-between;align-items:center;font-family:var(--num);font-size:10.5px;letter-spacing:.22em;color:var(--ink)}
@@ -165,16 +166,17 @@
     .card.feature{grid-column:span 1}
     .card .mo b{font-size:64px}
     .chart{gap:6px}
-    .tile .t-name,.tile .t-no{display:none}
+    .tile .t-name{display:none}.tile .t-no{left:4px;top:3px;font-size:9px;line-height:1;letter-spacing:0}
     .vert{font-size:13px;letter-spacing:.4em;padding-left:10px}
     .hero-r{gap:12px}
     .ruler{grid-template-columns:repeat(9,1fr)}.ruler .head{display:none}
     .tick{padding:16px 0 10px 5px;font-size:11px}.tick small{display:none}
-    .row{grid-template-columns:12px 50px minmax(0,1fr) 18px;gap:12px}.row .d{display:none}.row .t{font-size:15px}
+    .row .n{font-size:0}.row .n::after{content:attr(data-month);font-size:13px;white-space:nowrap}
+    .row{grid-template-columns:12px 50px minmax(0,1fr) 18px;gap:12px}.row .d{display:none}.row .n{letter-spacing:.02em}.row .t{font-size:15px}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
-<link rel="stylesheet" href="/monthly-reports/assets/report-fonts.css?v=96a58d5d46">
+<link rel="stylesheet" href="/monthly-reports/assets/report-fonts.css?v=8ed3ef346e">
 </head>
 <body>
 <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -188,109 +190,109 @@
         <span class="label">2026.03 / 2026.11</span>
       </div>
       <h1>月度汇报档案</h1>
-      <p>巴拉巴拉 AI 创意设计团队的月度工作记录。从巴拉智绘立项、上线，到巴拉视界开启内测。每一期取一枚当季的传统色，从春日薄红到深秋红叶，一年的进展排成一张色卡。</p>
-      <div class="hero-stat"><b>08</b><span class="label">Issues · 2026.03 — 11</span></div>
+      <p>10 月，95 名用户中已有 88 人使用巴拉智绘，覆盖率达 92.6%。11 月，巴拉视界启动 6 人内测，团队同步支持 27 秋冬面料策略制定和订货会虚拟换装。</p>
+      <div class="hero-stat"><b>08</b><span class="label">期月报 · 3–4 月合刊</span></div>
     </div>
     <div class="hero-r">
-      <div class="chart" role="list" aria-label="八期色卡">
-        <a class="tile" role="listitem" href="/monthly-reports/2026-03-04/" style="--c:var(--c01)" aria-label="3–4月 · 薄红"><span class="t-no">03—04</span><span class="m m-bars"></span><span class="t-name">薄红</span></a>
-        <a class="tile" role="listitem" href="/monthly-reports/2026-05/" style="--c:var(--c02)" aria-label="5月 · 若竹"><span class="t-no">05</span><span class="m m-square"></span><span class="t-name">若竹</span></a>
-        <a class="tile" role="listitem" href="/monthly-reports/2026-06/" style="--c:var(--c03)" aria-label="6月 · 紫阳花"><span class="t-no">06</span><span class="m m-diamond"></span><span class="t-name">紫阳花</span></a>
-        <a class="tile" role="listitem" href="/monthly-reports/2026-07/" style="--c:var(--c04)" aria-label="7月 · 浅葱"><span class="t-no">07</span><span class="m m-half"></span><span class="t-name">浅葱</span></a>
-        <a class="tile" role="listitem" href="/monthly-reports/2026-08/" style="--c:var(--c05)" aria-label="8月 · 向日葵"><span class="t-no">08</span><span class="m m-ring"></span><span class="t-name">向日葵</span></a>
-        <a class="tile" role="listitem" href="/monthly-reports/2026-09/" style="--c:var(--c06)" aria-label="9月 · 桔梗"><span class="t-no">09</span><span class="m m-tri"></span><span class="t-name">桔梗</span></a>
-        <a class="tile" role="listitem" href="/monthly-reports/2026-10/" style="--c:var(--c07)" aria-label="10月 · 柿"><span class="t-no">10</span><span class="m m-quarter"></span><span class="t-name">柿</span></a>
-        <a class="tile" role="listitem" href="/monthly-reports/2026-11/" style="--c:var(--c08)" aria-label="11月 · 红叶"><span class="t-no">11</span><span class="m m-circle"></span><span class="t-name">红叶</span></a>
+      <div class="chart" role="navigation" aria-label="按月查看工作汇报">
+        <a class="tile" href="/monthly-reports/2026-03-04/" style="--c:var(--c01)" aria-label="3–4月 · 虚拟换装月报"><span class="t-no">03—04</span><span class="m m-bars"></span><span class="t-name">虚拟换装</span></a>
+        <a class="tile" href="/monthly-reports/2026-05/" style="--c:var(--c02)" aria-label="5月 · 批量抠图月报"><span class="t-no">05</span><span class="m m-square"></span><span class="t-name">批量抠图</span></a>
+        <a class="tile" href="/monthly-reports/2026-06/" style="--c:var(--c03)" aria-label="6月 · 素材复用月报"><span class="t-no">06</span><span class="m m-diamond"></span><span class="t-name">素材复用</span></a>
+        <a class="tile" href="/monthly-reports/2026-07/" style="--c:var(--c04)" aria-label="7月 · 上线准备月报"><span class="t-no">07</span><span class="m m-half"></span><span class="t-name">上线准备</span></a>
+        <a class="tile" href="/monthly-reports/2026-08/" style="--c:var(--c05)" aria-label="8月 · 设计应用月报"><span class="t-no">08</span><span class="m m-ring"></span><span class="t-name">设计应用</span></a>
+        <a class="tile" href="/monthly-reports/2026-09/" style="--c:var(--c06)" aria-label="9月 · 全员培训月报"><span class="t-no">09</span><span class="m m-tri"></span><span class="t-name">全员培训</span></a>
+        <a class="tile" href="/monthly-reports/2026-10/" style="--c:var(--c07)" aria-label="10月 · 用户覆盖月报"><span class="t-no">10</span><span class="m m-quarter"></span><span class="t-name">用户覆盖</span></a>
+        <a class="tile" href="/monthly-reports/2026-11/" style="--c:var(--c08)" aria-label="11月 · 视界内测月报"><span class="t-no">11</span><span class="m m-circle"></span><span class="t-name">视界内测</span></a>
       </div>
-      <div class="vert" aria-hidden="true">四季色卡 · 二〇二六</div>
+      <div class="vert" aria-hidden="true">月报速览</div>
     </div>
   </section>
 
   <nav class="ruler" aria-label="按月份跳转">
-    <div class="head label">Timeline</div>
-    <a class="tick" style="--c:var(--c01)" href="/monthly-reports/2026-03-04/"><span>03</span><small>薄红</small></a>
-    <a class="tick" style="--c:var(--c01)" href="/monthly-reports/2026-03-04/"><span>04</span><small>薄红</small></a>
-    <a class="tick" style="--c:var(--c02)" href="/monthly-reports/2026-05/"><span>05</span><small>若竹</small></a>
-    <a class="tick" style="--c:var(--c03)" href="/monthly-reports/2026-06/"><span>06</span><small>紫阳花</small></a>
-    <a class="tick" style="--c:var(--c04)" href="/monthly-reports/2026-07/"><span>07</span><small>浅葱</small></a>
-    <a class="tick" style="--c:var(--c05)" href="/monthly-reports/2026-08/"><span>08</span><small>向日葵</small></a>
-    <a class="tick" style="--c:var(--c06)" href="/monthly-reports/2026-09/"><span>09</span><small>桔梗</small></a>
-    <a class="tick" style="--c:var(--c07)" href="/monthly-reports/2026-10/"><span>10</span><small>柿</small></a>
-    <a class="tick" style="--c:var(--c08)" href="/monthly-reports/2026-11/"><span>11</span><small>红叶</small></a>
+    <div class="head label">按月查阅</div>
+    <a class="tick" style="--c:var(--c01)" href="/monthly-reports/2026-03-04/"><span>03</span><small>平台立项</small></a>
+    <a class="tick" style="--c:var(--c01)" href="/monthly-reports/2026-03-04/"><span>04</span><small>虚拟换装</small></a>
+    <a class="tick" style="--c:var(--c02)" href="/monthly-reports/2026-05/"><span>05</span><small>批量抠图</small></a>
+    <a class="tick" style="--c:var(--c03)" href="/monthly-reports/2026-06/"><span>06</span><small>素材复用</small></a>
+    <a class="tick" style="--c:var(--c04)" href="/monthly-reports/2026-07/"><span>07</span><small>上线准备</small></a>
+    <a class="tick" style="--c:var(--c05)" href="/monthly-reports/2026-08/"><span>08</span><small>设计应用</small></a>
+    <a class="tick" style="--c:var(--c06)" href="/monthly-reports/2026-09/"><span>09</span><small>全员培训</small></a>
+    <a class="tick" style="--c:var(--c07)" href="/monthly-reports/2026-10/"><span>10</span><small>用户覆盖</small></a>
+    <a class="tick" style="--c:var(--c08)" href="/monthly-reports/2026-11/"><span>11</span><small>视界内测</small></a>
   </nav>
 
   <section class="sec" id="issues">
-    <div class="sec-h"><div class="label">01 — Issues</div><h2>全部期刊</h2><p>按时间倒序 · 点击进入完整汇报</p></div>
+    <div class="sec-h"><div class="label">01 — Reports</div><h2>月度工作汇报</h2><p>最新一期在前 · 点击查看完整月报</p></div>
     <div class="grid">
       <a class="card feature" style="--c:var(--c08)" href="/monthly-reports/2026-11/">
-        <div class="meta"><span class="no">No.08<span class="new">LATEST</span></span><span class="iro">红叶 · MOMIJI</span></div>
+        <div class="meta"><span class="no">No.08<span class="new">LATEST</span></span><span class="category">产品内测</span></div>
         <div class="mo"><b>11</b><em>月</em><span class="m m-circle" aria-hidden="true"></span></div>
         <div class="thumb"><img src="assets/covers/november.jpg?v=20261204-title" alt="11 月汇报封面" loading="eager"></div>
-        <h3>模特就位，灯光就位。</h3>
-        <p class="lede">巴拉视界上线捏脸系统、导演台与服装大片专项，开启 6 人内测；巴拉智绘升级转矢量 2.0，接入 GPT Image 2.6 双模型；支持 27 秋冬面料策略与订货会换装专项。</p>
-        <p class="tags">巴拉视界内测 / 捏脸系统 / 导演台 / 27AW 面料策略</p>
+        <h3>巴拉视界启动 6 人内测</h3>
+        <p class="lede">内测覆盖模特捏脸、导演台和服装大片制作。巴拉智绘同步上线转矢量 2.0，接入 GPT Image 2.6 双模型。</p>
+        <p class="tags">27 秋冬面料策略 / 订货会换装 / 供应商寻源</p>
         <div class="go"><span>READ REPORT</span><i></i></div>
       </a>
       <a class="card" style="--c:var(--c07)" href="/monthly-reports/2026-10/">
-        <div class="meta"><span class="no">No.07</span><span class="iro">柿 · KAKI</span></div>
+        <div class="meta"><span class="no">No.07</span><span class="category">平台使用</span></div>
         <div class="mo"><b>10</b><em>月</em><span class="m m-quarter" aria-hidden="true"></span></div>
         <div class="thumb"><img src="assets/covers/october.jpg?v=20261204" alt="10 月汇报封面" loading="lazy"></div>
-        <h3>从一张画布，到一条视觉产线。</h3>
-        <p class="tags">覆盖率 92.6% / 巴拉视界基础搭建 / 智能出制单</p>
+        <h3>巴拉智绘用户覆盖率达到 92.6%</h3>
+        <p class="tags">已使用 88 人 / 巴拉视界基础搭建 / 智能出制单</p>
         <div class="go"><span>READ</span><i></i></div>
       </a>
       <a class="card" style="--c:var(--c06)" href="/monthly-reports/2026-09/">
-        <div class="meta"><span class="no">No.06</span><span class="iro">桔梗 · KIKYŌ</span></div>
+        <div class="meta"><span class="no">No.06</span><span class="category">设计培训</span></div>
         <div class="mo"><b>09</b><em>月</em><span class="m m-tri" aria-hidden="true"></span></div>
         <div class="thumb"><img src="assets/covers/september.jpg?v=20261204" alt="9 月汇报封面" loading="lazy"></div>
-        <h3>把 AI 从工具推进成业务能力。</h3>
+        <h3>完成巴拉事业部设计师全员培训</h3>
         <p class="tags">全员培训 / 内裤专项一期 / 3D 打印样品</p>
         <div class="go"><span>READ</span><i></i></div>
       </a>
       <a class="card" style="--c:var(--c05)" href="/monthly-reports/2026-08/">
-        <div class="meta"><span class="no">No.05</span><span class="iro">向日葵 · HIMAWARI</span></div>
+        <div class="meta"><span class="no">No.05</span><span class="category">设计实践</span></div>
         <div class="mo"><b>08</b><em>月</em><span class="m m-ring" aria-hidden="true"></span></div>
         <div class="thumb"><img src="assets/covers/august.jpg" alt="8 月汇报封面" loading="lazy"></div>
-        <h3>把灵感放到画布上。</h3>
+        <h3>巴拉智绘进入日常设计流程</h3>
         <p class="tags">巴拉智绘进入日常 / 模特建模 / 竖屏视频适配</p>
         <div class="go"><span>READ</span><i></i></div>
       </a>
       <a class="card" style="--c:var(--c04)" href="/monthly-reports/2026-07/">
-        <div class="meta"><span class="no">No.04</span><span class="iro">浅葱 · ASAGI</span></div>
+        <div class="meta"><span class="no">No.04</span><span class="category">平台开发</span></div>
         <div class="mo"><b>07</b><em>月</em><span class="m m-half" aria-hidden="true"></span></div>
         <div class="thumb"><img src="assets/covers/july.jpg?v=20261204-asagi" alt="7 月汇报封面" loading="lazy"></div>
-        <h3>巴拉智绘，进入上线冲刺。</h3>
-        <p class="tags">完成度 90%+ / Bala Buddies / M-Box 潮玩</p>
+        <h3>巴拉智绘项目完成度达 90%+</h3>
+        <p class="tags">巴拉视界筹备 / Bala Buddies / M-Box 潮玩</p>
         <div class="go"><span>READ</span><i></i></div>
       </a>
       <a class="card" style="--c:var(--c03)" href="/monthly-reports/2026-06/">
-        <div class="meta"><span class="no">No.03</span><span class="iro">紫阳花 · AJISAI</span></div>
+        <div class="meta"><span class="no">No.03</span><span class="category">设计资产</span></div>
         <div class="mo"><b>06</b><em>月</em><span class="m m-diamond" aria-hidden="true"></span></div>
         <div class="thumb"><img src="assets/covers/june.jpg?v=20261204-ajisai" alt="6 月汇报封面" loading="lazy"></div>
-        <h3>让设计资产用起来。</h3>
+        <h3>AI 素材库支持复用历史款式</h3>
         <p class="tags">专属 AI 素材库 / AI 陈列模拟 / 女童 10D 快反</p>
         <div class="go"><span>READ</span><i></i></div>
       </a>
       <a class="card" style="--c:var(--c02)" href="/monthly-reports/2026-05/">
-        <div class="meta"><span class="no">No.02</span><span class="iro">若竹 · WAKATAKE</span></div>
+        <div class="meta"><span class="no">No.02</span><span class="category">效率工具</span></div>
         <div class="mo"><b>05</b><em>月</em><span class="m m-square" aria-hidden="true"></span></div>
         <div class="thumb"><img src="assets/covers/may.jpg" alt="5 月汇报封面" loading="lazy"></div>
-        <h3>系统基建落地，互动全栈开发。</h3>
+        <h3>自研 PS 插件实现批量抠图</h3>
         <p class="tags">巴拉智绘 Agent / PS 批量抠图插件 / IP 画册</p>
         <div class="go"><span>READ</span><i></i></div>
       </a>
       <a class="card" style="--c:var(--c01)" href="/monthly-reports/2026-03-04/">
-        <div class="meta"><span class="no">No.01</span><span class="iro">薄红 · USUBENI</span></div>
+        <div class="meta"><span class="no">No.01</span><span class="category">平台立项</span></div>
         <div class="mo"><b class="range">03—04</b><em>月</em><span class="m m-bars" aria-hidden="true"></span></div>
         <div class="thumb"><img src="assets/covers/april.jpg" alt="3-4 月汇报封面" loading="lazy"></div>
-        <h3>巴拉智绘立项，订货会虚拟换装。</h3>
-        <p class="tags">系统立项 / 426 订货会 3 天换装 / 3D 模拟</p>
+        <h3>订货会 3 天完成 334 套虚拟换装</h3>
+        <p class="tags">巴拉智绘立项 / 190 张单品图 / 3D 模拟</p>
         <div class="go"><span>READ</span><i></i></div>
       </a>
       <div class="card colophon">
         <div>
-          <div class="label">Colophon</div>
-          <p>本档案收录 2026 年度月度工作汇报，记录巴拉智绘 Bala Canvas 与巴拉视界 Bala Vision 两个 AI 平台的建设，以及它们服务的设计、商品与企划业务。每期配一枚当季传统色。</p>
+          <div class="label">项目回顾</div>
+          <p>巴拉智绘在 3–4 月立项，6 月搭建 AI 素材库，8 月开始用于日常设计，9 月完成设计师全员培训。巴拉视界从 7 月启动筹备，到 11 月进入内测。</p>
         </div>
         <div>
           <div class="seal">2026<small>BALABALA · AI CREATIVE DESIGN</small></div>
@@ -301,16 +303,16 @@
   </section>
 
   <section class="sec" id="index">
-    <div class="sec-h"><div class="label">02 — Index</div><h2>目录</h2><p>共 8 期</p></div>
+    <div class="sec-h"><div class="label">02 — Index</div><h2>月报目录</h2><p>2026 年 3–11 月 · 共 8 期</p></div>
     <div class="index">
-      <a class="row" style="--c:var(--c08)" href="/monthly-reports/2026-11/"><span class="dot"></span><span class="n">No.08</span><span class="d">2026.11</span><span class="t">模特就位，灯光就位。</span><span class="k">巴拉视界内测 · 面料策略 · 供应商寻源</span><span class="a">→</span></a>
-      <a class="row" style="--c:var(--c07)" href="/monthly-reports/2026-10/"><span class="dot"></span><span class="n">No.07</span><span class="d">2026.10</span><span class="t">从一张画布，到一条视觉产线。</span><span class="k">专项闭环 · 模型升级 · 巴拉视界搭建</span><span class="a">→</span></a>
-      <a class="row" style="--c:var(--c06)" href="/monthly-reports/2026-09/"><span class="dot"></span><span class="n">No.06</span><span class="d">2026.09</span><span class="t">把 AI 从工具推进成业务能力。</span><span class="k">培训 · 规模化使用 · 实体样品验证</span><span class="a">→</span></a>
-      <a class="row" style="--c:var(--c05)" href="/monthly-reports/2026-08/"><span class="dot"></span><span class="n">No.05</span><span class="d">2026.08</span><span class="t">把灵感放到画布上。</span><span class="k">设计师工作流 · 模特建模 · 终端内容</span><span class="a">→</span></a>
-      <a class="row" style="--c:var(--c04)" href="/monthly-reports/2026-07/"><span class="dot"></span><span class="n">No.04</span><span class="d">2026.07</span><span class="t">巴拉智绘，进入上线冲刺。</span><span class="k">上线冲刺 · 商品视觉 · 画册资产</span><span class="a">→</span></a>
-      <a class="row" style="--c:var(--c03)" href="/monthly-reports/2026-06/"><span class="dot"></span><span class="n">No.03</span><span class="d">2026.06</span><span class="t">让设计资产用起来。</span><span class="k">素材库 · 陈列模拟 · 视听矩阵</span><span class="a">→</span></a>
-      <a class="row" style="--c:var(--c02)" href="/monthly-reports/2026-05/"><span class="dot"></span><span class="n">No.02</span><span class="d">2026.05</span><span class="t">系统基建落地，互动全栈开发。</span><span class="k">Agent 推进 · 效率插件 · 视觉资产</span><span class="a">→</span></a>
-      <a class="row" style="--c:var(--c01)" href="/monthly-reports/2026-03-04/"><span class="dot"></span><span class="n">No.01</span><span class="d">2026.03—04</span><span class="t">巴拉智绘立项，订货会虚拟换装。</span><span class="k">平台立项 · 虚拟换装 · 互动营销</span><span class="a">→</span></a>
+      <a class="row" style="--c:var(--c08)" href="/monthly-reports/2026-11/"><span class="dot"></span><span class="n" data-month="11月">No.08</span><span class="d">2026.11</span><span class="t">巴拉视界启动 6 人内测</span><span class="k">捏脸系统 · 导演台 · 27 秋冬面料策略</span><span class="a">→</span></a>
+      <a class="row" style="--c:var(--c07)" href="/monthly-reports/2026-10/"><span class="dot"></span><span class="n" data-month="10月">No.07</span><span class="d">2026.10</span><span class="t">巴拉智绘用户覆盖率达到 92.6%</span><span class="k">巴拉视界基础搭建 · 智能出制单</span><span class="a">→</span></a>
+      <a class="row" style="--c:var(--c06)" href="/monthly-reports/2026-09/"><span class="dot"></span><span class="n" data-month="9月">No.06</span><span class="d">2026.09</span><span class="t">完成巴拉事业部设计师全员培训</span><span class="k">内裤专项一期 · M-Box 样品 3D 打印</span><span class="a">→</span></a>
+      <a class="row" style="--c:var(--c05)" href="/monthly-reports/2026-08/"><span class="dot"></span><span class="n" data-month="8月">No.05</span><span class="d">2026.08</span><span class="t">巴拉智绘进入日常设计流程</span><span class="k">模特建模 · 竖屏视频适配</span><span class="a">→</span></a>
+      <a class="row" style="--c:var(--c04)" href="/monthly-reports/2026-07/"><span class="dot"></span><span class="n" data-month="7月">No.04</span><span class="d">2026.07</span><span class="t">巴拉智绘项目完成度达 90%+</span><span class="k">巴拉视界筹备 · M-Box 陈列 · HOME 画册</span><span class="a">→</span></a>
+      <a class="row" style="--c:var(--c03)" href="/monthly-reports/2026-06/"><span class="dot"></span><span class="n" data-month="6月">No.03</span><span class="d">2026.06</span><span class="t">AI 素材库支持复用历史款式</span><span class="k">陈列模拟 · 女童 10D 快反 · IP 画册</span><span class="a">→</span></a>
+      <a class="row" style="--c:var(--c02)" href="/monthly-reports/2026-05/"><span class="dot"></span><span class="n" data-month="5月">No.02</span><span class="d">2026.05</span><span class="t">自研 PS 插件实现批量抠图</span><span class="k">巴拉智绘 Agent · 互动营销 · IP 画册</span><span class="a">→</span></a>
+      <a class="row" style="--c:var(--c01)" href="/monthly-reports/2026-03-04/"><span class="dot"></span><span class="n" data-month="3–4月">No.01</span><span class="d">2026.03—04</span><span class="t">订货会 3 天完成 334 套虚拟换装</span><span class="k">巴拉智绘立项 · 单品图 190 张 · 3D 模拟</span><span class="a">→</span></a>
     </div>
   </section>
 </main>
