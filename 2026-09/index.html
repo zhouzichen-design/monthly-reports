@@ -28,9 +28,9 @@
   --header-offset: 5.25rem;
   --badge-bg: #ebe5f4;
   --badge-ink: #4e4085;
-  --display-font: "Songti SC", "Noto Serif CJK SC", SimSun, serif;
-  --label-font: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --display-font: ReportLatin,"Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  --label-font: ReportLatin,ReportHan,ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-family: ReportLatin,ReportHan,-apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
 @media screen and (prefers-color-scheme: dark) {
@@ -476,6 +476,7 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
   .hero-art, .summary, .media-card, .upgrade, .project, .roadmap-item { break-inside: avoid; }
 }
   </style>
+<link rel="stylesheet" href="/monthly-reports/assets/report-fonts.css">
 </head>
 <body>
   <a class="skip-link" href="#top">跳到报告正文</a>
@@ -553,14 +554,14 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
 </dialog>
 <!-- report-nav:start -->
 <style>
-html body .rn-bar{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:25;display:flex;align-items:stretch;height:44px;max-width:calc(100vw - 24px);margin:0;padding:0 4px;background:rgba(17,17,17,.9);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);color:#f3f2ee;border:1px solid rgba(255,255,255,.08);border-radius:999px;box-shadow:0 12px 32px rgba(0,0,0,.18);font:500 12px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif;letter-spacing:.08em;-webkit-font-smoothing:antialiased;transition:opacity .3s,transform .3s}
+html body .rn-bar{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:25;display:flex;align-items:stretch;height:44px;max-width:calc(100vw - 24px);margin:0;padding:0 4px;background:rgba(17,17,17,.9);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);color:#f3f2ee;border:1px solid rgba(255,255,255,.08);border-radius:999px;box-shadow:0 12px 32px rgba(0,0,0,.18);font:500 12px/1 ReportLatin,ReportHan,-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif;letter-spacing:.08em;-webkit-font-smoothing:antialiased;transition:opacity .3s,transform .3s}
 html body .rn-bar *{box-sizing:border-box;margin:0}
 html body .rn-bar a,html body .rn-bar .rn-i{display:flex;align-items:center;gap:9px;padding:0 15px;border-radius:999px;color:#f3f2ee;text-decoration:none;white-space:nowrap;background:transparent;transition:background .25s}
 html body .rn-bar a:hover{background:rgba(255,255,255,.1)}
 html body .rn-bar a:focus-visible{outline:1px solid #f3f2ee;outline-offset:-4px}
 html body .rn-bar .rn-dot{width:7px;height:7px;border-radius:50%;background:#f3f2ee;flex:none}
 html body .rn-bar .rn-sep{width:1px;align-self:center;height:16px;background:rgba(255,255,255,.2);flex:none}
-html body .rn-bar .rn-cur{color:#9a9993;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.16em;font-size:11px}
+html body .rn-bar .rn-cur{color:#9a9993;font-family:ReportLatin,ReportHan,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.16em;font-size:11px}
 html body .rn-bar .rn-off{color:#5d5c58}
 html body .rn-space{height:84px}
 @media (max-width:480px){html body .rn-bar .rn-cur,html body .rn-bar .rn-sep.rn-s2{display:none}html body .rn-bar a,html body .rn-bar .rn-i{padding:0 12px}}

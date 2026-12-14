@@ -18,9 +18,9 @@
     --c07:#ea6a36; /* 柿 KAKI         · 10月 */
     --c08:#d23a3a; /* 红叶 MOMIJI     · 11月 */
     --ai:#1f3a5f;  /* 藍 AI */
-    --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
-    --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
-    --num:"Helvetica Neue","Helvetica","Arial",sans-serif;
+    --serif:ReportLatin,"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+    --sans:ReportLatin,ReportHan,-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
+    --num:ReportLatin,ReportHan,"Helvetica Neue","Helvetica","Arial",sans-serif;
     --pad:clamp(16px,4.2vw,56px);
     color-scheme:light;
   }
@@ -169,6 +169,7 @@
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="/monthly-reports/assets/report-fonts.css">
 </head>
 <body>
 <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
