@@ -1,0 +1,2307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>巴拉巴拉 28Q1 / 28Q2 春夏材料策略报告（V4 VOC深化版）</title>
+<style>
+@font-face {
+  font-family: 'BalabalaNum';
+  src: url('file:///Users/zhouzichen/Downloads/balabala标准文件/balabala标准字体/balabala-Regular.ttf') format('truetype');
+  font-weight: 400; unicode-range: U+0020-007E;
+}
+@font-face {
+  font-family: 'FZLTBody';
+  src: url('file:///Users/zhouzichen/Downloads/balabala标准文件/字体包/FZLTHJW.TTF') format('truetype');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'FZLTHead';
+  src: url('file:///Users/zhouzichen/Downloads/balabala标准文件/字体包/FZLTZHJW.TTF') format('truetype');
+  font-weight: 700;
+}
+
+:root {
+  --bg: #FAF9F5; --surface: #FFFFFF; --ink: #1A1D1C; --muted: #6A6760;
+  --line: #DCD9D0; --line-strong: #1A1D1C;
+  --brand: #185C48; --brand-tint: #EDF4F1;
+  --warn: #B84A39; --warn-tint: #FBF0EE;
+  --mid: #9C7324; --mid-tint: #FAF4E6;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 14px; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: 'BalabalaNum', 'FZLTBody', -apple-system, 'PingFang SC', sans-serif;
+  line-height: 1.65; -webkit-font-smoothing: antialiased;
+}
+
+/* Sticky Nav with Global Expand/Collapse Switch */
+.topbar {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(250, 249, 245, 0.96); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line-strong);
+}
+.topbar-in {
+  max-width: 1180px; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; height: 48px;
+}
+.nav-left { display: flex; align-items: center; gap: 14px; overflow-x: auto; }
+.brand-mark {
+  font-family: 'BalabalaNum', 'FZLTHead', sans-serif; font-weight: 700; font-size: 12.5px;
+  letter-spacing: .06em; color: var(--brand); white-space: nowrap;
+  padding-right: 12px; border-right: 1px solid var(--line);
+}
+.nav-links { display: flex; gap: 12px; white-space: nowrap; }
+.nav-links a {
+  color: var(--muted); text-decoration: none; font-size: 11.5px; padding: 4px 0;
+  border-bottom: 2px solid transparent; transition: .15s;
+}
+.nav-links a:hover { color: var(--ink); border-bottom-color: var(--brand); }
+.toggle-all-btn {
+  flex-shrink: 0; appearance: none; background: var(--surface); border: 1px solid var(--line-strong);
+  padding: 4px 10px; font-family: inherit; font-size: 11px; font-weight: 700;
+  color: var(--ink); cursor: pointer; transition: .15s; white-space: nowrap;
+}
+.toggle-all-btn:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px 88px; }
+
+/* Hero */
+.hero {
+  padding: 48px 0 34px; border-bottom: 2px solid var(--line-strong);
+  display: grid; grid-template-columns: 1fr 310px; gap: 36px; align-items: end;
+}
+.kicker { font-family: 'BalabalaNum', sans-serif; font-size: 11px; letter-spacing: .16em; color: var(--brand); margin-bottom: 10px; font-weight: 700; }
+h1 { font-family: 'BalabalaNum', 'FZLTHead', sans-serif; font-size: 36px; line-height: 1.22; font-weight: 700; margin-bottom: 12px; }
+.hero-sub { font-size: 14px; color: var(--muted); max-width: 660px; }
+.meta-box { border-left: 1px solid var(--line-strong); padding-left: 18px; font-size: 11.8px; color: var(--muted); line-height: 1.85; }
+.meta-box strong { color: var(--ink); }
+
+/* KPI Strip */
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line-strong); }
+.kpi { padding: 20px 18px 20px 0; border-right: 1px solid var(--line); }
+.kpi:not(:first-child) { padding-left: 18px; }
+.kpi:last-child { border-right: none; }
+.kpi-label { font-size: 11px; color: var(--muted); margin-bottom: 5px; }
+.kpi-val { font-family: 'BalabalaNum', 'FZLTHead', sans-serif; font-size: 28px; font-weight: 700; line-height: 1.15; }
+.kpi-val.accent { color: var(--brand); } .kpi-val.danger { color: var(--warn); }
+.kpi-note { font-size: 11px; color: var(--muted); margin-top: 5px; }
+
+/* Section */
+section { padding-top: 52px; }
+.sec-head { display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid var(--line-strong); padding-bottom: 8px; margin-bottom: 18px; }
+.sec-num { font-family: 'BalabalaNum', sans-serif; font-size: 12px; font-weight: 700; color: var(--brand); letter-spacing: .12em; }
+h2 { font-family: 'BalabalaNum', 'FZLTHead', sans-serif; font-size: 21px; font-weight: 700; }
+.sec-lead { font-size: 13.8px; color: var(--ink); margin-bottom: 18px; max-width: 900px; padding-left: 12px; border-left: 3px solid var(--brand); }
+
+/* Chart Container */
+.chart-box { background: var(--surface); border: 1px solid var(--line); padding: 18px 22px; margin: 14px 0 18px; overflow-x: auto; }
+
+/* Compact Visual Action Cards (Replaces Dense Text Blocks) */
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 14px 0; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 14px 0; }
+.grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 14px 0; }
+
+.vcard { background: var(--surface); border: 1px solid var(--line); padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+.vcard.good { border-top: 3px solid var(--brand); }
+.vcard.warn { border-top: 3px solid var(--warn); }
+.vcard.mid { border-top: 3px solid var(--mid); }
+.vtag { font-family: 'BalabalaNum', sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; color: var(--brand); margin-bottom: 5px; }
+.vtag.warn { color: var(--warn); } .vtag.mid { color: var(--mid); }
+.vtitle { font-family: 'BalabalaNum', 'FZLTHead', sans-serif; font-size: 14.5px; font-weight: 700; margin-bottom: 6px; line-height: 1.35; }
+.vdesc { font-size: 12px; color: #4A4D4B; line-height: 1.55; }
+.vmetric { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); font-family: 'BalabalaNum', sans-serif; font-size: 11.5px; font-weight: 700; color: var(--ink); }
+
+/* Smart Collapsible Drawers (<details> styled cleanly) */
+details.drawer {
+  background: var(--surface); border: 1px solid var(--line); margin: 12px 0 18px;
+}
+details.drawer > summary {
+  list-style: none; cursor: pointer; padding: 11px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12.5px; font-weight: 700; color: var(--ink); background: #F6F5F0;
+  user-select: none; transition: .15s;
+}
+details.drawer > summary::-webkit-details-marker { display: none; }
+details.drawer > summary:hover { background: var(--brand-tint); color: var(--brand); }
+details.drawer > summary .chev { font-size: 11px; color: var(--brand); transition: transform .18s; }
+details.drawer[open] > summary .chev { transform: rotate(180deg); }
+details.drawer[open] > summary { border-bottom: 1px solid var(--line); }
+.drawer-body { padding: 14px 16px; overflow-x: auto; }
+
+/* Compact Tables inside Drawers */
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th { background: #F2F1EC; color: var(--ink); font-weight: 700; text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line-strong); white-space: nowrap; }
+td { padding: 8px 10px; border-bottom: 1px solid #EAE8E1; vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+.num { font-family: 'BalabalaNum', sans-serif; text-align: right; white-space: nowrap; }
+th.num { text-align: right; }
+.muted { color: var(--muted); font-size: 11px; }
+.warn-txt { color: var(--warn); font-weight: 700; }
+
+/* Pills */
+.pill { display: inline-block; padding: 2px 7px; font-size: 10.5px; font-weight: 700; border: 1px solid var(--line); color: var(--muted); background: #F5F4F0; white-space: nowrap; }
+.pill.good { border-color: var(--brand); color: var(--brand); background: var(--brand-tint); }
+.pill.warn { border-color: var(--warn); color: var(--warn); background: var(--warn-tint); }
+.pill.mid { border-color: var(--mid); color: var(--mid); background: var(--mid-tint); }
+
+/* Interactive Selector Pills (Temp Bands / Scenes / Tabs) */
+.pill-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 14px; }
+.sel-btn {
+  appearance: none; background: var(--surface); border: 1px solid var(--line);
+  padding: 7px 14px; font-family: inherit; font-size: 12.5px; font-weight: 700;
+  color: var(--muted); cursor: pointer; transition: .15s;
+}
+.sel-btn:hover { border-color: var(--brand); color: var(--brand); }
+.sel-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+.sel-panel { display: none; }
+.sel-panel.active { display: block; }
+
+/* Temperature Strip Buttons */
+.temp-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; margin: 14px 0; }
+.tbtn {
+  appearance: none; border: 1px solid var(--line); background: var(--surface);
+  padding: 12px 10px; text-align: left; cursor: pointer; font-family: inherit; transition: .15s;
+}
+.tbtn .tr { font-family: 'BalabalaNum', sans-serif; font-size: 15px; font-weight: 700; display: block; }
+.tbtn .tl { font-size: 11px; color: var(--muted); }
+.tbtn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+.tbtn.active .tl { color: rgba(255,255,255,.82); }
+
+/* Swatches */
+.swatch-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin: 12px 0; }
+.swatch { background: var(--surface); border: 1px solid var(--line); padding: 9px; }
+.swatch-bar { height: 32px; margin-bottom: 7px; border: 1px solid rgba(0,0,0,.06); }
+.swatch-name { font-size: 12px; font-weight: 700; }
+.swatch-use { font-size: 10.5px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+
+/* 5WHY Compact Interactive Cards */
+.why-card { background: var(--surface); border: 1px solid var(--line); margin-bottom: 12px; }
+.why-summary {
+  padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  cursor: pointer; list-style: none;
+}
+.why-summary::-webkit-details-marker { display: none; }
+.why-main { flex: 1; }
+.why-q { font-family: 'BalabalaNum', 'FZLTHead', sans-serif; font-size: 14.5px; font-weight: 700; margin-bottom: 5px; }
+.why-ans { font-size: 12.5px; color: var(--brand); font-weight: 700; }
+.why-btn-lbl {
+  flex-shrink: 0; font-size: 11px; font-weight: 700; color: var(--muted);
+  border: 1px solid var(--line); padding: 4px 9px; background: #FAF9F5;
+}
+.why-card[open] .why-btn-lbl { background: var(--brand-tint); color: var(--brand); border-color: var(--brand); }
+.why-chain {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--line);
+  border-top: 1px solid var(--line);
+}
+.why-step { background: #FCFCFA; padding: 12px 13px; font-size: 11.8px; color: #3D403E; }
+.why-step .wl { font-family: 'BalabalaNum', sans-serif; font-size: 10px; font-weight: 700; color: var(--brand); margin-bottom: 4px; }
+
+/* Quote Chips & Interactive VOC Explorer */
+.voc-kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0 18px; }
+.voc-kpi { background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--warn); padding: 12px 14px; }
+.voc-kpi.neutral { border-top-color: var(--ink); }
+.voc-kpi .vk-l { font-size: 10.5px; color: var(--muted); }
+.voc-kpi .vk-v { font-family: 'BalabalaNum', 'FZLTHead', sans-serif; font-size: 22px; font-weight: 700; color: var(--warn); margin: 2px 0; }
+.voc-kpi.neutral .vk-v { color: var(--ink); }
+.voc-kpi .vk-n { font-size: 10.8px; color: #4A4D4B; }
+
+.voc-explorer { background: var(--surface); border: 1px solid var(--line-strong); padding: 18px 20px; margin: 18px 0; }
+.voc-exp-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 12px; }
+.voc-exp-title { font-family: 'BalabalaNum', 'FZLTHead', sans-serif; font-size: 15px; font-weight: 700; }
+.voc-exp-sub { font-size: 11.5px; color: var(--muted); }
+.voc-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+.voc-subbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.voc-season-btn {
+  appearance: none; background: #F6F5F0; border: 1px solid var(--line); padding: 4px 10px;
+  font-family: inherit; font-size: 11px; font-weight: 700; color: var(--muted); cursor: pointer;
+}
+.voc-season-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.voc-search {
+  border: 1px solid var(--line); background: #FAF9F5; padding: 5px 10px; font-family: inherit;
+  font-size: 11.5px; color: var(--ink); width: 265px; outline: none;
+}
+.voc-search:focus { border-color: var(--brand); background: #fff; }
+.voc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.qcard { background: #FCFCFA; border: 1px solid var(--line); border-left: 3px solid var(--warn); padding: 11px 13px; font-size: 12px; display: flex; flex-direction: column; gap: 6px; }
+.qcard.good { border-left-color: var(--brand); }
+.qcard.ret { border-left-color: var(--mid); }
+.qmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 10.5px; color: var(--muted); }
+.qmat { font-weight: 700; color: var(--ink); font-size: 11.5px; }
+.qtxt { font-size: 12px; color: #2B2E2D; line-height: 1.55; }
+.voc-more-bar { margin-top: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.voc-more-btn {
+  appearance: none; background: #F6F5F0; border: 1px solid var(--line-strong); padding: 6px 14px;
+  font-family: inherit; font-size: 11.5px; font-weight: 700; color: var(--ink); cursor: pointer;
+}
+.voc-more-btn:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+/* 5WHY group header & warn variant */
+.why-group-head {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 1px dashed var(--line-strong);
+}
+.why-group-title { font-family: 'BalabalaNum', 'FZLTHead', sans-serif; font-size: 14px; font-weight: 700; color: var(--ink); }
+.why-group-title.warn { color: var(--warn); }
+.why-card.voc-why { border-left: 3px solid var(--warn); }
+.why-card.voc-why .why-step .wl { color: var(--warn); }
+/* 5WHY Dual Solution Cards (WeChat Material Media + WOW Trend + 27 Matrix) */
+.why-sols {
+  border-top: 1px solid var(--line); background: #FAF9F5; padding: 14px 16px;
+}
+.why-sols-hdr {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 10px; font-size: 11.5px; font-weight: 700; color: var(--ink);
+}
+.sol-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.sol-card {
+  background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--brand);
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 6px;
+}
+.sol-card.alt { border-top-color: var(--mid); }
+.sol-title { font-family: 'BalabalaNum', 'FZLTHead', sans-serif; font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+.sol-srcs { display: flex; flex-wrap: wrap; gap: 5px; }
+.src-chip {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border: 1px solid var(--line);
+  background: #F5F4F0; color: #3D403E;
+}
+.src-chip.mp { border-color: #3E7A66; color: #185C48; background: #EDF4F1; }
+.src-chip.wow { border-color: #9C7324; color: #7C5A18; background: #FAF4E6; }
+.src-chip.m27 { border-color: #567D9A; color: #2F5573; background: #EEF3F7; }
+.sol-body { font-size: 11.6px; color: #3D403E; line-height: 1.55; }
+.pdf-link { color: var(--brand); text-decoration: none; border-bottom: 1px dashed var(--brand); font-size: 11px; }
+
+footer {
+  margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line-strong);
+  font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 18px; padding: 28px 0 20px; }
+  .meta-box { border-left: none; border-top: 1px solid var(--line); padding: 12px 0 0; }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 0 16px; }
+  .kpi { border-right: none; border-bottom: 1px solid var(--line); padding: 14px 0 !important; }
+  .grid-4, .grid-3, .grid-2, .grid-5, .temp-strip, .why-chain, .voc-kpi-strip, .voc-grid, .sol-grid { grid-template-columns: 1fr; }
+  .voc-search { width: 100%; }
+  .swatch-grid { grid-template-columns: repeat(2, 1fr); }
+  h1 { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-in">
+    <div class="nav-left">
+      <div class="brand-mark">BALABALA · 28SS</div>
+      <div class="nav-links">
+        <a href="#exec">00 一页纸</a>
+        <a href="#plm">01 内部盘</a>
+        <a href="#channel">02 渠道热力</a>
+        <a href="#voc">03 VOC细化</a>
+        <a href="#wowtrend">04 WOW趋势</a>
+        <a href="#trends">05 原料科技</a>
+        <a href="#weather">06 温度带</a>
+        <a href="#why5">07 5WHY</a>
+        <a href="#matrix">08 场景方案</a>
+        <a href="#action28">09 28SS执行</a>
+      </div>
+    </div>
+    <button class="toggle-all-btn" id="toggleAllBtn" onclick="toggleAllDrawers()">展开全部明细</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="hero">
+    <div>
+      <div class="kicker">BALABALA MATERIAL STRATEGY · 28Q1 / 28Q2 SPRING &amp; SUMMER</div>
+      <h1>28Q1 / 28Q2 春夏材料策略<br>重构功能底座，赢回春夏主阵地</h1>
+      <p class="hero-sub">图解 27Q1/27Q2 PLM（3,667 万件）、SMBD 十二季实绩、观远 BI 26 春夏 VOC、WOW-TREND 28SS 趋势库、情报通大盘与 9 城气候演变。默认聚焦图表与决策要点，详细明细均可一键展开。</p>
+    </div>
+    <div class="meta-box">
+      <div><strong>适用周期：</strong>2028Q1（春）· 2028Q2（夏）</div>
+      <div><strong>内部基准：</strong>27PLM 4,317 SKC · SMBD 24–26</div>
+      <div><strong>消费证据：</strong>观远 26SS VOC · 情报通淘/天/抖</div>
+      <div><strong>前沿趋势：</strong>WOW-TREND 28SS · 产学研 · 原料</div>
+    </div>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-label">27Q1+Q2 PLM 下单基准</div><div class="kpi-val">3,667<span style="font-size:14px">万件</span></div><div class="kpi-note">4,317 SKC · Q2 吊牌率 67.1%</div></div>
+    <div class="kpi"><div class="kpi-label">Q2 逆势增长 · 夏季长裤</div><div class="kpi-val accent">15.34<span style="font-size:14px">%</span></div><div class="kpi-note">连涨三年 · 短裤跌至 2.3%(售罄55%)</div></div>
+    <div class="kpi"><div class="kpi-label">Q2 溢价王者 · 蝉翼丝防晒</div><div class="kpi-val accent">86.7<span style="font-size:14px">%</span></div><div class="kpi-note">售罄指数 1.27 · 8.05 折 · 卖 4,865 万</div></div>
+    <div class="kpi"><div class="kpi-label">预警 · 27Q1 高退货惯性单</div><div class="kpi-val danger">103<span style="font-size:14px">万件</span></div><div class="kpi-note">摇粒绒36w · 腈涤毛衫34w · 精梳棉33w</div></div>
+  </div>
+
+  <!-- 00 EXECUTIVE SUMMARY -->
+  <section id="exec">
+    <div class="sec-head"><span class="sec-num">00</span><h2>一页纸：28Q1 / 28Q2 四大战役</h2></div>
+    <div class="grid-4">
+      <div class="vcard good">
+        <div><div class="vtag">01 · 做深底座</div><div class="vtitle">修 170G 防透防褪<br>推 165g 轻凉 T</div><div class="vdesc">修补 1.5 亿主力盘 88 条太透/褪色痛点；180g 凉茶口碑封神，推轻量化版下沉主价带 + 扩 240g 锦粘珠地。</div></div>
+        <div class="vmetric">目标：短袖 T 份额回升 ≥25.5%</div>
+      </div>
+      <div class="vcard good">
+        <div><div class="vtag">02 · 放大增长</div><div class="vtitle">凉感长裤替短裤<br>蝉翼丝 2.0 攻防晒</div><div class="vdesc">压缩常规短裤 SKC 20%，放量大地砂岩凉感牛仔与四面弹防蚊裤；蝉翼丝加微孔高透 + 便携背带。</div></div>
+        <div class="vmetric">目标：长裤 ≥16.5% · 防晒 +35%</div>
+      </div>
+      <div class="vcard warn">
+        <div><div class="vtag warn">03 · 熔断与补课</div><div class="vtitle">砍 3 大高退货料<br>裙类吊牌 25%→60%</div><div class="vdesc">熔断 250G 摇粒绒(退46%)、75D 机械弹(26%面料退货)与四面弹空气层；裙装切泡泡纱与天丝防扎里布。</div></div>
+        <div class="vmetric">目标：Q1 高险料压降 50%</div>
+      </div>
+      <div class="vcard mid">
+        <div><div class="vtag mid">04 · 产学研与锁价</div><div class="vtitle">补全 5 个待补系列<br>年末错峰锁原料</div><div class="vdesc">落地魏桥微纳米纯棉、凯赛泰纶®510 与兰精天丝；12 月逢低锁棉与粘胶天丝，提前签锦纶长协。</div></div>
+        <div class="vmetric">目标：前 50 支面料覆盖 ≥85%</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 INTERNAL & PLM -->
+  <section id="plm">
+    <div class="sec-head"><span class="sec-num">01</span><h2>内部底盘：三年春夏演变与 27PLM 落位诊断</h2></div>
+    <p class="sec-lead">春季向<strong>长袖 T、早春轻羽绒、防风便服</strong>集中，夏季向<strong>凉感长裤与防晒便服</strong>迁移；27Q2 户外吊牌已达 100%，但日常裙类（25%）与毛衫（18%）严重功能空心。</p>
+
+    <div class="chart-box"><svg viewBox="0 0 880 305" width="100%" style="display:block;max-width:880px;">
+      <line x1="440" y1="8" x2="440" y2="296" stroke="#E4E2DA" stroke-width="1"/>
+      <text x="8" y="22" font-size="13" font-weight="700" fill="#1A1D1C">Q1 春季品类份额 (24→26)</text>
+<text x="228" y="22" font-size="10" fill="#6A6760">灰=24Q1  绿=增长  红=下滑</text>
+<text x="8" y="54" font-size="11" fill="#1A1D1C">便服</text>
+<rect x="80" y="42" width="171.1" height="7" fill="#D8D6CF"/>
+<rect x="80" y="51" width="169.2" height="9" fill="#B84A39"/>
+<text x="257.1" y="58" font-size="10" font-family="BalabalaNum,sans-serif" fill="#B84A39">18.8%→18.6% (-0.2pp)</text>
+<text x="8" y="86" font-size="11" fill="#1A1D1C">长裤</text>
+<rect x="80" y="74" width="164.7" height="7" fill="#D8D6CF"/>
+<rect x="80" y="83" width="149.3" height="9" fill="#B84A39"/>
+<text x="250.7" y="90" font-size="10" font-family="BalabalaNum,sans-serif" fill="#B84A39">18.1%→16.4% (-1.7pp)</text>
+<text x="8" y="118" font-size="11" fill="#1A1D1C">毛衫</text>
+<rect x="80" y="106" width="67.9" height="7" fill="#D8D6CF"/>
+<rect x="80" y="115" width="74.7" height="9" fill="#185C48"/>
+<text x="160.7" y="122" font-size="10" font-family="BalabalaNum,sans-serif" fill="#185C48">7.5%→8.2% (+0.8pp)</text>
+<text x="8" y="150" font-size="11" fill="#1A1D1C">长袖T恤</text>
+<rect x="80" y="138" width="56.6" height="7" fill="#D8D6CF"/>
+<rect x="80" y="147" width="65.8" height="9" fill="#185C48"/>
+<text x="151.8" y="154" font-size="10" font-family="BalabalaNum,sans-serif" fill="#185C48">6.2%→7.2% (+1.0pp)</text>
+<text x="8" y="182" font-size="11" fill="#1A1D1C">卫衣</text>
+<rect x="80" y="170" width="81.7" height="7" fill="#D8D6CF"/>
+<rect x="80" y="179" width="57.7" height="9" fill="#B84A39"/>
+<text x="167.7" y="186" font-size="10" font-family="BalabalaNum,sans-serif" fill="#B84A39">9.0%→6.3% (-2.6pp)</text>
+<text x="8" y="214" font-size="11" fill="#1A1D1C">套装</text>
+<rect x="80" y="202" width="63.7" height="7" fill="#D8D6CF"/>
+<rect x="80" y="211" width="51.6" height="9" fill="#B84A39"/>
+<text x="149.7" y="218" font-size="10" font-family="BalabalaNum,sans-serif" fill="#B84A39">7.0%→5.7% (-1.3pp)</text>
+<text x="8" y="246" font-size="11" fill="#1A1D1C">连衣裙</text>
+<rect x="80" y="234" width="43.1" height="7" fill="#D8D6CF"/>
+<rect x="80" y="243" width="32.5" height="9" fill="#B84A39"/>
+<text x="129.1" y="250" font-size="10" font-family="BalabalaNum,sans-serif" fill="#B84A39">4.7%→3.6% (-1.2pp)</text>
+<text x="8" y="278" font-size="11" fill="#1A1D1C">羽绒服</text>
+<rect x="80" y="266" width="8.1" height="7" fill="#D8D6CF"/>
+<rect x="80" y="275" width="28.6" height="9" fill="#185C48"/>
+<text x="114.6" y="282" font-size="10" font-family="BalabalaNum,sans-serif" fill="#185C48">0.9%→3.1% (+2.3pp)</text>
+      <text x="458" y="22" font-size="13" font-weight="700" fill="#1A1D1C">Q2 夏季品类份额 (24→26)</text>
+<text x="678" y="22" font-size="10" fill="#6A6760">灰=24Q2  绿=增长  红=下滑</text>
+<text x="458" y="54" font-size="11" fill="#1A1D1C">短袖T恤</text>
+<rect x="530" y="42" width="191.3" height="7" fill="#D8D6CF"/>
+<rect x="530" y="51" width="172.6" height="9" fill="#B84A39"/>
+<text x="727.3" y="58" font-size="10" font-family="BalabalaNum,sans-serif" fill="#B84A39">26.8%→24.2% (-2.6pp)</text>
+<text x="458" y="86" font-size="11" fill="#1A1D1C">长裤</text>
+<rect x="530" y="74" width="90.0" height="7" fill="#D8D6CF"/>
+<rect x="530" y="83" width="109.6" height="9" fill="#185C48"/>
+<text x="645.6" y="90" font-size="10" font-family="BalabalaNum,sans-serif" fill="#185C48">12.6%→15.3% (+2.7pp)</text>
+<text x="458" y="118" font-size="11" fill="#1A1D1C">连衣裙</text>
+<rect x="530" y="106" width="93.7" height="7" fill="#D8D6CF"/>
+<rect x="530" y="115" width="78.6" height="9" fill="#B84A39"/>
+<text x="629.7" y="122" font-size="10" font-family="BalabalaNum,sans-serif" fill="#B84A39">13.1%→11.0% (-2.1pp)</text>
+<text x="458" y="150" font-size="11" fill="#1A1D1C">套装</text>
+<rect x="530" y="138" width="61.6" height="7" fill="#D8D6CF"/>
+<rect x="530" y="147" width="55.0" height="9" fill="#B84A39"/>
+<text x="597.6" y="154" font-size="10" font-family="BalabalaNum,sans-serif" fill="#B84A39">8.6%→7.7% (-0.9pp)</text>
+<text x="458" y="182" font-size="11" fill="#1A1D1C">便服</text>
+<rect x="530" y="170" width="30.3" height="7" fill="#D8D6CF"/>
+<rect x="530" y="179" width="32.4" height="9" fill="#185C48"/>
+<text x="568.4" y="186" font-size="10" font-family="BalabalaNum,sans-serif" fill="#185C48">4.2%→4.5% (+0.3pp)</text>
+<text x="458" y="214" font-size="11" fill="#1A1D1C">中裤</text>
+<rect x="530" y="202" width="25.3" height="7" fill="#D8D6CF"/>
+<rect x="530" y="211" width="24.8" height="9" fill="#B84A39"/>
+<text x="561.3" y="218" font-size="10" font-family="BalabalaNum,sans-serif" fill="#B84A39">3.5%→3.5% (-0.1pp)</text>
+<text x="458" y="246" font-size="11" fill="#1A1D1C">短裤</text>
+<rect x="530" y="234" width="23.9" height="7" fill="#D8D6CF"/>
+<rect x="530" y="243" width="16.5" height="9" fill="#B84A39"/>
+<text x="559.9" y="250" font-size="10" font-family="BalabalaNum,sans-serif" fill="#B84A39">3.3%→2.3% (-1.0pp)</text>
+<text x="458" y="278" font-size="11" fill="#1A1D1C">内着连体衣</text>
+<rect x="530" y="266" width="5.4" height="7" fill="#D8D6CF"/>
+<rect x="530" y="275" width="10.9" height="9" fill="#185C48"/>
+<text x="546.9" y="282" font-size="10" font-family="BalabalaNum,sans-serif" fill="#185C48">0.8%→1.5% (+0.8pp)</text>
+    </svg></div>
+    <div class="chart-box"><svg viewBox="0 0 885 270" width="100%" style="display:block;max-width:885px;"><text x="10" y="20" font-size="12.5" font-weight="700" fill="#1A1D1C">27Q2 核心功能/纤维渗透率（占 2,514 万件）</text>
+<text x="10" y="51" font-size="11" fill="#1A1D1C">凉感</text>
+<rect x="78" y="40" width="218.7" height="14" fill="#185C48"/>
+<text x="303.7" y="51" font-size="10.5" font-family="BalabalaNum,sans-serif" fill="#1A1D1C">36.45% (916w)</text>
+<text x="10" y="79" font-size="11" fill="#1A1D1C">吸湿速干</text>
+<rect x="78" y="68" width="172.5" height="14" fill="#185C48"/>
+<text x="257.5" y="79" font-size="10.5" font-family="BalabalaNum,sans-serif" fill="#1A1D1C">28.75% (722w)</text>
+<text x="10" y="107" font-size="11" fill="#1A1D1C">抗菌</text>
+<rect x="78" y="96" width="95.5" height="14" fill="#185C48"/>
+<text x="180.5" y="107" font-size="10.5" font-family="BalabalaNum,sans-serif" fill="#1A1D1C">15.91% (399w)</text>
+<text x="10" y="135" font-size="11" fill="#1A1D1C">莱赛尔</text>
+<rect x="78" y="124" width="54.5" height="14" fill="#628E7E"/>
+<text x="139.5" y="135" font-size="10.5" font-family="BalabalaNum,sans-serif" fill="#1A1D1C">9.08% (228w)</text>
+<text x="10" y="163" font-size="11" fill="#1A1D1C">天丝</text>
+<rect x="78" y="152" width="54.5" height="14" fill="#628E7E"/>
+<text x="139.5" y="163" font-size="10.5" font-family="BalabalaNum,sans-serif" fill="#1A1D1C">9.08% (228w)</text>
+<text x="10" y="191" font-size="11" fill="#1A1D1C">超级纤维</text>
+<rect x="78" y="180" width="49.5" height="14" fill="#628E7E"/>
+<text x="134.5" y="191" font-size="10.5" font-family="BalabalaNum,sans-serif" fill="#1A1D1C">8.25% (207w)</text>
+<text x="10" y="219" font-size="11" fill="#1A1D1C">抗UV</text>
+<rect x="78" y="208" width="44.6" height="14" fill="#628E7E"/>
+<text x="129.6" y="219" font-size="10.5" font-family="BalabalaNum,sans-serif" fill="#1A1D1C">7.44% (187w)</text>
+<text x="10" y="247" font-size="11" fill="#1A1D1C">棉系列</text>
+<rect x="78" y="236" width="30.5" height="14" fill="#628E7E"/>
+<text x="115.5" y="247" font-size="10.5" font-family="BalabalaNum,sans-serif" fill="#1A1D1C">5.08% (127w)</text>
+<line x1="465" y1="8" x2="465" y2="262" stroke="#E4E2DA" stroke-width="1"/>
+<text x="485" y="20" font-size="12.5" font-weight="700" fill="#1A1D1C">27PLM 场景×品类功能吊牌覆盖率（结构断层）</text>
+<text x="485" y="51" font-size="11" fill="#1A1D1C">27Q2 城市户外·全品类</text>
+<rect x="615" y="40" width="215" height="14" fill="#F0EFEA"/>
+<rect x="615" y="40" width="215.0" height="14" fill="#185C48"/>
+<text x="838" y="51" font-size="10.5" font-weight="700" font-family="BalabalaNum,sans-serif" fill="#185C48">100%</text>
+<text x="485" y="79" font-size="11" fill="#1A1D1C">27Q1 城市户外·便服</text>
+<rect x="615" y="68" width="215" height="14" fill="#F0EFEA"/>
+<rect x="615" y="68" width="211.1" height="14" fill="#185C48"/>
+<text x="838" y="79" font-size="10.5" font-weight="700" font-family="BalabalaNum,sans-serif" fill="#185C48">98%</text>
+<text x="485" y="107" font-size="11" fill="#1A1D1C">27Q2 日常生活·裤类</text>
+<rect x="615" y="96" width="215" height="14" fill="#F0EFEA"/>
+<rect x="615" y="96" width="164.5" height="14" fill="#3E7A66"/>
+<text x="838" y="107" font-size="10.5" font-weight="700" font-family="BalabalaNum,sans-serif" fill="#3E7A66">76%</text>
+<text x="485" y="135" font-size="11" fill="#1A1D1C">27Q2 日常生活·卫衣/T</text>
+<rect x="615" y="124" width="215" height="14" fill="#F0EFEA"/>
+<rect x="615" y="124" width="147.9" height="14" fill="#3E7A66"/>
+<text x="838" y="135" font-size="10.5" font-weight="700" font-family="BalabalaNum,sans-serif" fill="#3E7A66">69%</text>
+<text x="485" y="163" font-size="11" fill="#1A1D1C">27Q2 日常生活·连体衣</text>
+<rect x="615" y="152" width="215" height="14" fill="#F0EFEA"/>
+<rect x="615" y="152" width="138.2" height="14" fill="#628E7E"/>
+<text x="838" y="163" font-size="10.5" font-weight="700" font-family="BalabalaNum,sans-serif" fill="#628E7E">64%</text>
+<text x="485" y="191" font-size="11" fill="#1A1D1C">27Q1 日常生活·卫衣/T</text>
+<rect x="615" y="180" width="215" height="14" fill="#F0EFEA"/>
+<rect x="615" y="180" width="102.8" height="14" fill="#9C7324"/>
+<text x="838" y="191" font-size="10.5" font-weight="700" font-family="BalabalaNum,sans-serif" fill="#9C7324">48%</text>
+<text x="485" y="219" font-size="11" fill="#1A1D1C">27Q2 日常生活·裙类</text>
+<rect x="615" y="208" width="215" height="14" fill="#F0EFEA"/>
+<rect x="615" y="208" width="53.8" height="14" fill="#B84A39"/>
+<text x="838" y="219" font-size="10.5" font-weight="700" font-family="BalabalaNum,sans-serif" fill="#B84A39">25%</text>
+<text x="485" y="247" font-size="11" fill="#1A1D1C">27Q1 日常生活·毛衫</text>
+<rect x="615" y="236" width="215" height="14" fill="#F0EFEA"/>
+<rect x="615" y="236" width="38.7" height="14" fill="#B84A39"/>
+<text x="838" y="247" font-size="10.5" font-weight="700" font-family="BalabalaNum,sans-serif" fill="#B84A39">18%</text></svg></div>
+
+    <div class="grid-5">
+      <div class="vcard mid"><div class="vtag mid">待补 01 · 软弹裤</div><div class="vtitle">209 万件针织裤</div><div class="vdesc">28Q1：280G超级纤维空气层/轻灯芯绒；28Q2：莫代尔凉感拉架防蚊裤</div></div>
+      <div class="vcard mid"><div class="vtag mid">待补 02 · 轻量廓形衬衫</div><div class="vtitle">84 万件衬衫盘</div><div class="vdesc">结合 WOW 白皮书：皱感泡泡纱 + 双层竹纤维纱（售罄81.8%）+ 棉莱赛尔</div></div>
+      <div class="vcard warn"><div class="vtag warn">待补 03 · 美美轻松裙</div><div class="vtitle">252 万件(吊牌25%)</div><div class="vdesc">泡泡纱 + 微褶棉麻 + CVC烂花(售罄91%)，强制植入凉感防透抗皱吊牌</div></div>
+      <div class="vcard good"><div class="vtag">待补 04 · 玩具连体衣</div><div class="vtitle">135 万件婴童盘</div><div class="vdesc">145G 云芯棉 3.0 + 控缩 120g 透气网眼 + A类低敏亲肤平台</div></div>
+      <div class="vcard good"><div class="vtag">待补 05 · 万磨裤</div><div class="vtitle">325 万件梭织裤</div><div class="vdesc">50D/棉感锦纶四面弹升级无氟防泼水 + 攀岩膝部耐磨补强裁片</div></div>
+    </div>
+
+    <details class="drawer">
+      <summary>展开完整 27 自然年商品群 × PLM 落位审计明细（17 个核心系列） <span class="chev">▾</span></summary>
+      <div class="drawer-body"><table><thead><tr><th>代际</th><th>商品群</th><th class="num">27Q1</th><th class="num">27Q2</th><th>状态</th><th>28SS 落位与补全</th></tr></thead><tbody><tr><td>储备一代</td><td><strong>balaT / 巴拉 T</strong></td><td class="num">238w</td><td class="num">219w</td><td><span class="pill good">规模落位</span></td><td>Q 弹保型材料；速干爽感 T：凉感/吸湿速干，COOLMAX 纱线，Q-max ≥ 0.18</td></tr><tr><td>储备一代</td><td><strong>速干凉感 TEE（凉感速干 T）</strong></td><td class="num">76w</td><td class="num">1251w</td><td><span class="pill good">规模落位</span></td><td>凉感/吸湿速干材料升级，COOLMAX 纱线，Q-max ≥ 0.18</td></tr><tr><td>储备一代</td><td><strong>云朵毛衣 / 云朵毛衫</strong></td><td class="num">247w</td><td class="num">30w</td><td><span class="pill good">规模落位</span></td><td>蓬松轻舒舒适</td></tr><tr><td>储备一代</td><td><strong>乐园公主裙</strong></td><td class="num">19w</td><td class="num">94w</td><td><span class="pill good">规模落位</span></td><td>天然纤维，防透抗皱易打理，专利背书</td></tr><tr><td>储备一代</td><td><strong>软软牛仔</strong></td><td class="num">200w</td><td class="num">287w</td><td><span class="pill good">规模落位</span></td><td>超柔舒适，RSS 牛仔白皮书专利背书；改善针织裤洗后泛白：纱线配比优化/亨斯迈高牢度染料</td></tr><tr><td>储备一代</td><td><strong>生活运动裤</strong></td><td class="num">80w</td><td class="num">748w</td><td><span class="pill good">规模落位</span></td><td>改善针织裤洗后泛白：纱线配比优化/亨斯迈高牢度染料；凉感速干配套</td></tr><tr><td>储备一代</td><td><strong>软弹裤</strong></td><td class="num">122w</td><td class="num">419w</td><td><span class="pill mid">原图待补·已补</span></td><td>27PLM针织裤209w → 28Q1用280G超级纤维空气层/轻量细坑灯芯绒；28Q2用莫代尔凉感拉架防蚊裤</td></tr><tr><td>开发一代</td><td><strong>棉棉家族</strong></td><td class="num">1w</td><td class="num">17w</td><td><span class="pill warn">落位偏薄</span></td><td>棉小吸：低捻截面纱线，吸湿速干；棉小糯：碳素磨毛/丝柔纺纱线，行业背书；棉小章：亚微米镶嵌纺，魏桥技术背书</td></tr><tr><td>开发一代</td><td><strong>幼儿园功能</strong></td><td class="num">17w</td><td class="num">9w</td><td><span class="pill warn">落位偏薄</span></td><td>热湿舒适性评级指标，江南大学联合</td></tr><tr><td>开发一代</td><td><strong>成长内衣 / 成长文胸（糯糯衣）</strong></td><td class="num">0w</td><td class="num">0w</td><td><span class="pill warn">落位偏薄</span></td><td>产品准入标准联合制定（天纺标/广检）；内搭层异型截面纱线+多组分纱线搭配，升级吸湿排汗/抗静电</td></tr><tr><td>开发一代</td><td><strong>易去污 T / 糯糯衣</strong></td><td class="num">3w</td><td class="num">28w</td><td><span class="pill warn">落位偏薄</span></td><td>7 项污渍易去污功能；内搭层异型截面纱线+多组分纱线搭配，升级吸湿排汗/抗静电</td></tr><tr><td>开发一代</td><td><strong>植物小软衣</strong></td><td class="num">78w</td><td class="num">408w</td><td><span class="pill good">规模落位</span></td><td>植物柔软+兰精天丝纤维，兰精背书；植物小软衣企标建立</td></tr><tr><td>开发一代</td><td><strong>可收纳轻外搭（可收纳轻量外套）</strong></td><td class="num">0w</td><td class="num">62w</td><td><span class="pill warn">落位偏薄</span></td><td>10D 超轻量材料，克重 30 克/M² 以下，东丽/台华行业头部供应商</td></tr><tr><td>开发一代</td><td><strong>轻量廓形衬衫</strong></td><td class="num">50w</td><td class="num">37w</td><td><span class="pill mid">原图待补·已补</span></td><td>27PLM衬衫84w → 结合WOW《白皮书》28Q2定为皱感泡泡纱+双层竹纤维纱+棉莱赛尔防晒衬衫</td></tr><tr><td>开发一代</td><td><strong>美美轻松裙</strong></td><td class="num">42w</td><td class="num">212w</td><td><span class="pill mid">原图待补·已补</span></td><td>27PLM裙类252w吊牌仅25% → 28Q2补齐皱感泡泡纱+微褶棉麻+CVC烂花+棉天丝牛仔，植凉感抗皱吊牌</td></tr><tr><td>开发一代</td><td><strong>玩具连体衣</strong></td><td class="num">48w</td><td class="num">86w</td><td><span class="pill mid">原图待补·已补</span></td><td>27PLM连体衣135w → 28SS定为145G云芯棉3.0+控缩120g透气网眼+A类低敏平台</td></tr><tr><td>开发一代</td><td><strong>万磨裤</strong></td><td class="num">96w</td><td class="num">57w</td><td><span class="pill mid">原图待补·已补</span></td><td>27PLM梭织裤325w → 28SS升级锦纶耐磨四面弹+无氟防泼水+攀岩膝部耐磨补强裁片</td></tr></tbody></table></div>
+    </details>
+  </section>
+
+  <!-- 02 CHANNELS & REGIONS -->
+  <section id="channel">
+    <div class="sec-head"><span class="sec-num">02</span><h2>渠道与区域人群：热力图解码与内外部背离</h2></div>
+    <p class="sec-lead">内容电商（10.09 亿）反超淘系（8.41 亿），专攻可视化功能品；京东/唯品/拼多多主攻内衣家居与反季羽绒；线下 6 大区严格映射纬度气候。</p>
+
+    <div class="chart-box"><svg viewBox="0 0 850 347" width="100%" style="display:block;max-width:850px;"><text x="8" y="18" font-size="12.5" font-weight="700" fill="#1A1D1C">25–26 春夏 11 渠道/大区 × 12 品类偏好指数热力图（TGI）</text>
+<text x="530" y="18" font-size="10" fill="#6A6760">深绿 ≥1.5x 极强偏好 · 浅绿 ≥1.2x 偏好 · 浅灰 &lt;0.7x 弱</text>
+<text x="157.5" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1A1D1C">短袖T</text>
+<text x="216.5" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1A1D1C">长裤</text>
+<text x="275.5" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1A1D1C">便服</text>
+<text x="334.5" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1A1D1C">连衣裙</text>
+<text x="393.5" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1A1D1C">套装</text>
+<text x="452.5" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1A1D1C">卫衣</text>
+<text x="511.5" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1A1D1C">毛衫</text>
+<text x="570.5" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1A1D1C">短裤</text>
+<text x="629.5" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1A1D1C">长袖T</text>
+<text x="688.5" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1A1D1C">连体衣</text>
+<text x="747.5" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1A1D1C">内衣</text>
+<text x="806.5" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1A1D1C">家居服</text>
+<text x="8" y="55" font-size="11" font-weight="700" fill="#1A1D1C">淘系</text>
+<text x="120" y="55" text-anchor="end" font-size="10" font-family="BalabalaNum,sans-serif" fill="#6A6760">8.41亿</text>
+<rect x="129" y="39" width="57" height="25" fill="#F5F4F0"/>
+<text x="157.5" y="55" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">0.88</text>
+<rect x="188" y="39" width="57" height="25" fill="#FAEEEB"/>
+<text x="216.5" y="55" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.78</text>
+<rect x="247" y="39" width="57" height="25" fill="#F5F4F0"/>
+<text x="275.5" y="55" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">0.96</text>
+<rect x="306" y="39" width="57" height="25" fill="#F5F4F0"/>
+<text x="334.5" y="55" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">0.88</text>
+<rect x="365" y="39" width="57" height="25" fill="#F5F4F0"/>
+<text x="393.5" y="55" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">1.11</text>
+<rect x="424" y="39" width="57" height="25" fill="#FAEEEB"/>
+<text x="452.5" y="55" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.56</text>
+<rect x="483" y="39" width="57" height="25" fill="#F5F4F0"/>
+<text x="511.5" y="55" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">0.98</text>
+<rect x="542" y="39" width="57" height="25" fill="#FAEEEB"/>
+<text x="570.5" y="55" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.83</text>
+<rect x="601" y="39" width="57" height="25" fill="#F5F4F0"/>
+<text x="629.5" y="55" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">1.17</text>
+<rect x="660" y="39" width="57" height="25" fill="#2D755E"/>
+<text x="688.5" y="55" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#FFFFFF">1.70</text>
+<rect x="719" y="39" width="57" height="25" fill="#2D755E"/>
+<text x="747.5" y="55" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#FFFFFF">1.63</text>
+<rect x="778" y="39" width="57" height="25" fill="#144C3B"/>
+<text x="806.5" y="55" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#FFFFFF">1.91</text>
+<text x="8" y="82" font-size="11" font-weight="700" fill="#1A1D1C">内容电商</text>
+<text x="120" y="82" text-anchor="end" font-size="10" font-family="BalabalaNum,sans-serif" fill="#6A6760">10.09亿</text>
+<rect x="129" y="66" width="57" height="25" fill="#2D755E"/>
+<text x="157.5" y="82" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#FFFFFF">1.53</text>
+<rect x="188" y="66" width="57" height="25" fill="#FAEEEB"/>
+<text x="216.5" y="82" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.79</text>
+<rect x="247" y="66" width="57" height="25" fill="#2D755E"/>
+<text x="275.5" y="82" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#FFFFFF">1.63</text>
+<rect x="306" y="66" width="57" height="25" fill="#FAEEEB"/>
+<text x="334.5" y="82" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.47</text>
+<rect x="365" y="66" width="57" height="25" fill="#FAEEEB"/>
+<text x="393.5" y="82" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.61</text>
+<rect x="424" y="66" width="57" height="25" fill="#FAEEEB"/>
+<text x="452.5" y="82" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.42</text>
+<rect x="483" y="66" width="57" height="25" fill="#2D755E"/>
+<text x="511.5" y="82" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#FFFFFF">1.52</text>
+<rect x="542" y="66" width="57" height="25" fill="#FAEEEB"/>
+<text x="570.5" y="82" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.80</text>
+<rect x="601" y="66" width="57" height="25" fill="#2D755E"/>
+<text x="629.5" y="82" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#FFFFFF">1.44</text>
+<rect x="660" y="66" width="57" height="25" fill="#144C3B"/>
+<text x="688.5" y="82" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#FFFFFF">2.01</text>
+<rect x="719" y="66" width="57" height="25" fill="#144C3B"/>
+<text x="747.5" y="82" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#FFFFFF">1.88</text>
+<rect x="778" y="66" width="57" height="25" fill="#C9E0D6"/>
+<text x="806.5" y="82" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#144C3B">1.24</text>
+<text x="8" y="109" font-size="11" font-weight="700" fill="#1A1D1C">京东</text>
+<text x="120" y="109" text-anchor="end" font-size="10" font-family="BalabalaNum,sans-serif" fill="#6A6760">3.88亿</text>
+<rect x="129" y="93" width="57" height="25" fill="#FAEEEB"/>
+<text x="157.5" y="109" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.82</text>
+<rect x="188" y="93" width="57" height="25" fill="#FAEEEB"/>
+<text x="216.5" y="109" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.68</text>
+<rect x="247" y="93" width="57" height="25" fill="#F5F4F0"/>
+<text x="275.5" y="109" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">0.88</text>
+<rect x="306" y="93" width="57" height="25" fill="#FAEEEB"/>
+<text x="334.5" y="109" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.77</text>
+<rect x="365" y="93" width="57" height="25" fill="#F5F4F0"/>
+<text x="393.5" y="109" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">1.14</text>
+<rect x="424" y="93" width="57" height="25" fill="#FAEEEB"/>
+<text x="452.5" y="109" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.70</text>
+<rect x="483" y="93" width="57" height="25" fill="#F5F4F0"/>
+<text x="511.5" y="109" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">1.12</text>
+<rect x="542" y="93" width="57" height="25" fill="#FAEEEB"/>
+<text x="570.5" y="109" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.66</text>
+<rect x="601" y="93" width="57" height="25" fill="#F5F4F0"/>
+<text x="629.5" y="109" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">1.14</text>
+<rect x="660" y="93" width="57" height="25" fill="#144C3B"/>
+<text x="688.5" y="109" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#FFFFFF">1.80</text>
+<rect x="719" y="93" width="57" height="25" fill="#144C3B"/>
+<text x="747.5" y="109" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#FFFFFF">2.00</text>
+<rect x="778" y="93" width="57" height="25" fill="#144C3B"/>
+<text x="806.5" y="109" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#FFFFFF">1.90</text>
+<text x="8" y="136" font-size="11" font-weight="700" fill="#1A1D1C">唯品</text>
+<text x="120" y="136" text-anchor="end" font-size="10" font-family="BalabalaNum,sans-serif" fill="#6A6760">4.45亿</text>
+<rect x="129" y="120" width="57" height="25" fill="#F5F4F0"/>
+<text x="157.5" y="136" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">0.91</text>
+<rect x="188" y="120" width="57" height="25" fill="#FAEEEB"/>
+<text x="216.5" y="136" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.75</text>
+<rect x="247" y="120" width="57" height="25" fill="#F5F4F0"/>
+<text x="275.5" y="136" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">0.94</text>
+<rect x="306" y="120" width="57" height="25" fill="#FAEEEB"/>
+<text x="334.5" y="136" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.62</text>
+<rect x="365" y="120" width="57" height="25" fill="#F5F4F0"/>
+<text x="393.5" y="136" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">1.03</text>
+<rect x="424" y="120" width="57" height="25" fill="#FAEEEB"/>
+<text x="452.5" y="136" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.67</text>
+<rect x="483" y="120" width="57" height="25" fill="#C9E0D6"/>
+<text x="511.5" y="136" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#144C3B">1.22</text>
+<rect x="542" y="120" width="57" height="25" fill="#FAEEEB"/>
+<text x="570.5" y="136" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.53</text>
+<rect x="601" y="120" width="57" height="25" fill="#C9E0D6"/>
+<text x="629.5" y="136" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#144C3B">1.20</text>
+<rect x="660" y="120" width="57" height="25" fill="#2D755E"/>
+<text x="688.5" y="136" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#FFFFFF">1.47</text>
+<rect x="719" y="120" width="57" height="25" fill="#144C3B"/>
+<text x="747.5" y="136" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#FFFFFF">2.67</text>
+<rect x="778" y="120" width="57" height="25" fill="#144C3B"/>
+<text x="806.5" y="136" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#FFFFFF">2.37</text>
+<text x="8" y="163" font-size="11" font-weight="700" fill="#1A1D1C">拼多多</text>
+<text x="120" y="163" text-anchor="end" font-size="10" font-family="BalabalaNum,sans-serif" fill="#6A6760">1.01亿</text>
+<rect x="129" y="147" width="57" height="25" fill="#F5F4F0"/>
+<text x="157.5" y="163" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">1.06</text>
+<rect x="188" y="147" width="57" height="25" fill="#FAEEEB"/>
+<text x="216.5" y="163" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.53</text>
+<rect x="247" y="147" width="57" height="25" fill="#FAEEEB"/>
+<text x="275.5" y="163" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.68</text>
+<rect x="306" y="147" width="57" height="25" fill="#FAEEEB"/>
+<text x="334.5" y="163" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.58</text>
+<rect x="365" y="147" width="57" height="25" fill="#F5F4F0"/>
+<text x="393.5" y="163" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">0.95</text>
+<rect x="424" y="147" width="57" height="25" fill="#FAEEEB"/>
+<text x="452.5" y="163" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.71</text>
+<rect x="483" y="147" width="57" height="25" fill="#F5F4F0"/>
+<text x="511.5" y="163" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">0.97</text>
+<rect x="542" y="147" width="57" height="25" fill="#FAEEEB"/>
+<text x="570.5" y="163" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.57</text>
+<rect x="601" y="147" width="57" height="25" fill="#2D755E"/>
+<text x="629.5" y="163" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#FFFFFF">1.62</text>
+<rect x="660" y="147" width="57" height="25" fill="#144C3B"/>
+<text x="688.5" y="163" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#FFFFFF">2.10</text>
+<rect x="719" y="147" width="57" height="25" fill="#144C3B"/>
+<text x="747.5" y="163" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#FFFFFF">1.94</text>
+<rect x="778" y="147" width="57" height="25" fill="#144C3B"/>
+<text x="806.5" y="163" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#FFFFFF">2.37</text>
+<line x1="8" y1="171" x2="836" y2="171" stroke="#1A1D1C" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="8" y="190" font-size="11" font-weight="700" fill="#1A1D1C">华东</text>
+<text x="120" y="190" text-anchor="end" font-size="10" font-family="BalabalaNum,sans-serif" fill="#6A6760">22.57亿</text>
+<rect x="129" y="174" width="57" height="25" fill="#F5F4F0"/>
+<text x="157.5" y="190" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">1.00</text>
+<rect x="188" y="174" width="57" height="25" fill="#C9E0D6"/>
+<text x="216.5" y="190" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#144C3B">1.21</text>
+<rect x="247" y="174" width="57" height="25" fill="#F5F4F0"/>
+<text x="275.5" y="190" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">0.90</text>
+<rect x="306" y="174" width="57" height="25" fill="#F5F4F0"/>
+<text x="334.5" y="190" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">1.11</text>
+<rect x="365" y="174" width="57" height="25" fill="#F5F4F0"/>
+<text x="393.5" y="190" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">0.93</text>
+<rect x="424" y="174" width="57" height="25" fill="#F5F4F0"/>
+<text x="452.5" y="190" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">1.08</text>
+<rect x="483" y="174" width="57" height="25" fill="#F5F4F0"/>
+<text x="511.5" y="190" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">0.87</text>
+<rect x="542" y="174" width="57" height="25" fill="#F5F4F0"/>
+<text x="570.5" y="190" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">1.03</text>
+<rect x="601" y="174" width="57" height="25" fill="#FAEEEB"/>
+<text x="629.5" y="190" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.82</text>
+<rect x="660" y="174" width="57" height="25" fill="#FAEEEB"/>
+<text x="688.5" y="190" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.61</text>
+<rect x="719" y="174" width="57" height="25" fill="#FAEEEB"/>
+<text x="747.5" y="190" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.32</text>
+<rect x="778" y="174" width="57" height="25" fill="#FAEEEB"/>
+<text x="806.5" y="190" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.49</text>
+<text x="8" y="217" font-size="11" font-weight="700" fill="#1A1D1C">华南</text>
+<text x="120" y="217" text-anchor="end" font-size="10" font-family="BalabalaNum,sans-serif" fill="#6A6760">7.04亿</text>
+<rect x="129" y="201" width="57" height="25" fill="#F5F4F0"/>
+<text x="157.5" y="217" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">1.08</text>
+<rect x="188" y="201" width="57" height="25" fill="#F5F4F0"/>
+<text x="216.5" y="217" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">1.12</text>
+<rect x="247" y="201" width="57" height="25" fill="#FAEEEB"/>
+<text x="275.5" y="217" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.50</text>
+<rect x="306" y="201" width="57" height="25" fill="#C9E0D6"/>
+<text x="334.5" y="217" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#144C3B">1.27</text>
+<rect x="365" y="201" width="57" height="25" fill="#C9E0D6"/>
+<text x="393.5" y="217" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#144C3B">1.20</text>
+<rect x="424" y="201" width="57" height="25" fill="#F5F4F0"/>
+<text x="452.5" y="217" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">0.97</text>
+<rect x="483" y="201" width="57" height="25" fill="#F5F4F0"/>
+<text x="511.5" y="217" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">0.93</text>
+<rect x="542" y="201" width="57" height="25" fill="#2D755E"/>
+<text x="570.5" y="217" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#FFFFFF">1.49</text>
+<rect x="601" y="201" width="57" height="25" fill="#FAEEEB"/>
+<text x="629.5" y="217" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.72</text>
+<rect x="660" y="201" width="57" height="25" fill="#C9E0D6"/>
+<text x="688.5" y="217" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#144C3B">1.33</text>
+<rect x="719" y="201" width="57" height="25" fill="#FAEEEB"/>
+<text x="747.5" y="217" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.40</text>
+<rect x="778" y="201" width="57" height="25" fill="#C9E0D6"/>
+<text x="806.5" y="217" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#144C3B">1.39</text>
+<text x="8" y="244" font-size="11" font-weight="700" fill="#1A1D1C">华中</text>
+<text x="120" y="244" text-anchor="end" font-size="10" font-family="BalabalaNum,sans-serif" fill="#6A6760">7.62亿</text>
+<rect x="129" y="228" width="57" height="25" fill="#F5F4F0"/>
+<text x="157.5" y="244" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">1.07</text>
+<rect x="188" y="228" width="57" height="25" fill="#F5F4F0"/>
+<text x="216.5" y="244" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">1.14</text>
+<rect x="247" y="228" width="57" height="25" fill="#FAEEEB"/>
+<text x="275.5" y="244" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.81</text>
+<rect x="306" y="228" width="57" height="25" fill="#C9E0D6"/>
+<text x="334.5" y="244" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#144C3B">1.22</text>
+<rect x="365" y="228" width="57" height="25" fill="#F5F4F0"/>
+<text x="393.5" y="244" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">1.11</text>
+<rect x="424" y="228" width="57" height="25" fill="#F5F4F0"/>
+<text x="452.5" y="244" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">0.87</text>
+<rect x="483" y="228" width="57" height="25" fill="#FAEEEB"/>
+<text x="511.5" y="244" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.52</text>
+<rect x="542" y="228" width="57" height="25" fill="#C9E0D6"/>
+<text x="570.5" y="244" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#144C3B">1.34</text>
+<rect x="601" y="228" width="57" height="25" fill="#F5F4F0"/>
+<text x="629.5" y="244" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">0.94</text>
+<rect x="660" y="228" width="57" height="25" fill="#FAEEEB"/>
+<text x="688.5" y="244" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.69</text>
+<rect x="719" y="228" width="57" height="25" fill="#FAEEEB"/>
+<text x="747.5" y="244" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.18</text>
+<rect x="778" y="228" width="57" height="25" fill="#FAEEEB"/>
+<text x="806.5" y="244" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.58</text>
+<text x="8" y="271" font-size="11" font-weight="700" fill="#1A1D1C">华北</text>
+<text x="120" y="271" text-anchor="end" font-size="10" font-family="BalabalaNum,sans-serif" fill="#6A6760">9.94亿</text>
+<rect x="129" y="255" width="57" height="25" fill="#F5F4F0"/>
+<text x="157.5" y="271" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">0.91</text>
+<rect x="188" y="255" width="57" height="25" fill="#F5F4F0"/>
+<text x="216.5" y="271" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">1.14</text>
+<rect x="247" y="255" width="57" height="25" fill="#F5F4F0"/>
+<text x="275.5" y="271" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">1.05</text>
+<rect x="306" y="255" width="57" height="25" fill="#F5F4F0"/>
+<text x="334.5" y="271" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">1.17</text>
+<rect x="365" y="255" width="57" height="25" fill="#F5F4F0"/>
+<text x="393.5" y="271" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">0.95</text>
+<rect x="424" y="255" width="57" height="25" fill="#2D755E"/>
+<text x="452.5" y="271" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#FFFFFF">1.59</text>
+<rect x="483" y="255" width="57" height="25" fill="#C9E0D6"/>
+<text x="511.5" y="271" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#144C3B">1.27</text>
+<rect x="542" y="255" width="57" height="25" fill="#F5F4F0"/>
+<text x="570.5" y="271" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">0.95</text>
+<rect x="601" y="255" width="57" height="25" fill="#F5F4F0"/>
+<text x="629.5" y="271" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">0.91</text>
+<rect x="660" y="255" width="57" height="25" fill="#FAEEEB"/>
+<text x="688.5" y="271" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.47</text>
+<rect x="719" y="255" width="57" height="25" fill="#FAEEEB"/>
+<text x="747.5" y="271" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.73</text>
+<rect x="778" y="255" width="57" height="25" fill="#FAEEEB"/>
+<text x="806.5" y="271" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.66</text>
+<text x="8" y="298" font-size="11" font-weight="700" fill="#1A1D1C">西部</text>
+<text x="120" y="298" text-anchor="end" font-size="10" font-family="BalabalaNum,sans-serif" fill="#6A6760">13.52亿</text>
+<rect x="129" y="282" width="57" height="25" fill="#F5F4F0"/>
+<text x="157.5" y="298" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">0.91</text>
+<rect x="188" y="282" width="57" height="25" fill="#F5F4F0"/>
+<text x="216.5" y="298" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">1.11</text>
+<rect x="247" y="282" width="57" height="25" fill="#F5F4F0"/>
+<text x="275.5" y="298" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">1.03</text>
+<rect x="306" y="282" width="57" height="25" fill="#F5F4F0"/>
+<text x="334.5" y="298" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">1.06</text>
+<rect x="365" y="282" width="57" height="25" fill="#F5F4F0"/>
+<text x="393.5" y="298" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">1.06</text>
+<rect x="424" y="282" width="57" height="25" fill="#C9E0D6"/>
+<text x="452.5" y="298" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#144C3B">1.25</text>
+<rect x="483" y="282" width="57" height="25" fill="#F5F4F0"/>
+<text x="511.5" y="298" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">0.96</text>
+<rect x="542" y="282" width="57" height="25" fill="#C9E0D6"/>
+<text x="570.5" y="298" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#144C3B">1.21</text>
+<rect x="601" y="282" width="57" height="25" fill="#F5F4F0"/>
+<text x="629.5" y="298" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">0.86</text>
+<rect x="660" y="282" width="57" height="25" fill="#FAEEEB"/>
+<text x="688.5" y="298" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.73</text>
+<rect x="719" y="282" width="57" height="25" fill="#FAEEEB"/>
+<text x="747.5" y="298" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.55</text>
+<rect x="778" y="282" width="57" height="25" fill="#FAEEEB"/>
+<text x="806.5" y="298" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.59</text>
+<text x="8" y="325" font-size="11" font-weight="700" fill="#1A1D1C">东北</text>
+<text x="120" y="325" text-anchor="end" font-size="10" font-family="BalabalaNum,sans-serif" fill="#6A6760">6.16亿</text>
+<rect x="129" y="309" width="57" height="25" fill="#FAEEEB"/>
+<text x="157.5" y="325" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.70</text>
+<rect x="188" y="309" width="57" height="25" fill="#F5F4F0"/>
+<text x="216.5" y="325" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">1.02</text>
+<rect x="247" y="309" width="57" height="25" fill="#C9E0D6"/>
+<text x="275.5" y="325" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#144C3B">1.35</text>
+<rect x="306" y="309" width="57" height="25" fill="#F5F4F0"/>
+<text x="334.5" y="325" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">1.06</text>
+<rect x="365" y="309" width="57" height="25" fill="#F5F4F0"/>
+<text x="393.5" y="325" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">1.11</text>
+<rect x="424" y="309" width="57" height="25" fill="#144C3B"/>
+<text x="452.5" y="325" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#FFFFFF">1.84</text>
+<rect x="483" y="309" width="57" height="25" fill="#F5F4F0"/>
+<text x="511.5" y="325" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#3D403E">0.98</text>
+<rect x="542" y="309" width="57" height="25" fill="#FAEEEB"/>
+<text x="570.5" y="325" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.81</text>
+<rect x="601" y="309" width="57" height="25" fill="#C9E0D6"/>
+<text x="629.5" y="325" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#144C3B">1.24</text>
+<rect x="660" y="309" width="57" height="25" fill="#FAEEEB"/>
+<text x="688.5" y="325" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.44</text>
+<rect x="719" y="309" width="57" height="25" fill="#144C3B"/>
+<text x="747.5" y="325" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#FFFFFF">2.03</text>
+<rect x="778" y="309" width="57" height="25" fill="#FAEEEB"/>
+<text x="806.5" y="325" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#A34838">0.40</text></svg></div>
+    <div class="chart-box"><svg viewBox="0 0 860 242" width="100%" style="display:block;max-width:860px;"><text x="10" y="20" font-size="12.5" font-weight="700" fill="#1A1D1C">内外部大盘 24→26 份额变化背离图（百分点 pp）</text>
+<text x="480" y="20" font-size="10" fill="#6A6760">浅绿=外部大盘(淘/抖) · 深绿/赤陶=巴拉内部</text>
+<line x1="310" y1="32" x2="310" y2="232" stroke="#1A1D1C" stroke-width="1"/>
+<text x="10" y="56" font-size="11" font-weight="700" fill="#1A1D1C">Q2 户外防晒服</text>
+<rect x="310.0" y="42" width="60.8" height="8" fill="#8FB8A8"/>
+<rect x="310.0" y="51" width="9.6" height="9" fill="#185C48"/>
+<text x="465" y="55" font-size="10.5" fill="#3D403E"><tspan font-family="BalabalaNum,sans-serif" font-weight="700" fill="#185C48">内+0.3 / 外+1.9pp</tspan> · 抖音暴涨+59%，蝉翼丝可大幅扩容</text>
+<text x="10" y="88" font-size="11" font-weight="700" fill="#1A1D1C">Q2 短袖T恤</text>
+<rect x="310.0" y="74" width="54.4" height="8" fill="#8FB8A8"/>
+<rect x="226.8" y="83" width="83.2" height="9" fill="#B84A39"/>
+<text x="465" y="87" font-size="10.5" fill="#3D403E"><tspan font-family="BalabalaNum,sans-serif" font-weight="700" fill="#B84A39">内-2.6 / 外+1.7pp</tspan> · 最大背离！外部涨我司跌→修170G防透</text>
+<text x="10" y="120" font-size="11" font-weight="700" fill="#1A1D1C">Q2 夏季长裤</text>
+<rect x="310.0" y="106" width="67.2" height="8" fill="#8FB8A8"/>
+<rect x="310.0" y="115" width="86.4" height="9" fill="#185C48"/>
+<text x="465" y="119" font-size="10.5" fill="#3D403E"><tspan font-family="BalabalaNum,sans-serif" font-weight="700" fill="#185C48">内+2.7 / 外+2.1pp</tspan> · 内外强共振：凉感防蚊长裤吃掉短裤</text>
+<text x="10" y="152" font-size="11" font-weight="700" fill="#1A1D1C">Q2 连衣裙</text>
+<rect x="249.2" y="138" width="60.8" height="8" fill="#8FB8A8"/>
+<rect x="242.8" y="147" width="67.2" height="9" fill="#B84A39"/>
+<text x="465" y="151" font-size="10.5" fill="#3D403E"><tspan font-family="BalabalaNum,sans-serif" font-weight="700" fill="#B84A39">内-2.1 / 外-1.9pp</tspan> · 内外同跌：27Q2裙类75%无功能吊牌</text>
+<text x="10" y="184" font-size="11" font-weight="700" fill="#1A1D1C">Q1 早春羽绒</text>
+<rect x="310.0" y="170" width="108.8" height="8" fill="#8FB8A8"/>
+<rect x="310.0" y="179" width="73.6" height="9" fill="#185C48"/>
+<text x="465" y="183" font-size="10.5" fill="#3D403E"><tspan font-family="BalabalaNum,sans-serif" font-weight="700" fill="#185C48">内+2.3 / 外+3.4pp</tspan> · 内外共振：倒春寒+新年礼赠放量</text>
+<text x="10" y="216" font-size="11" font-weight="700" fill="#1A1D1C">Q1 卫衣</text>
+<rect x="274.8" y="202" width="35.2" height="8" fill="#8FB8A8"/>
+<rect x="226.8" y="211" width="83.2" height="9" fill="#B84A39"/>
+<text x="465" y="215" font-size="10.5" fill="#3D403E"><tspan font-family="BalabalaNum,sans-serif" font-weight="700" fill="#B84A39">内-2.6 / 外-1.1pp</tspan> · 内外同跌：让位于空气层与防风外套</text></svg></div>
+
+    <details class="drawer">
+      <summary>展开外部场景 × 面料成分交叉（淘/天）与抖音热销标题卖点 <span class="chev">▾</span></summary>
+      <div class="drawer-body">
+        <div class="grid-2">
+          <div class="vcard"><div class="vtag">淘宝 / 天猫 26H1 属性交叉</div><div class="vtitle">运动户外向 T 恤(24%) 与套装(20%) 强势渗透</div><div class="vdesc">天猫 T 恤纯棉 60%、聚酯/棉混纺 30%、锦氨 8%；淘宝衬衫棉混纺 61% 反超纯棉，抗皱易打理成为线上转化硬指标。</div></div>
+          <div class="vcard"><div class="vtag">抖音 TOP10 宝贝标题加权词</div><div class="vtitle">“冰丝凉感 · UPF50+ · 防蚊 · 速干 · 轻薄”主导成交</div><div class="vdesc">T 恤锁“纯棉/凉感/速干/不变形”，裤装锁“冰丝/防蚊/阔腿透气”，户外锁“UPF50+/原纱/可收纳”，与巴拉内容电商高 TGI 品类完全同频。</div></div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 03 VOC -->
+  <section id="voc">
+    <div class="sec-head"><span class="sec-num">03</span><h2>消费者声音（VOC）：多维痛点拆解、渠道放大与真实原声库</h2></div>
+    <p class="sec-lead">精准映射 26Q1/26Q2 头部 84 款背后 <strong>9.97 万条评价与 2.01 万条退货</strong>（含 692 条全量面料负面与 1,600 条退货留言）。负面痛点已从春季「太薄/起球」迁移至夏季「太透/易皱/褪色」，抖音成为 4.6 倍放大器。</p>
+
+    <div class="voc-kpi-strip">
+      <div class="voc-kpi neutral"><div class="vk-l">映射消费声量底盘</div><div class="vk-v">9.97万 / 2.01万</div><div class="vk-n">84 头部款评价盘 / 退货盘 · 692 条全量面料负面</div></div>
+      <div class="voc-kpi"><div class="vk-l">抖音渠道负面放大效应</div><div class="vk-v">57.1% / 74.1%</div><div class="vk-n">仅占常规评价 12.4%，却占面料负面 57.1%、退货 74.1%</div></div>
+      <div class="voc-kpi"><div class="vk-l">面料退货最高危品类 · 长裤</div><div class="vk-v">24.6%</div><div class="vk-n">远超全盘均值 10.1%（49/199，主骂 75D 太薄太透）</div></div>
+      <div class="voc-kpi"><div class="vk-l">Q2「薄透 + 水洗滑坡」合计</div><div class="vk-v">45.7%</div><div class="vk-n">太透太薄 21.6% + 易皱褪色缩水 24.1%，直击复购底盘</div></div>
+    </div>
+
+    <div class="chart-box"><svg viewBox="0 0 850 280" width="100%" style="display:block;max-width:850px;"><text x="10" y="20" font-size="12.5" font-weight="700" fill="#1A1D1C">26Q2 头部面料四维定位：售罄指数(X) × 退货率(Y) × VOC风险(色)</text>
+<line x1="65" y1="245" x2="820" y2="245" stroke="#1A1D1C" stroke-width="1"/>
+<line x1="65" y1="40" x2="65" y2="245" stroke="#1A1D1C" stroke-width="1"/>
+<line x1="415" y1="40" x2="415" y2="245" stroke="#B8B5AD" stroke-dasharray="4 3"/>
+<line x1="65" y1="158" x2="820" y2="158" stroke="#B8B5AD" stroke-dasharray="4 3"/>
+<text x="422" y="52" font-size="10" fill="#185C48">售罄跑赢大盘 (≥1.00)</text>
+<text x="72" y="238" font-size="10" fill="#185C48">低退货高口碑区 (≤15%)</text>
+<text x="72" y="55" font-size="10" fill="#B84A39">高退货警示区 (&gt;15%)</text>
+<text x="440" y="268" text-anchor="middle" font-size="10.5" fill="#6A6760">售罄指数 (0.80 → 1.30)</text>
+<text x="18" y="145" font-size="10.5" fill="#6A6760" transform="rotate(-90 18 145)">电商退货率 (%)</text>
+<circle cx="388.4" cy="124.4" r="19.6" fill="#B84A39" fill-opacity="0.22" stroke="#B84A39" stroke-width="1.6"/>
+<line x1="388.4" y1="124.4" x2="374.9" y2="106.4" stroke="#B8B5AD" stroke-width="0.8"/>
+<text x="370.4" y="100.4" text-anchor="end" font-size="10" fill="#1A1D1C">170G吸湿速干</text>
+<circle cx="197.3" cy="198.7" r="18.9" fill="#9C7324" fill-opacity="0.22" stroke="#9C7324" stroke-width="1.6"/>
+<line x1="197.3" y1="198.7" x2="180.8" y2="186.7" stroke="#B8B5AD" stroke-width="0.8"/>
+<text x="175.3" y="182.7" text-anchor="end" font-size="10" fill="#1A1D1C">180g凉茶速干</text>
+<circle cx="550.1" cy="78.7" r="13.5" fill="#B84A39" fill-opacity="0.22" stroke="#B84A39" stroke-width="1.6"/>
+<line x1="550.1" y1="78.7" x2="563.6" y2="72.7" stroke="#B8B5AD" stroke-width="0.8"/>
+<text x="568.1" y="70.7" text-anchor="start" font-size="10" fill="#1A1D1C">170G挺括单面</text>
+<circle cx="403.1" cy="119.9" r="13.4" fill="#185C48" fill-opacity="0.22" stroke="#185C48" stroke-width="1.6"/>
+<line x1="403.1" y1="119.9" x2="389.6" y2="139.4" stroke="#B8B5AD" stroke-width="0.8"/>
+<text x="385.1" y="145.9" text-anchor="end" font-size="10" fill="#1A1D1C">加密小菱形网纱</text>
+<circle cx="535.4" cy="121.0" r="11.5" fill="#B84A39" fill-opacity="0.22" stroke="#B84A39" stroke-width="1.6"/>
+<line x1="535.4" y1="121.0" x2="547.4" y2="136.0" stroke="#B8B5AD" stroke-width="0.8"/>
+<text x="551.4" y="141.0" text-anchor="start" font-size="10" fill="#1A1D1C">145G单面布</text>
+<circle cx="755.9" cy="91.9" r="11.2" fill="#B84A39" fill-opacity="0.22" stroke="#B84A39" stroke-width="1.6"/>
+<text x="755.9" y="73.9" text-anchor="middle" font-size="10" fill="#1A1D1C">蝉翼丝(售罄86.7%)</text>
+<circle cx="226.7" cy="190.1" r="10.3" fill="#9C7324" fill-opacity="0.22" stroke="#9C7324" stroke-width="1.6"/>
+<line x1="226.7" y1="190.1" x2="238.7" y2="181.1" stroke="#B8B5AD" stroke-width="0.8"/>
+<text x="242.7" y="178.1" text-anchor="start" font-size="10" fill="#1A1D1C">棉感锦纶四面弹</text>
+<circle cx="285.5" cy="226.1" r="9.3" fill="#185C48" fill-opacity="0.22" stroke="#185C48" stroke-width="1.6"/>
+<text x="285.5" y="246.1" text-anchor="middle" font-size="10" fill="#1A1D1C">棉天丝凉爽牛仔</text>
+<circle cx="359.0" cy="191.9" r="9.0" fill="#185C48" fill-opacity="0.22" stroke="#185C48" stroke-width="1.6"/>
+<text x="359.0" y="175.9" text-anchor="middle" font-size="10" fill="#1A1D1C">195g超级纤维珠地</text>
+<circle cx="520.7" cy="218.1" r="8.9" fill="#185C48" fill-opacity="0.22" stroke="#185C48" stroke-width="1.6"/>
+<line x1="520.7" y1="218.1" x2="529.7" y2="231.6" stroke="#B8B5AD" stroke-width="0.8"/>
+<text x="532.7" y="236.1" text-anchor="start" font-size="10" fill="#1A1D1C">240g锦粘珠地</text>
+<circle cx="550.1" cy="118.1" r="8.6" fill="#B84A39" fill-opacity="0.22" stroke="#B84A39" stroke-width="1.6"/>
+<line x1="550.1" y1="118.1" x2="562.1" y2="107.6" stroke="#B8B5AD" stroke-width="0.8"/>
+<text x="566.1" y="104.1" text-anchor="start" font-size="10" fill="#1A1D1C">210G棉涤珠地</text>
+<circle cx="447.2" cy="221.0" r="8.1" fill="#185C48" fill-opacity="0.22" stroke="#185C48" stroke-width="1.6"/>
+<line x1="447.2" y1="221.0" x2="438.2" y2="234.5" stroke="#B8B5AD" stroke-width="0.8"/>
+<text x="435.2" y="239.0" text-anchor="end" font-size="10" fill="#1A1D1C">棉醋酸轻薄牛仔</text></svg></div>
+    <div class="chart-box"><svg viewBox="0 0 880 296" width="100%" style="display:block;max-width:880px;"><text x="10" y="20" font-size="12.5" font-weight="700" fill="#1A1D1C">26Q1 vs 26Q2 面料负面三级标签结构迁移（占比 % · 全量 692 条）</text>
+<text x="530" y="20" font-size="10" fill="#6A6760">灰=26Q1春季(228条) · 红/棕=26Q2夏季(464条)</text>
+<line x1="445" y1="32" x2="445" y2="288" stroke="#E4E2DA" stroke-width="1"/>
+<text x="10" y="52" font-size="11" font-weight="700" fill="#1A1D1C">综合质量差</text>
+<rect x="78" y="39" width="217.1" height="8" fill="#CECCC4"/>
+<rect x="78" y="48" width="213.4" height="9" fill="#6A6760"/>
+<text x="301.1" y="53" font-size="9.8" font-family="BalabalaNum,sans-serif" fill="#3D403E">38.6%→<tspan font-weight="700" fill="#6A6760">37.9%</tspan> (88/176条)</text>
+<text x="10" y="80" font-size="11" font-weight="700" fill="#1A1D1C">面料太薄</text>
+<rect x="78" y="67" width="116.0" height="8" fill="#CECCC4"/>
+<rect x="78" y="76" width="43.6" height="9" fill="#B84A39"/>
+<text x="200.0" y="81" font-size="9.8" font-family="BalabalaNum,sans-serif" fill="#3D403E">20.6%→<tspan font-weight="700" fill="#B84A39">7.8%</tspan> (47/36条)</text>
+<text x="10" y="108" font-size="11" font-weight="700" fill="#1A1D1C">面料太透</text>
+<rect x="78" y="95" width="9.9" height="8" fill="#CECCC4"/>
+<rect x="78" y="104" width="77.6" height="9" fill="#B84A39"/>
+<text x="161.6" y="109" font-size="9.8" font-family="BalabalaNum,sans-serif" fill="#3D403E">1.8%→<tspan font-weight="700" fill="#B84A39">13.8%</tspan> (4/64条)</text>
+<text x="10" y="136" font-size="11" font-weight="700" fill="#1A1D1C">易皱</text>
+<rect x="78" y="123" width="12.3" height="8" fill="#CECCC4"/>
+<rect x="78" y="132" width="60.6" height="9" fill="#9C7324"/>
+<text x="144.6" y="137" font-size="9.8" font-family="BalabalaNum,sans-serif" fill="#3D403E">2.2%→<tspan font-weight="700" fill="#9C7324">10.8%</tspan> (5/50条)</text>
+<text x="10" y="164" font-size="11" font-weight="700" fill="#1A1D1C">褪色</text>
+<rect x="78" y="151" width="37.0" height="8" fill="#CECCC4"/>
+<rect x="78" y="160" width="54.6" height="9" fill="#9C7324"/>
+<text x="138.6" y="165" font-size="9.8" font-family="BalabalaNum,sans-serif" fill="#3D403E">6.6%→<tspan font-weight="700" fill="#9C7324">9.7%</tspan> (15/45条)</text>
+<text x="10" y="192" font-size="11" font-weight="700" fill="#1A1D1C">有异味</text>
+<rect x="78" y="179" width="54.3" height="8" fill="#CECCC4"/>
+<rect x="78" y="188" width="38.8" height="9" fill="#B84A39"/>
+<text x="138.3" y="193" font-size="9.8" font-family="BalabalaNum,sans-serif" fill="#3D403E">9.6%→<tspan font-weight="700" fill="#B84A39">6.9%</tspan> (22/32条)</text>
+<text x="10" y="220" font-size="11" font-weight="700" fill="#1A1D1C">起球</text>
+<rect x="78" y="207" width="76.5" height="8" fill="#CECCC4"/>
+<rect x="78" y="216" width="21.8" height="9" fill="#9C7324"/>
+<text x="160.5" y="221" font-size="9.8" font-family="BalabalaNum,sans-serif" fill="#3D403E">13.6%→<tspan font-weight="700" fill="#9C7324">3.9%</tspan> (31/18条)</text>
+<text x="10" y="248" font-size="11" font-weight="700" fill="#1A1D1C">易变形</text>
+<rect x="78" y="235" width="22.2" height="8" fill="#CECCC4"/>
+<rect x="78" y="244" width="29.1" height="9" fill="#6A6760"/>
+<text x="113.1" y="249" font-size="9.8" font-family="BalabalaNum,sans-serif" fill="#3D403E">3.9%→<tspan font-weight="700" fill="#6A6760">5.2%</tspan> (9/24条)</text>
+<text x="10" y="276" font-size="11" font-weight="700" fill="#1A1D1C">缩水</text>
+<rect x="78" y="263" width="4.9" height="8" fill="#CECCC4"/>
+<rect x="78" y="272" width="20.6" height="9" fill="#6A6760"/>
+<text x="104.6" y="277" font-size="9.8" font-family="BalabalaNum,sans-serif" fill="#3D403E">0.9%→<tspan font-weight="700" fill="#6A6760">3.7%</tspan> (2/17条)</text>
+<text x="465" y="42" font-size="11.5" font-weight="700" fill="#1A1D1C">四类核心材质失效集群（对应 07 章负面 5WHY）</text>
+<text x="465" y="70" font-size="11" font-weight="700" fill="#1A1D1C">薄透失守（太透+太薄）</text>
+<rect x="465" y="76" width="132.0" height="8" fill="#CECCC4"/>
+<text x="603.0" y="83" font-size="9.5" font-family="BalabalaNum,sans-serif" fill="#6A6760">Q1 22.4%</text>
+<rect x="465" y="86" width="127.3" height="9" fill="#B84A39"/>
+<text x="598.3" y="94" font-size="9.8" font-weight="700" font-family="BalabalaNum,sans-serif" fill="#B84A39">Q2 21.6%</text>
+<text x="465" y="108" font-size="9.8" fill="#6A6760">Q1太薄20.6% → Q2太透13.8%+太薄7.8%</text>
+<text x="465" y="126" font-size="11" font-weight="700" fill="#1A1D1C">水洗滑坡（易皱+褪色+缩水）</text>
+<rect x="465" y="132" width="56.6" height="8" fill="#CECCC4"/>
+<text x="527.6" y="139" font-size="9.5" font-family="BalabalaNum,sans-serif" fill="#6A6760">Q1 9.6%</text>
+<rect x="465" y="142" width="142.0" height="9" fill="#9C7324"/>
+<text x="613.0" y="150" font-size="9.8" font-weight="700" font-family="BalabalaNum,sans-serif" fill="#9C7324">Q2 24.1%</text>
+<text x="465" y="164" font-size="9.8" fill="#6A6760">Q2激增2.5倍！T恤与梭织裙重灾区</text>
+<text x="465" y="182" font-size="11" font-weight="700" fill="#1A1D1C">耐久起球（起球+易变形）</text>
+<rect x="465" y="188" width="103.1" height="8" fill="#CECCC4"/>
+<text x="574.1" y="195" font-size="9.5" font-family="BalabalaNum,sans-serif" fill="#6A6760">Q1 17.5%</text>
+<rect x="465" y="198" width="53.6" height="9" fill="#9C7324"/>
+<text x="524.6" y="206" font-size="9.8" font-weight="700" font-family="BalabalaNum,sans-serif" fill="#9C7324">Q2 9.1%</text>
+<text x="465" y="220" font-size="9.8" fill="#6A6760">Q1毛衫占71.9%、四面弹空气层重灾</text>
+<text x="465" y="238" font-size="11" font-weight="700" fill="#1A1D1C">异味钻绒（化工味/防绒差）</text>
+<rect x="465" y="244" width="56.6" height="8" fill="#CECCC4"/>
+<text x="527.6" y="251" font-size="9.5" font-family="BalabalaNum,sans-serif" fill="#6A6760">Q1 9.6%</text>
+<rect x="465" y="254" width="40.7" height="9" fill="#B84A39"/>
+<text x="511.7" y="262" font-size="9.8" font-weight="700" font-family="BalabalaNum,sans-serif" fill="#B84A39">Q2 6.9%</text>
+<text x="465" y="276" font-size="9.8" fill="#6A6760">Q1羽绒34.4%异味、Q2四面弹/牛仔批次味</text></svg></div>
+    <div class="chart-box"><svg viewBox="0 0 885 236" width="100%" style="display:block;max-width:885px;"><text x="10" y="20" font-size="12" font-weight="700" fill="#1A1D1C">渠道负面放大效应：抖音占比飙升 4.6 倍</text>
+<text x="10" y="35" font-size="9.8" fill="#6A6760">常规评价(2,800) → 面料负面(692) → 退货留言(1,600)</text>
+<line x1="450" y1="8" x2="450" y2="232" stroke="#E4E2DA" stroke-width="1"/>
+<text x="10" y="70" font-size="11" font-weight="700" fill="#1A1D1C">常规评价</text>
+<rect x="76.0" y="54" width="43.6" height="24" fill="#B84A39" stroke="#FAF9F5" stroke-width="1"/>
+<text x="97.8" y="69" text-anchor="middle" font-size="9.5" font-weight="700" font-family="BalabalaNum,sans-serif" fill="#FFFFFF">抖音12%</text>
+<rect x="119.6" y="54" width="111.2" height="24" fill="#628E7E" stroke="#FAF9F5" stroke-width="1"/>
+<text x="175.3" y="69" text-anchor="middle" font-size="9.5" font-weight="700" font-family="BalabalaNum,sans-serif" fill="#FFFFFF">唯品会32%</text>
+<rect x="230.9" y="54" width="108.8" height="24" fill="#9EB9AE" stroke="#FAF9F5" stroke-width="1"/>
+<text x="285.3" y="69" text-anchor="middle" font-size="9.5" font-weight="700" font-family="BalabalaNum,sans-serif" fill="#1A1D1C">京东31%</text>
+<rect x="339.6" y="54" width="64.1" height="24" fill="#C7D8D1" stroke="#FAF9F5" stroke-width="1"/>
+<text x="371.7" y="69" text-anchor="middle" font-size="9.5" font-weight="700" font-family="BalabalaNum,sans-serif" fill="#1A1D1C">天猫18%</text>
+<rect x="403.7" y="54" width="24.3" height="24" fill="#DCD9D0" stroke="#FAF9F5" stroke-width="1"/>
+<text x="10" y="122" font-size="11" font-weight="700" fill="#1A1D1C">面料负面</text>
+<rect x="76.0" y="106" width="201.0" height="24" fill="#B84A39" stroke="#FAF9F5" stroke-width="1"/>
+<text x="176.5" y="121" text-anchor="middle" font-size="9.5" font-weight="700" font-family="BalabalaNum,sans-serif" fill="#FFFFFF">抖音57%</text>
+<rect x="277.0" y="106" width="46.5" height="24" fill="#C7D8D1" stroke="#FAF9F5" stroke-width="1"/>
+<text x="300.2" y="121" text-anchor="middle" font-size="9.5" font-weight="700" font-family="BalabalaNum,sans-serif" fill="#1A1D1C">天猫13%</text>
+<rect x="323.5" y="106" width="41.5" height="24" fill="#9EB9AE" stroke="#FAF9F5" stroke-width="1"/>
+<rect x="365.0" y="106" width="35.2" height="24" fill="#628E7E" stroke="#FAF9F5" stroke-width="1"/>
+<rect x="400.2" y="106" width="27.8" height="24" fill="#DCD9D0" stroke="#FAF9F5" stroke-width="1"/>
+<text x="10" y="174" font-size="11" font-weight="700" fill="#1A1D1C">退货留言</text>
+<rect x="76.0" y="158" width="260.8" height="24" fill="#B84A39" stroke="#FAF9F5" stroke-width="1"/>
+<text x="206.4" y="173" text-anchor="middle" font-size="9.5" font-weight="700" font-family="BalabalaNum,sans-serif" fill="#FFFFFF">抖音74%</text>
+<rect x="336.8" y="158" width="30.3" height="24" fill="#D68A7B" stroke="#FAF9F5" stroke-width="1"/>
+<rect x="367.1" y="158" width="25.0" height="24" fill="#C7D8D1" stroke="#FAF9F5" stroke-width="1"/>
+<rect x="392.1" y="158" width="19.0" height="24" fill="#9EB9AE" stroke="#FAF9F5" stroke-width="1"/>
+<rect x="411.1" y="158" width="16.9" height="24" fill="#DCD9D0" stroke="#FAF9F5" stroke-width="1"/>
+<text x="10" y="220" font-size="10" fill="#B84A39" font-weight="700">结论：抖音占退货 74.1%（含快手/视频号 82.8%），直播强话术放大薄透与异味落差。</text>
+<text x="470" y="20" font-size="12" font-weight="700" fill="#1A1D1C">分品类面料相关退货占比（1,600 退货盘 · 均值 10.1%）</text>
+<text x="470" y="35" font-size="9.8" fill="#6A6760">仅计明确指向材质/薄透/透气/异味之退货（剔除尺码与主观拍错）</text>
+<text x="470" y="63" font-size="11" font-weight="700" fill="#1A1D1C">长裤</text>
+<rect x="524" y="52" width="168" height="14" fill="#F0EFEA"/>
+<rect x="524" y="52" width="147.6" height="14" fill="#B84A39"/>
+<text x="700" y="63" font-size="9.8" fill="#3D403E"><tspan font-family="BalabalaNum,sans-serif" font-weight="700" fill="#B84A39">24.6%</tspan> (49/199) · 太薄14·太透14·透气差6</text>
+<text x="470" y="92" font-size="11" font-weight="700" fill="#1A1D1C">连衣裙</text>
+<rect x="524" y="81" width="168" height="14" fill="#F0EFEA"/>
+<rect x="524" y="81" width="100.2" height="14" fill="#B84A39"/>
+<text x="700" y="92" font-size="9.8" fill="#3D403E"><tspan font-family="BalabalaNum,sans-serif" font-weight="700" fill="#B84A39">16.7%</tspan> (2/12) · 异味·易破损</text>
+<text x="470" y="121" font-size="11" font-weight="700" fill="#1A1D1C">便服</text>
+<rect x="524" y="110" width="168" height="14" fill="#F0EFEA"/>
+<rect x="524" y="110" width="53.4" height="14" fill="#9C7324"/>
+<text x="700" y="121" font-size="9.8" fill="#3D403E"><tspan font-family="BalabalaNum,sans-serif" font-weight="700" fill="#9C7324">8.9%</tspan> (60/672) · 太薄28·透气差13(蝉翼丝)</text>
+<text x="470" y="150" font-size="11" font-weight="700" fill="#1A1D1C">短袖T恤</text>
+<rect x="524" y="139" width="168" height="14" fill="#F0EFEA"/>
+<rect x="524" y="139" width="43.8" height="14" fill="#9C7324"/>
+<text x="700" y="150" font-size="9.8" fill="#3D403E"><tspan font-family="BalabalaNum,sans-serif" font-weight="700" fill="#9C7324">7.3%</tspan> (38/519) · 太透11·太薄9·异味5</text>
+<text x="470" y="179" font-size="11" font-weight="700" fill="#1A1D1C">套装</text>
+<rect x="524" y="168" width="168" height="14" fill="#F0EFEA"/>
+<rect x="524" y="168" width="42.0" height="14" fill="#628E7E"/>
+<text x="700" y="179" font-size="9.8" fill="#3D403E"><tspan font-family="BalabalaNum,sans-serif" font-weight="700" fill="#628E7E">7.0%</tspan> (4/57) · 刺痒·闷热·勾丝</text>
+<text x="470" y="208" font-size="11" font-weight="700" fill="#1A1D1C">毛衫</text>
+<rect x="524" y="197" width="168" height="14" fill="#F0EFEA"/>
+<rect x="524" y="197" width="38.4" height="14" fill="#628E7E"/>
+<text x="700" y="208" font-size="9.8" fill="#3D403E"><tspan font-family="BalabalaNum,sans-serif" font-weight="700" fill="#628E7E">6.4%</tspan> (3/47) · 偏薄·起球</text></svg></div>
+    <div class="chart-box"><svg viewBox="0 0 885 256" width="100%" style="display:block;max-width:885px;"><text x="10" y="18" font-size="12.5" font-weight="700" fill="#1A1D1C">品类 × 痛点标签交叉热力矩阵（全量 692 条面料负面精确病灶定位）</text>
+<text x="580" y="18" font-size="9.8" fill="#6A6760">色深=痛点集中度（深红 ≥20 条 · 中红 10–19 条）</text>
+<text x="182.0" y="41" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1A1D1C">太透</text>
+<text x="242.0" y="41" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1A1D1C">太薄</text>
+<text x="302.0" y="41" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1A1D1C">易皱</text>
+<text x="362.0" y="41" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1A1D1C">褪色</text>
+<text x="422.0" y="41" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1A1D1C">有异味</text>
+<text x="482.0" y="41" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1A1D1C">起球</text>
+<text x="542.0" y="41" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1A1D1C">易变形</text>
+<text x="602.0" y="41" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1A1D1C">缩水</text>
+<text x="644" y="41" font-size="10.5" font-weight="700" fill="#1A1D1C">核心涉事面料</text>
+<text x="10" y="67" font-size="11" font-weight="700" fill="#1A1D1C">26Q2 短袖T恤</text>
+<text x="142" y="67" text-anchor="end" font-size="10" font-family="BalabalaNum,sans-serif" fill="#6A6760">244条</text>
+<rect x="153" y="51" width="58" height="26" fill="#B84A39"/>
+<text x="182.0" y="68" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="700" fill="#FFFFFF">31</text>
+<rect x="213" y="51" width="58" height="26" fill="#DE8B7D"/>
+<text x="242.0" y="68" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="700" fill="#FFFFFF">16</text>
+<rect x="273" y="51" width="58" height="26" fill="#B84A39"/>
+<text x="302.0" y="68" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="700" fill="#FFFFFF">26</text>
+<rect x="333" y="51" width="58" height="26" fill="#B84A39"/>
+<text x="362.0" y="68" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="700" fill="#FFFFFF">30</text>
+<rect x="393" y="51" width="58" height="26" fill="#DE8B7D"/>
+<text x="422.0" y="68" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="700" fill="#FFFFFF">15</text>
+<rect x="453" y="51" width="58" height="26" fill="#DE8B7D"/>
+<text x="482.0" y="68" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="700" fill="#FFFFFF">10</text>
+<rect x="513" y="51" width="58" height="26" fill="#B84A39"/>
+<text x="542.0" y="68" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="700" fill="#FFFFFF">20</text>
+<rect x="573" y="51" width="58" height="26" fill="#DE8B7D"/>
+<text x="602.0" y="68" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="700" fill="#FFFFFF">14</text>
+<text x="644" y="67" font-size="10" fill="#4A4D4B">170G吸湿速干 / 145G单面</text>
+<text x="10" y="95" font-size="11" font-weight="700" fill="#1A1D1C">26Q2 长裤</text>
+<text x="142" y="95" text-anchor="end" font-size="10" font-family="BalabalaNum,sans-serif" fill="#6A6760">136条</text>
+<rect x="153" y="79" width="58" height="26" fill="#B84A39"/>
+<text x="182.0" y="96" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="700" fill="#FFFFFF">26</text>
+<rect x="213" y="79" width="58" height="26" fill="#DE8B7D"/>
+<text x="242.0" y="96" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="700" fill="#FFFFFF">10</text>
+<rect x="273" y="79" width="58" height="26" fill="#F6DDD8"/>
+<text x="302.0" y="96" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#8F3426">8</text>
+<rect x="333" y="79" width="58" height="26" fill="#DE8B7D"/>
+<text x="362.0" y="96" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="700" fill="#FFFFFF">12</text>
+<rect x="393" y="79" width="58" height="26" fill="#DE8B7D"/>
+<text x="422.0" y="96" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="700" fill="#FFFFFF">12</text>
+<rect x="453" y="79" width="58" height="26" fill="#F6DDD8"/>
+<text x="482.0" y="96" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#8F3426">6</text>
+<rect x="513" y="79" width="58" height="26" fill="#F7F6F2"/>
+<text x="542.0" y="96" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#6A6760">3</text>
+<rect x="573" y="79" width="58" height="26" fill="#F7F6F2"/>
+<text x="602.0" y="96" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#6A6760">3</text>
+<text x="644" y="95" font-size="10" fill="#4A4D4B">75D机械弹 / 50D四面弹</text>
+<text x="10" y="123" font-size="11" font-weight="700" fill="#1A1D1C">26Q1 便服</text>
+<text x="142" y="123" text-anchor="end" font-size="10" font-family="BalabalaNum,sans-serif" fill="#6A6760">120条</text>
+<rect x="153" y="107" width="58" height="26" fill="#F7F6F2"/>
+<text x="182.0" y="124" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#6A6760">4</text>
+<rect x="213" y="107" width="58" height="26" fill="#B84A39"/>
+<text x="242.0" y="124" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="700" fill="#FFFFFF">44</text>
+<rect x="273" y="107" width="58" height="26" fill="#F7F6F2"/>
+<text x="302.0" y="124" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#6A6760">2</text>
+<rect x="333" y="107" width="58" height="26" fill="#F7F6F2"/>
+<text x="362.0" y="124" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#6A6760">2</text>
+<rect x="393" y="107" width="58" height="26" fill="#F6DDD8"/>
+<text x="422.0" y="124" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#8F3426">8</text>
+<rect x="453" y="107" width="58" height="26" fill="#F6DDD8"/>
+<text x="482.0" y="124" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#8F3426">5</text>
+<rect x="513" y="107" width="58" height="26" fill="#F7F6F2"/>
+<text x="542.0" y="124" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#6A6760">2</text>
+<rect x="573" y="107" width="58" height="26" fill="#FAF9F5"/>
+<text x="602.0" y="124" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#D0CEC6">·</text>
+<text x="644" y="123" font-size="10" fill="#4A4D4B">250G抗静电摇粒绒(独占104)</text>
+<text x="10" y="151" font-size="11" font-weight="700" fill="#1A1D1C">26Q2 便服</text>
+<text x="142" y="151" text-anchor="end" font-size="10" font-family="BalabalaNum,sans-serif" fill="#6A6760">72条</text>
+<rect x="153" y="135" width="58" height="26" fill="#F6DDD8"/>
+<text x="182.0" y="152" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#8F3426">5</text>
+<rect x="213" y="135" width="58" height="26" fill="#F6DDD8"/>
+<text x="242.0" y="152" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#8F3426">9</text>
+<rect x="273" y="135" width="58" height="26" fill="#DE8B7D"/>
+<text x="302.0" y="152" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="700" fill="#FFFFFF">15</text>
+<rect x="333" y="135" width="58" height="26" fill="#F7F6F2"/>
+<text x="362.0" y="152" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#6A6760">1</text>
+<rect x="393" y="135" width="58" height="26" fill="#F7F6F2"/>
+<text x="422.0" y="152" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#6A6760">4</text>
+<rect x="453" y="135" width="58" height="26" fill="#F7F6F2"/>
+<text x="482.0" y="152" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#6A6760">2</text>
+<rect x="513" y="135" width="58" height="26" fill="#F7F6F2"/>
+<text x="542.0" y="152" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#6A6760">1</text>
+<rect x="573" y="135" width="58" height="26" fill="#FAF9F5"/>
+<text x="602.0" y="152" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#D0CEC6">·</text>
+<text x="644" y="151" font-size="10" fill="#4A4D4B">蝉翼丝(闷热) / 460T尼龙(硬皱)</text>
+<text x="10" y="179" font-size="11" font-weight="700" fill="#1A1D1C">26Q1 毛衫</text>
+<text x="142" y="179" text-anchor="end" font-size="10" font-family="BalabalaNum,sans-serif" fill="#6A6760">32条</text>
+<rect x="153" y="163" width="58" height="26" fill="#FAF9F5"/>
+<text x="182.0" y="180" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#D0CEC6">·</text>
+<rect x="213" y="163" width="58" height="26" fill="#FAF9F5"/>
+<text x="242.0" y="180" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#D0CEC6">·</text>
+<rect x="273" y="163" width="58" height="26" fill="#FAF9F5"/>
+<text x="302.0" y="180" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#D0CEC6">·</text>
+<rect x="333" y="163" width="58" height="26" fill="#F7F6F2"/>
+<text x="362.0" y="180" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#6A6760">3</text>
+<rect x="393" y="163" width="58" height="26" fill="#F7F6F2"/>
+<text x="422.0" y="180" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#6A6760">2</text>
+<rect x="453" y="163" width="58" height="26" fill="#DE8B7D"/>
+<text x="482.0" y="180" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="700" fill="#FFFFFF">17</text>
+<rect x="513" y="163" width="58" height="26" fill="#F6DDD8"/>
+<text x="542.0" y="180" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#8F3426">6</text>
+<rect x="573" y="163" width="58" height="26" fill="#FAF9F5"/>
+<text x="602.0" y="180" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#D0CEC6">·</text>
+<text x="644" y="179" font-size="10" fill="#4A4D4B">仿貂毛锦纶 / 32S/2精梳棉</text>
+<text x="10" y="207" font-size="11" font-weight="700" fill="#1A1D1C">26Q1 羽绒服</text>
+<text x="142" y="207" text-anchor="end" font-size="10" font-family="BalabalaNum,sans-serif" fill="#6A6760">32条</text>
+<rect x="153" y="191" width="58" height="26" fill="#FAF9F5"/>
+<text x="182.0" y="208" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#D0CEC6">·</text>
+<rect x="213" y="191" width="58" height="26" fill="#F7F6F2"/>
+<text x="242.0" y="208" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#6A6760">1</text>
+<rect x="273" y="191" width="58" height="26" fill="#FAF9F5"/>
+<text x="302.0" y="208" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#D0CEC6">·</text>
+<rect x="333" y="191" width="58" height="26" fill="#F7F6F2"/>
+<text x="362.0" y="208" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#6A6760">1</text>
+<rect x="393" y="191" width="58" height="26" fill="#DE8B7D"/>
+<text x="422.0" y="208" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="700" fill="#FFFFFF">11</text>
+<rect x="453" y="191" width="58" height="26" fill="#F7F6F2"/>
+<text x="482.0" y="208" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#6A6760">1</text>
+<rect x="513" y="191" width="58" height="26" fill="#FAF9F5"/>
+<text x="542.0" y="208" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#D0CEC6">·</text>
+<rect x="573" y="191" width="58" height="26" fill="#FAF9F5"/>
+<text x="602.0" y="208" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#D0CEC6">·</text>
+<text x="644" y="207" font-size="10" fill="#4A4D4B">肤感纺烫膜(防绒版·钻绒异味)</text>
+<text x="10" y="235" font-size="11" font-weight="700" fill="#1A1D1C">26Q1 套装</text>
+<text x="142" y="235" text-anchor="end" font-size="10" font-family="BalabalaNum,sans-serif" fill="#6A6760">30条</text>
+<rect x="153" y="219" width="58" height="26" fill="#FAF9F5"/>
+<text x="182.0" y="236" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#D0CEC6">·</text>
+<rect x="213" y="219" width="58" height="26" fill="#F7F6F2"/>
+<text x="242.0" y="236" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#6A6760">1</text>
+<rect x="273" y="219" width="58" height="26" fill="#F7F6F2"/>
+<text x="302.0" y="236" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#6A6760">1</text>
+<rect x="333" y="219" width="58" height="26" fill="#F6DDD8"/>
+<text x="362.0" y="236" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#8F3426">6</text>
+<rect x="393" y="219" width="58" height="26" fill="#F7F6F2"/>
+<text x="422.0" y="236" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#6A6760">1</text>
+<rect x="453" y="219" width="58" height="26" fill="#F6DDD8"/>
+<text x="482.0" y="236" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#8F3426">7</text>
+<rect x="513" y="219" width="58" height="26" fill="#FAF9F5"/>
+<text x="542.0" y="236" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#D0CEC6">·</text>
+<rect x="573" y="219" width="58" height="26" fill="#FAF9F5"/>
+<text x="602.0" y="236" text-anchor="middle" font-size="10.5" font-family="BalabalaNum,sans-serif" font-weight="400" fill="#D0CEC6">·</text>
+<text x="644" y="235" font-size="10" fill="#4A4D4B">280G四面弹空气层</text></svg></div>
+    <div class="chart-box"><svg viewBox="0 0 880 205" width="100%" style="display:block;max-width:880px;">
+      <line x1="440" y1="8" x2="440" y2="195" stroke="#E4E2DA" stroke-width="1"/>
+      <text x="8" y="20" font-size="12" font-weight="700" fill="#1A1D1C">26Q1 面料专项负面 TOP 5（共 228 条 · 抖音占 54%）</text>
+<text x="8" y="51" font-size="11" fill="#1A1D1C">250G抗静电摇粒绒</text>
+<rect x="130" y="40" width="156.0" height="14" fill="#B84A39"/>
+<text x="292.0" y="51" font-size="10" fill="#3D403E"><tspan font-family="BalabalaNum,sans-serif" font-weight="700" fill="#B84A39">104</tspan> · 太薄/质量差/异味</text>
+<text x="8" y="83" font-size="11" fill="#1A1D1C">肤感纺烫膜(防绒)</text>
+<rect x="130" y="72" width="48.0" height="14" fill="#B84A39"/>
+<text x="184.0" y="83" font-size="10" fill="#3D403E"><tspan font-family="BalabalaNum,sans-serif" font-weight="700" fill="#B84A39">32</tspan> · 钻绒/异味</text>
+<text x="8" y="115" font-size="11" fill="#1A1D1C">280G四面弹空气层</text>
+<rect x="130" y="104" width="45.0" height="14" fill="#9C7324"/>
+<text x="181.0" y="115" font-size="10" fill="#3D403E"><tspan font-family="BalabalaNum,sans-serif" font-weight="700" fill="#9C7324">30</tspan> · 起球/褪色</text>
+<text x="8" y="147" font-size="11" fill="#1A1D1C">32S/2纯棉精梳毛衫</text>
+<rect x="130" y="136" width="37.5" height="14" fill="#9C7324"/>
+<text x="173.5" y="147" font-size="10" fill="#3D403E"><tspan font-family="BalabalaNum,sans-serif" font-weight="700" fill="#9C7324">25</tspan> · 起球/易变形</text>
+<text x="8" y="179" font-size="11" fill="#1A1D1C">风壳贴膜(印新年)</text>
+<rect x="130" y="168" width="18.0" height="14" fill="#6A6760"/>
+<text x="154.0" y="179" font-size="10" fill="#3D403E"><tspan font-family="BalabalaNum,sans-serif" font-weight="700" fill="#6A6760">12</tspan> · 偏薄</text>
+      <text x="458" y="20" font-size="12" font-weight="700" fill="#1A1D1C">26Q2 面料专项负面 TOP 5（共 464 条 · 抖音占 59%）</text>
+<text x="458" y="51" font-size="11" fill="#1A1D1C">170G吸湿速干</text>
+<rect x="580" y="40" width="145.2" height="14" fill="#B84A39"/>
+<text x="731.2" y="51" font-size="10" fill="#3D403E"><tspan font-family="BalabalaNum,sans-serif" font-weight="700" fill="#B84A39">88</tspan> · 太透/褪色</text>
+<text x="458" y="83" font-size="11" fill="#1A1D1C">75D轻量机械弹</text>
+<rect x="580" y="72" width="136.9" height="14" fill="#B84A39"/>
+<text x="723.0" y="83" font-size="10" fill="#3D403E"><tspan font-family="BalabalaNum,sans-serif" font-weight="700" fill="#B84A39">83</tspan> · 退货26%骂薄透</text>
+<text x="458" y="115" font-size="11" fill="#1A1D1C">170G挺括单面布</text>
+<rect x="580" y="104" width="107.2" height="14" fill="#9C7324"/>
+<text x="693.2" y="115" font-size="10" fill="#3D403E"><tspan font-family="BalabalaNum,sans-serif" font-weight="700" fill="#9C7324">65</tspan> · 太薄/缩水</text>
+<text x="458" y="147" font-size="11" fill="#1A1D1C">145G单面布</text>
+<rect x="580" y="136" width="69.3" height="14" fill="#9C7324"/>
+<text x="655.3" y="147" font-size="10" fill="#3D403E"><tspan font-family="BalabalaNum,sans-serif" font-weight="700" fill="#9C7324">42</tspan> · 太透/异味</text>
+<text x="458" y="179" font-size="11" fill="#1A1D1C">蝉翼丝(2025版)</text>
+<rect x="580" y="168" width="64.4" height="14" fill="#185C48"/>
+<text x="650.4" y="179" font-size="10" fill="#3D403E"><tspan font-family="BalabalaNum,sans-serif" font-weight="700" fill="#185C48">39</tspan> · 10%退货骂透气差</text>
+    </svg></div>
+
+    <div class="grid-3">
+      <div class="vcard good">
+        <div class="vtag">红榜 · 直接放大</div>
+        <div class="vtitle">240g 锦粘珠地 · 微弹竹节牛仔 · 280G 超级纤维空气层</div>
+        <div class="vdesc">售罄 75%–86%、退货仅 3.3%–5.3%、VOC 几乎零负面，28SS 直接扩量。</div>
+      </div>
+      <div class="vcard mid">
+        <div class="vtag mid">黄榜 · 修补硬伤再放大</div>
+        <div class="vtitle">蝉翼丝 · 170G 吸湿速干 · 180g 凉茶单面</div>
+        <div class="vdesc">蝉翼丝攻克 10% 透气退货；170G 升级防透色牢度；180g 推 165g 轻凉降本版。</div>
+      </div>
+      <div class="vcard warn">
+        <div class="vtag warn">黑榜 · 熔断淘汰</div>
+        <div class="vtitle">250G 摇粒绒 · 75D 机械弹 · 460T 起皱尼龙</div>
+        <div class="vdesc">退货 26%–46%、深折清仓或集中骂薄透硬皱，28SS 强制清退替换。</div>
+      </div>
+    </div>
+
+    <!-- Interactive Real Consumer Quotes Explorer (93 Featured Verified Quotes) -->
+    <div class="voc-explorer" id="vocExplorer">
+      <div class="voc-exp-head">
+        <div class="voc-exp-title">26 春夏消费者真实原声切片库（精选 93 条 · 覆盖 7 大痛点与退货留言）</div>
+        <div class="voc-exp-sub">默认显示前 8 条，可按痛点、季度或面料关键词秒筛；全量 170 条纯材质清洗原声见配套 Excel 第 08 表</div>
+      </div>
+      <div class="pill-bar" id="vocBucketBar" style="margin-top:0;">
+        <button class="sel-btn active" onclick="setVocBucket('all', this)">全部 (93)</button>
+        <button class="sel-btn" onclick="setVocBucket('thin', this)">太透·太薄 (14)</button>
+        <button class="sel-btn" onclick="setVocBucket('wash', this)">褪色·易皱·缩水 (16)</button>
+        <button class="sel-btn" onclick="setVocBucket('pill', this)">起球·易变形 (13)</button>
+        <button class="sel-btn" onclick="setVocBucket('odor_breath', this)">异味·钻绒·闷热 (12)</button>
+        <button class="sel-btn" onclick="setVocBucket('ret', this)">真实退货留言 (18)</button>
+        <button class="sel-btn" onclick="setVocBucket('quality', this)">综合质量痛点 (10)</button>
+        <button class="sel-btn" onclick="setVocBucket('pos', this)">正向口碑标杆 (10)</button>
+      </div>
+      <div class="voc-controls">
+        <div class="voc-subbar" id="vocSeasonBar">
+          <button class="voc-season-btn active" onclick="setVocSeason('all', this)">全部季度</button>
+          <button class="voc-season-btn" onclick="setVocSeason('26Q1', this)">26Q1 春季</button>
+          <button class="voc-season-btn" onclick="setVocSeason('26Q2', this)">26Q2 夏季</button>
+          <button class="voc-season-btn" onclick="setVocSeason('26SS退货', this)">26SS 退货留言</button>
+        </div>
+        <input type="text" class="voc-search" id="vocSearchInput" placeholder="搜面料/品类/痛点（如 摇粒绒、蝉翼、牛仔）" oninput="renderVocQuotes()">
+      </div>
+      <div class="voc-grid" id="vocGrid"></div>
+      <div class="voc-more-bar">
+        <div class="muted" id="vocCountNote"></div>
+        <button class="voc-more-btn" id="vocMoreBtn" onclick="toggleVocExpand()">展开当前全部原声 ▾</button>
+      </div>
+    </div>
+
+    <details class="drawer">
+      <summary>展开 26Q1 / 26Q2 头部面料完整实战数据表（各 TOP14） <span class="chev">▾</span></summary>
+      <div class="drawer-body">
+        <div class="pill-bar">
+          <button class="sel-btn active" onclick="switchGroup(event,'voc-t','vt-q2')">26Q2 夏季 TOP14 面料</button>
+          <button class="sel-btn" onclick="switchGroup(event,'voc-t','vt-q1')">26Q1 春季 TOP14 面料</button>
+        </div>
+        <div id="vt-q2" class="sel-panel active" data-grp="voc-t"><table><thead><tr><th>服装主面料</th><th>主品类</th><th class='num'>26实卖(万)</th><th class='num'>售罄(指数)</th><th class='num'>折率</th><th class='num'>退货</th><th class='num'>VOC负</th><th class='num'>27PLM</th><th>判定</th></tr></thead><tbody><tr>
+          <td><strong>170G挺括单面布-吸湿速干</strong></td><td>短袖T恤</td>
+          <td class="num">15,008</td>
+          <td class="num">69.5% <span class="muted">(1.02)</span></td>
+          <td class="num">70.3%</td>
+          <td class="num ">21.1%</td>
+          <td class="num warn-txt">88</td>
+          <td class="num">185w</td><td><span class="pill mid">修补硬伤·升级</span></td>
+        </tr><tr>
+          <td><strong>180g棉超级纤维单面2.0（凉茶速干抗菌）</strong></td><td>短袖T恤</td>
+          <td class="num">14,015</td>
+          <td class="num">60.3% <span class="muted">(0.89)</span></td>
+          <td class="num">73.9%</td>
+          <td class="num ">8.1%</td>
+          <td class="num ">5</td>
+          <td class="num">70w</td><td><span class="pill mid">高口碑·调价扩量</span></td>
+        </tr><tr>
+          <td><strong>170G挺括单面布</strong></td><td>短袖T恤</td>
+          <td class="num">7,170</td>
+          <td class="num">76.7% <span class="muted">(1.13)</span></td>
+          <td class="num">65.0%</td>
+          <td class="num warn-txt">29.1%</td>
+          <td class="num warn-txt">65</td>
+          <td class="num">46w</td><td><span class="pill mid">修补硬伤·升级</span></td>
+        </tr><tr>
+          <td><strong>加密小菱形网纱</strong></td><td>连衣裙</td>
+          <td class="num">6,975</td>
+          <td class="num">70.2% <span class="muted">(1.03)</span></td>
+          <td class="num">72.8%</td>
+          <td class="num ">21.9%</td>
+          <td class="num ">2</td>
+          <td class="num">40w</td><td><span class="pill">主力迭代</span></td>
+        </tr><tr>
+          <td><strong>145G单面布</strong></td><td>短袖T恤</td>
+          <td class="num">5,182</td>
+          <td class="num">76.2% <span class="muted">(1.12)</span></td>
+          <td class="num">69.0%</td>
+          <td class="num ">21.7%</td>
+          <td class="num warn-txt">42</td>
+          <td class="num">43w</td><td><span class="pill mid">修补硬伤·升级</span></td>
+        </tr><tr>
+          <td><strong>蝉翼丝（2025版本）</strong></td><td>便服</td>
+          <td class="num">4,865</td>
+          <td class="num">86.7% <span class="muted">(1.27)</span></td>
+          <td class="num">80.5%</td>
+          <td class="num warn-txt">26.8%</td>
+          <td class="num warn-txt">39</td>
+          <td class="num">56w</td><td><span class="pill good">修补透气·放大</span></td>
+        </tr><tr>
+          <td><strong>棉感锦纶四面弹</strong></td><td>长裤</td>
+          <td class="num">4,172</td>
+          <td class="num">62.0% <span class="muted">(0.91)</span></td>
+          <td class="num">74.2%</td>
+          <td class="num ">9.6%</td>
+          <td class="num ">1</td>
+          <td class="num">16w</td><td><span class="pill mid">高口碑·调价扩量</span></td>
+        </tr><tr>
+          <td><strong>棉天丝凉爽抗菌牛仔</strong></td><td>长裤</td>
+          <td class="num">3,384</td>
+          <td class="num">64.6% <span class="muted">(0.95)</span></td>
+          <td class="num">76.4%</td>
+          <td class="num ">3.3%</td>
+          <td class="num ">1</td>
+          <td class="num">19w</td><td><span class="pill">主力迭代</span></td>
+        </tr><tr>
+          <td><strong>195g棉超级纤维珠地</strong></td><td>套装</td>
+          <td class="num">3,141</td>
+          <td class="num">68.2% <span class="muted">(1.00)</span></td>
+          <td class="num">75.8%</td>
+          <td class="num ">9.3%</td>
+          <td class="num ">3</td>
+          <td class="num">1w</td><td><span class="pill">主力迭代</span></td>
+        </tr><tr>
+          <td><strong>240g锦粘精致珠地</strong></td><td>短袖T恤</td>
+          <td class="num">3,070</td>
+          <td class="num">75.3% <span class="muted">(1.11)</span></td>
+          <td class="num">77.8%</td>
+          <td class="num ">4.7%</td>
+          <td class="num ">0</td>
+          <td class="num">13w</td><td><span class="pill good">冠军平台·放大</span></td>
+        </tr><tr>
+          <td><strong>210G棉涤拉架珠地布</strong></td><td>短袖T恤</td>
+          <td class="num">2,896</td>
+          <td class="num">77.1% <span class="muted">(1.13)</span></td>
+          <td class="num">70.6%</td>
+          <td class="num ">22.2%</td>
+          <td class="num ">0</td>
+          <td class="num">4w</td><td><span class="pill">主力迭代</span></td>
+        </tr><tr>
+          <td><strong>高色牢度棉醋酸轻薄牛仔</strong></td><td>长裤</td>
+          <td class="num">2,575</td>
+          <td class="num">71.9% <span class="muted">(1.06)</span></td>
+          <td class="num">76.2%</td>
+          <td class="num ">4.2%</td>
+          <td class="num ">1</td>
+          <td class="num">11w</td><td><span class="pill good">冠军平台·放大</span></td>
+        </tr><tr>
+          <td><strong>170G棉涤提花罗纹布</strong></td><td>短袖T恤</td>
+          <td class="num">2,524</td>
+          <td class="num">69.1% <span class="muted">(1.02)</span></td>
+          <td class="num">72.6%</td>
+          <td class="num ">15.4%</td>
+          <td class="num ">0</td>
+          <td class="num">11w</td><td><span class="pill">主力迭代</span></td>
+        </tr><tr>
+          <td><strong>微弹超级纤维竹节牛仔</strong></td><td>长裤</td>
+          <td class="num">2,275</td>
+          <td class="num">76.9% <span class="muted">(1.13)</span></td>
+          <td class="num">78.1%</td>
+          <td class="num ">3.3%</td>
+          <td class="num ">3</td>
+          <td class="num">25w</td><td><span class="pill good">冠军平台·放大</span></td>
+        </tr></tbody></table></div>
+        <div id="vt-q1" class="sel-panel" data-grp="voc-t"><table><thead><tr><th>服装主面料</th><th>主品类</th><th class='num'>26实卖(万)</th><th class='num'>售罄(指数)</th><th class='num'>折率</th><th class='num'>退货</th><th class='num'>VOC负</th><th class='num'>27PLM</th><th>判定</th></tr></thead><tbody><tr>
+          <td><strong>风壳贴膜(Recycle)</strong></td><td>便服</td>
+          <td class="num">5,308</td>
+          <td class="num">83.2% <span class="muted">(1.04)</span></td>
+          <td class="num">74.3%</td>
+          <td class="num ">11.5%</td>
+          <td class="num ">0</td>
+          <td class="num">2w</td><td><span class="pill">主力迭代</span></td>
+        </tr><tr>
+          <td><strong>32S/2 60%抗起毛球腈纶35%尼龙5%羊毛</strong></td><td>毛衫</td>
+          <td class="num">4,985</td>
+          <td class="num">69.6% <span class="muted">(0.87)</span></td>
+          <td class="num">75.5%</td>
+          <td class="num ">15.0%</td>
+          <td class="num ">0</td>
+          <td class="num">46w</td><td><span class="pill">主力迭代</span></td>
+        </tr><tr>
+          <td><strong>300G棉魔法纱卫衣</strong></td><td>卫衣</td>
+          <td class="num">4,648</td>
+          <td class="num">77.7% <span class="muted">(0.98)</span></td>
+          <td class="num">68.4%</td>
+          <td class="num ">15.1%</td>
+          <td class="num ">0</td>
+          <td class="num">0w</td><td><span class="pill">主力迭代</span></td>
+        </tr><tr>
+          <td><strong>32S/2 44%腈纶34%聚酯纤维22%棉</strong></td><td>毛衫</td>
+          <td class="num">3,748</td>
+          <td class="num">66.2% <span class="muted">(0.83)</span></td>
+          <td class="num">65.5%</td>
+          <td class="num warn-txt">30.1%</td>
+          <td class="num ">0</td>
+          <td class="num">34w</td><td><span class="pill warn">高险·严控收缩</span></td>
+        </tr><tr>
+          <td><strong>250G双刷双摇抗静电摇粒绒（导电丝）</strong></td><td>便服</td>
+          <td class="num">3,551</td>
+          <td class="num">94.7% <span class="muted">(1.19)</span></td>
+          <td class="num">45.5%</td>
+          <td class="num warn-txt">46.3%</td>
+          <td class="num warn-txt">104</td>
+          <td class="num">36w</td><td><span class="pill warn">高险·严控收缩</span></td>
+        </tr><tr>
+          <td><strong>风壳斜纹贴膜（Recycle）</strong></td><td>便服</td>
+          <td class="num">2,968</td>
+          <td class="num">80.4% <span class="muted">(1.01)</span></td>
+          <td class="num">75.5%</td>
+          <td class="num ">11.0%</td>
+          <td class="num ">3</td>
+          <td class="num">6w</td><td><span class="pill">主力迭代</span></td>
+        </tr><tr>
+          <td><strong>棉超级纤维斜纹牛仔</strong></td><td>长裤</td>
+          <td class="num">2,903</td>
+          <td class="num">79.6% <span class="muted">(1.00)</span></td>
+          <td class="num">75.6%</td>
+          <td class="num ">4.1%</td>
+          <td class="num ">0</td>
+          <td class="num">16w</td><td><span class="pill">主力迭代</span></td>
+        </tr><tr>
+          <td><strong>32S/2 100%精梳棉（环锭纺）</strong></td><td>毛衫</td>
+          <td class="num">2,882</td>
+          <td class="num">88.6% <span class="muted">(1.11)</span></td>
+          <td class="num">61.2%</td>
+          <td class="num warn-txt">32.7%</td>
+          <td class="num warn-txt">25</td>
+          <td class="num">33w</td><td><span class="pill warn">高险·严控收缩</span></td>
+        </tr><tr>
+          <td><strong>170G棉氨平纹布HOME</strong></td><td>内衣</td>
+          <td class="num">2,560</td>
+          <td class="num">82.7% <span class="muted">(1.04)</span></td>
+          <td class="num">60.9%</td>
+          <td class="num ">16.8%</td>
+          <td class="num ">0</td>
+          <td class="num">19w</td><td><span class="pill">主力迭代</span></td>
+        </tr><tr>
+          <td><strong>180g棉超级纤维单面2.0（凉茶速干抗菌）</strong></td><td>长袖T恤</td>
+          <td class="num">2,560</td>
+          <td class="num">86.3% <span class="muted">(1.08)</span></td>
+          <td class="num">73.1%</td>
+          <td class="num ">5.8%</td>
+          <td class="num ">1</td>
+          <td class="num">13w</td><td><span class="pill good">冠军平台·放大</span></td>
+        </tr><tr>
+          <td><strong>280g双面布底拉毛</strong></td><td>长裤</td>
+          <td class="num">2,543</td>
+          <td class="num">77.0% <span class="muted">(0.97)</span></td>
+          <td class="num">55.7%</td>
+          <td class="num warn-txt">39.9%</td>
+          <td class="num ">0</td>
+          <td class="num">9w</td><td><span class="pill warn">高险·严控收缩</span></td>
+        </tr><tr>
+          <td><strong>265g棉魔法纱卫衣</strong></td><td>长裤</td>
+          <td class="num">2,481</td>
+          <td class="num">88.6% <span class="muted">(1.11)</span></td>
+          <td class="num">54.2%</td>
+          <td class="num warn-txt">34.6%</td>
+          <td class="num ">0</td>
+          <td class="num">4w</td><td><span class="pill warn">高险·严控收缩</span></td>
+        </tr><tr>
+          <td><strong>275G棉魔法纱双面拉架布（单向导湿版）</strong></td><td>长裤</td>
+          <td class="num">2,471</td>
+          <td class="num">76.7% <span class="muted">(0.96)</span></td>
+          <td class="num">72.8%</td>
+          <td class="num ">4.6%</td>
+          <td class="num ">2</td>
+          <td class="num">0w</td><td><span class="pill">主力迭代</span></td>
+        </tr><tr>
+          <td><strong>柔弹粗斜纹竹节牛仔</strong></td><td>长裤</td>
+          <td class="num">2,388</td>
+          <td class="num">88.3% <span class="muted">(1.11)</span></td>
+          <td class="num">79.4%</td>
+          <td class="num ">4.8%</td>
+          <td class="num ">0</td>
+          <td class="num">0w</td><td><span class="pill good">冠军平台·放大</span></td>
+        </tr></tbody></table></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 04 WOW-TREND 28SS -->
+  <section id="wowtrend">
+    <div class="sec-head"><span class="sec-num">04</span><h2>WOW-TREND 2028 春夏趋势库：面料、户外与色盘</h2></div>
+    <p class="sec-lead">精筛 36 份 28SS 核心报告，锁定三大共振轴：<strong>手作皱感透气（泡泡纱/水溶蕾丝/自然侵染）</strong>、<strong>户外轻量微透（蝉翼尼龙/热区镂空/复合皱/ePE耐磨）</strong>、<strong>大地砂岩牛仔与治愈绿调</strong>。</p>
+
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-bar" style="background:#5EA9C8;"></div><div class="swatch-name">清冽青蓝</div><div class="swatch-use">蝉翼丝 2.0 凉感防晒</div></div>
+      <div class="swatch"><div class="swatch-bar" style="background:#8AA478;"></div><div class="swatch-name">嫩叶/苔藓绿</div><div class="swatch-use">自然同频 · 速干T/软壳</div></div>
+      <div class="swatch"><div class="swatch-bar" style="background:#D8C5A8;"></div><div class="swatch-name">脆饼/沙褐</div><div class="swatch-use">牛仔色盘Ⅰ · 凉感砂岩牛仔</div></div>
+      <div class="swatch"><div class="swatch-bar" style="background:#B96A42;"></div><div class="swatch-name">秋枫/粘土红</div><div class="swatch-use">28Q1 风壳 / 早春毛衫</div></div>
+      <div class="swatch"><div class="swatch-bar" style="background:#EED1CC;"></div><div class="swatch-name">珍珠粉蜡</div><div class="swatch-use">泡泡纱 / 蕾丝公主裙</div></div>
+      <div class="swatch"><div class="swatch-bar" style="background:#E9E59A;"></div><div class="swatch-name">青调柠檬水</div><div class="swatch-use">28SS 亮调防晒与 T 恤</div></div>
+    </div>
+
+    <div class="grid-3">
+      <div class="vcard good"><div class="vtag">白皮书 · 皱感与蕾丝</div><div class="vtitle">泡泡纱 + 水溶蕾丝</div><div class="vdesc">泡泡纱悬空免熨，治衬衫/轻松裙易皱闷热；水溶蕾丝+天丝里布升级公主裙溢价。</div></div>
+      <div class="vcard good"><div class="vtag">白皮书 · 丹宁与轻绒</div><div class="vtitle">激光砂岩丹宁 + 轻细灯芯绒</div><div class="vdesc">大地色激光格纹抬升夏季凉感牛仔溢价；轻盈丝绒/细坑灯芯绒替补 Q1 摇粒绒。</div></div>
+      <div class="vcard mid"><div class="vtag mid">6 大户外主题 · 机能升级</div><div class="vtitle">微透背带尼龙 · 热区镂空 · 复合皱</div><div class="vdesc">《野游人生》背带蝉翼、《破风行迹》热区排汗、《苔野都市》柔和复合皱、《无畏岩途》ePE 攀岩万磨裤。</div></div>
+    </div>
+
+    <details class="drawer">
+      <summary>展开 WOW-TREND 28SS 完整对应清单与源 PDF 直达链接 <span class="chev">▾</span></summary>
+      <div class="drawer-body">
+        <table>
+          <thead><tr><th>源报告</th><th>关键面料与工艺</th><th>28SS 对应落位与痛点解法</th></tr></thead>
+          <tbody>
+            <tr><td><a class="pdf-link" href="file:///Users/zhouzichen/Downloads/wowtrend-1225/2028春夏%20童装面料趋势白皮书_WOW-TREND.pdf">2028SS 童装面料白皮书</a></td><td>彩色泡泡纱 / 水溶蕾丝 / 微小网格 / 激光格纹丹宁 / 轻薄丝绒 / 自然侵染</td><td>落位轻量衬衫、美美轻松裙、公主裙、软软牛仔与 Q1 过渡外套，摆脱素色同质化。</td></tr>
+            <tr><td><a class="pdf-link" href="file:///Users/zhouzichen/Downloads/wowtrend-1225/Life%20Lived%20Wild%20野游人生（下）（2028春夏户外运动主题趋势）_WOW-TREND.pdf">野游人生</a> · <a class="pdf-link" href="file:///Users/zhouzichen/Downloads/wowtrend-1225/Aero%20Tracks%20破风行迹（下）（2028春夏户外运动主题趋势）_WOW-TREND.pdf">破风行迹</a></td><td>高密微透性能尼龙 + 内置便携背带 · 蜂窝热区镂空高弹针织</td><td>蝉翼丝 2.0 攻克闷热并加便携背带；运动速干 T 做腋下/后背热区排汗。</td></tr>
+            <tr><td><a class="pdf-link" href="file:///Users/zhouzichen/Downloads/wowtrend-1225/Tusno%20City%20苔野都市（下）（2028春夏户外运动主题趋势）_WOW-TREND.pdf">苔野都市</a> · <a class="pdf-link" href="file:///Users/zhouzichen/Downloads/wowtrend-1225/Fearless%20Rock%20Path%20无畏岩途（下）（2028春夏户外运动主题趋势）_WOW-TREND.pdf">无畏岩途</a></td><td>柔和微光泽尼龙复合皱 · GORE-TEX ePE 无氟膜与肘膝耐磨裁片</td><td>替代 460T 硬皱尼龙(退39.7%)；定型「万磨裤」与无氟轻软壳。</td></tr>
+            <tr><td><a class="pdf-link" href="file:///Users/zhouzichen/Downloads/wowtrend-1225/2028春夏%20童装色彩演变_WOW-TREND.pdf">色彩演变</a> · <a class="pdf-link" href="file:///Users/zhouzichen/Downloads/wowtrend-1225/2028春夏——牛仔色盘Ⅰ_WOW-TREND.pdf">牛仔色盘Ⅰ</a></td><td>跨季暖调治愈 + 绿色扩容 + 大地脆饼/沙褐牛仔 + 清冽青蓝</td><td>拉通 28SS 跨季色彩延续性，为凉感牛仔与防晒衣建构视觉识别。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- 05 RAW MATERIALS & TECH RADAR -->
+  <section id="trends">
+    <div class="sec-head"><span class="sec-num">05</span><h2>原料锁价温度计（26-12）与产学研科技雷达</h2></div>
+    <p class="sec-lead">12 月底原料呈<strong>“锦纶独涨、棉/粘胶/涤/氨纶回调”</strong>分化格局，正好错峰锁定 28SS 成本；前沿科技全面转向<strong>原纱级持久凉感防晒 + 生物基绿色合规</strong>。</p>
+
+    <div class="chart-box"><svg viewBox="0 0 850 225" width="100%" style="display:block;max-width:850px;"><text x="10" y="20" font-size="12.5" font-weight="700" fill="#1A1D1C">2026 年 12 月下旬纺织原料涨跌温度计与 28SS 锁价窗口</text>
+<line x1="260" y1="34" x2="260" y2="216" stroke="#1A1D1C" stroke-width="1"/>
+<text x="254" y="32" text-anchor="end" font-size="9.5" fill="#185C48">← 偏弱回调(利好锁价)</text>
+<text x="266" y="32" font-size="9.5" fill="#B84A39">偏强上涨(提前长协) →</text>
+<text x="10" y="57" font-size="11" font-weight="700" fill="#1A1D1C">锦纶 DTY 70D</text>
+<text x="105" y="57" font-size="10" font-family="BalabalaNum,sans-serif" fill="#6A6760">16,300 元/吨</text>
+<rect x="260.0" y="46" width="39.6" height="13" fill="#B84A39"/>
+<text x="385" y="57" font-size="10.5" fill="#3D403E">坚挺微涨 → 提前签蝉翼丝/四面弹长协</text>
+<text x="10" y="85" font-size="11" font-weight="700" fill="#1A1D1C">莱赛尔 / 天丝</text>
+<text x="105" y="85" font-size="10" font-family="BalabalaNum,sans-serif" fill="#6A6760">稳中略弱</text>
+<rect x="246.8" y="74" width="13.2" height="13" fill="#185C48"/>
+<text x="385" y="85" font-size="10.5" fill="#3D403E">产能释放平稳 → 扩天丝牛仔/裙料良机</text>
+<text x="10" y="113" font-size="11" font-weight="700" fill="#1A1D1C">棉花 CCIndex</text>
+<text x="105" y="113" font-size="10" font-family="BalabalaNum,sans-serif" fill="#6A6760">16,563 元/吨</text>
+<rect x="227.0" y="102" width="33.0" height="13" fill="#185C48"/>
+<text x="385" y="113" font-size="10.5" fill="#3D403E">库存累积走软 → 分批锁全棉/超级纤维底盘</text>
+<text x="10" y="141" font-size="11" font-weight="700" fill="#1A1D1C">粘胶短纤 1.2D</text>
+<text x="105" y="141" font-size="10" font-family="BalabalaNum,sans-serif" fill="#6A6760">14,400 元/吨</text>
+<rect x="224.8" y="130" width="35.2" height="13" fill="#185C48"/>
+<text x="385" y="141" font-size="10.5" fill="#3D403E">淡季回调 → 扩容莫代尔/粘胶珠地窗口</text>
+<text x="10" y="169" font-size="11" font-weight="700" fill="#1A1D1C">涤纶短纤</text>
+<text x="105" y="169" font-size="10" font-family="BalabalaNum,sans-serif" fill="#6A6760">8,350 元/吨</text>
+<rect x="211.6" y="158" width="48.4" height="13" fill="#185C48"/>
+<text x="385" y="169" font-size="10.5" fill="#3D403E">原油下行 → 随采升级 Recycle 再生速干</text>
+<text x="10" y="197" font-size="11" font-weight="700" fill="#1A1D1C">氨纶 40D</text>
+<text x="105" y="197" font-size="10" font-family="BalabalaNum,sans-serif" fill="#6A6760">27,500 元/吨</text>
+<rect x="150.0" y="186" width="110.0" height="13" fill="#185C48"/>
+<text x="385" y="197" font-size="10.5" fill="#3D403E">回调 5% → 适度备货并测 3GT 无氨弹力</text></svg></div>
+
+    <details class="drawer">
+      <summary>展开 28SS 高适配产学研与头部供应商技术对接表（6 大方向） <span class="chev">▾</span></summary>
+      <div class="drawer-body"><table><thead><tr><th>方向</th><th>前沿技术 / 品牌纤维</th><th>背书</th><th>落位品类</th><th>节点</th></tr></thead><tbody><tr><td>纯棉凉感抗菌</td><td>东华大学 × 魏桥「微纳米镶嵌纺」</td><td>高校科研+量产</td><td>棉棉家族 / 28Q2主力短T</td><td>28Q1打样→Q2放量</td></tr><tr><td>生物基防晒</td><td>凯赛生物 泰纶®510（联合东丽/恒申）</td><td>生物制造首发</td><td>高端防晒衣 / 户外四面弹</td><td>28Q2核心测试</td></tr><tr><td>非氨纶高弹</td><td>东丽 3GT 双组分弹力 &amp; 兰精零碳天丝</td><td>头部纤维背书</td><td>凉感牛仔 / 抗皱裙装</td><td>28Q1-Q2切换</td></tr><tr><td>无氟防水</td><td>UNIFI Resist 2.0 / 陶氏 C0 / ePE 膜</td><td>院所量产</td><td>风壳贴膜 / 轻量软壳</td><td>28Q1全面切换</td></tr><tr><td>温控相变</td><td>三沐 AC-TEX® 相变调温锦纶</td><td>院士鉴定</td><td>通学外套里衬 / 夏季Polo</td><td>28Q2小单首发</td></tr><tr><td>凉感制冷</td><td>环谷无电制冷 / 单向导湿 / 千禧®氨纶</td><td>新国标≥7℃</td><td>速干T / 凉感长裤 / 防晒衣</td><td>28Q2主线</td></tr></tbody></table></div>
+    </details>
+  </section>
+
+  <!-- 06 WEATHER & TEMP BANDS -->
+  <section id="weather">
+    <div class="sec-head"><span class="sec-num">06</span><h2>气候演变与年度温度带交互策略</h2></div>
+    <p class="sec-lead">华南盛夏达 67 天、华东盛夏翻 2.5 倍、华北/东北 Q1 温差近 10℃——点击下方 5 档温度带，直接查看对应爆发品类与区域配货包。</p>
+
+    <div class="chart-box"><svg viewBox="0 0 860 255" width="100%" style="display:block;max-width:860px;"><text x="10" y="20" font-size="12.5" font-weight="700" fill="#1A1D1C">六大区 Q2 盛夏(≥25℃) 天数演变（2024 / 2025 / 2026）与 Q1 日均温差</text>
+<text x="560" y="20" font-size="10.5" fill="#6A6760">灰=24Q2  浅绿=25Q2  深绿=26Q2</text>
+<rect x="55" y="74.8" width="26" height="130.2" fill="#D8D6CF"/>
+<text x="68.0" y="69.8" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#1A1D1C">63</text>
+<rect x="85" y="74.8" width="26" height="130.2" fill="#79A897"/>
+<text x="98.0" y="69.8" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#1A1D1C">63</text>
+<rect x="115" y="66.5" width="26" height="138.5" fill="#185C48"/>
+<text x="128.0" y="61.5" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#1A1D1C">67</text>
+<text x="97" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#1A1D1C">华南</text>
+<text x="97" y="242" text-anchor="middle" font-size="10" fill="#6A6760">Q1温差 8.86℃</text>
+<rect x="185" y="184.3" width="26" height="20.7" fill="#D8D6CF"/>
+<text x="198.0" y="179.3" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#1A1D1C">10</text>
+<rect x="215" y="155.4" width="26" height="49.6" fill="#79A897"/>
+<text x="228.0" y="150.4" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#1A1D1C">24</text>
+<rect x="245" y="153.3" width="26" height="51.7" fill="#185C48"/>
+<text x="258.0" y="148.3" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#1A1D1C">25</text>
+<text x="227" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#1A1D1C">华东</text>
+<text x="227" y="242" text-anchor="middle" font-size="10" fill="#6A6760">Q1温差 8.52℃</text>
+<rect x="315" y="132.7" width="26" height="72.3" fill="#D8D6CF"/>
+<text x="328.0" y="127.7" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#1A1D1C">35</text>
+<rect x="345" y="109.9" width="26" height="95.1" fill="#79A897"/>
+<text x="358.0" y="104.9" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#1A1D1C">46</text>
+<rect x="375" y="143.0" width="26" height="62.0" fill="#185C48"/>
+<text x="388.0" y="138.0" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#1A1D1C">30</text>
+<text x="357" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#1A1D1C">华中</text>
+<text x="357" y="242" text-anchor="middle" font-size="10" fill="#6A6760">Q1温差 8.5℃</text>
+<rect x="445" y="138.9" width="26" height="66.1" fill="#D8D6CF"/>
+<text x="458.0" y="133.9" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#1A1D1C">32</text>
+<rect x="475" y="122.3" width="26" height="82.7" fill="#79A897"/>
+<text x="488.0" y="117.3" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#1A1D1C">40</text>
+<rect x="505" y="157.5" width="26" height="47.5" fill="#185C48"/>
+<text x="518.0" y="152.5" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#1A1D1C">23</text>
+<text x="487" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#1A1D1C">西部</text>
+<text x="487" y="242" text-anchor="middle" font-size="10" fill="#6A6760">Q1温差 8.86℃</text>
+<rect x="575" y="143.0" width="26" height="62.0" fill="#D8D6CF"/>
+<text x="588.0" y="138.0" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#1A1D1C">30</text>
+<rect x="605" y="143.0" width="26" height="62.0" fill="#79A897"/>
+<text x="618.0" y="138.0" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#1A1D1C">30</text>
+<rect x="635" y="159.5" width="26" height="45.5" fill="#185C48"/>
+<text x="648.0" y="154.5" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#1A1D1C">22</text>
+<text x="617" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#1A1D1C">华北</text>
+<text x="617" y="242" text-anchor="middle" font-size="10" fill="#6A6760">Q1温差 9.63℃</text>
+<rect x="705" y="182.3" width="26" height="22.7" fill="#D8D6CF"/>
+<text x="718.0" y="177.3" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#1A1D1C">11</text>
+<rect x="735" y="176.1" width="26" height="28.9" fill="#79A897"/>
+<text x="748.0" y="171.1" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#1A1D1C">14</text>
+<rect x="765" y="196.7" width="26" height="8.3" fill="#185C48"/>
+<text x="778.0" y="191.7" text-anchor="middle" font-size="10" font-family="BalabalaNum,sans-serif" fill="#1A1D1C">4</text>
+<text x="747" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#1A1D1C">东北</text>
+<text x="747" y="242" text-anchor="middle" font-size="10" fill="#6A6760">Q1温差 9.36℃</text>
+<line x1="35" y1="205" x2="845" y2="205" stroke="#1A1D1C" stroke-width="1"/></svg></div>
+
+    <div class="temp-strip">
+      <button class="tbtn" onclick="switchGroup(event,'tb','tb-1')"><span class="tr">&lt;8℃</span><span class="tl">极冷早春</span></button>
+      <button class="tbtn active" onclick="switchGroup(event,'tb','tb-2')"><span class="tr">8–15℃</span><span class="tl">28Q1 过渡主力</span></button>
+      <button class="tbtn" onclick="switchGroup(event,'tb','tb-3')"><span class="tr">15–20℃</span><span class="tl">舒适春秋</span></button>
+      <button class="tbtn" onclick="switchGroup(event,'tb','tb-4')"><span class="tr">20–25℃</span><span class="tl">28Q2 初夏爆发</span></button>
+      <button class="tbtn" onclick="switchGroup(event,'tb','tb-5')"><span class="tr">≥25℃</span><span class="tl">28Q2 炎热盛夏</span></button>
+    </div>
+    <div id="tb-1" class="sel-panel" data-grp="tb"><div class="vcard"><div class="vtag">1–2月 华北 / 东北 / 华东早晚</div><div class="vtitle">早春轻羽绒 · 抗菌内衣 · 保暖长裤</div><div class="vdesc"><strong>冠军面料：</strong>20D高密防绒尼龙 + 暖芯科技棉3.0(SORONA) + 170G棉氨抗菌内衣。<br><strong>配货指令：</strong>东北(内衣2.03x)与京东/淘系(羽绒2.6–4.0x)延长早春保暖售卖窗。</div></div></div>
+    <div id="tb-2" class="sel-panel active" data-grp="tb"><div class="vcard good"><div class="vtag">2–3月 华东 / 华中 / 西部 · 4月 东北</div><div class="vtitle">防风便服 · 长袖T · 牛仔长裤 · 春毛衫</div><div class="vdesc"><strong>冠军面料：</strong>风壳贴膜(Recycle) / 柔和尼龙复合皱 + 180g凉茶长袖T + 280G超级纤维空气层 + 轻细坑灯芯绒。<br><strong>配货指令：</strong>洋葱叠穿替代笨重单层摇粒绒，覆盖 9–11℃ 日均温差。</div></div></div>
+    <div id="tb-3" class="sel-panel" data-grp="tb"><div class="vcard"><div class="vtag">1–3月 华南 · 4月 华东 / 华中 / 华北</div><div class="vtitle">长袖T · 泡泡纱廓形衬衫 · 柔弹牛仔 · 轻套装</div><div class="vdesc"><strong>冠军面料：</strong>170G挺括单面 + 皱感泡泡纱/双层竹纤维纱 + 柔弹粗斜纹竹节牛仔。<br><strong>配货指令：</strong>华南 2 月中旬即切入轻薄包，华东/西部切入防风透气单品。</div></div></div>
+    <div id="tb-4" class="sel-panel" data-grp="tb"><div class="vcard good"><div class="vtag">4月 华南 · 5月 华东/华中/西部/华北 · 6月 东北</div><div class="vtitle">短袖T · 凉感防蚊长裤 · 防晒蝉翼丝 · 连衣裙</div><div class="vdesc"><strong>冠军面料：</strong>165g轻凉超级纤维单面 + 砂岩微弹竹节牛仔 + 蝉翼丝2.0(带背带) + CVC烂花裙。<br><strong>配货指令：</strong>全国核心爆发窗，凉感长裤与防晒便服提前 2 周抢占主陈列与直播间。</div></div></div>
+    <div id="tb-5" class="sel-panel" data-grp="tb"><div class="vcard good"><div class="vtag">5–9月 华南(67天) · 6–8月 华东/华中(25–46天)</div><div class="vtitle">凉感速干T · 锦粘珠地 · 高透防晒 · 凉感长裤 · 透气连体衣</div><div class="vdesc"><strong>冠军面料：</strong>原纱凉感(Q-max≥0.18)+UPF50+微孔透湿 + 240g锦粘珠地 + 棉醋酸轻薄牛仔 + 145G云芯棉3.0。<br><strong>配货指令：</strong>华南/华东/华中重仓“防透+高透气+无异味”，常规短裤 SKC 减 20%。</div></div></div>
+  </section>
+
+  <!-- 07 5WHY (Smart Interactive Accordion - Dual Track: Business + VOC Negatives) -->
+  <section id="why5">
+    <div class="sec-head"><span class="sec-num">07</span><h2>九大 5WHY 根因分析：货盘矛盾 × 负面评价双轨深挖</h2></div>
+    <p class="sec-lead">围绕「货盘经营矛盾（01–05）」与「消费者高频负面评价（06–09）」双轨拆解到底层材料与质控根因。默认展开两类首条示范，点击任意卡片或切换分组即可查看完整 5 步推演链。</p>
+
+    <div class="pill-bar" id="whyFilterBar">
+      <button class="sel-btn active" onclick="filterWhyGroup('all', this)">全部 9 条</button>
+      <button class="sel-btn" onclick="filterWhyGroup('biz', this)">货盘与经营矛盾 (01–05)</button>
+      <button class="sel-btn" onclick="filterWhyGroup('voc', this)">消费者负面评价专项 (06–09)</button>
+    </div>
+
+    <div class="why-group" data-whygrp="biz">
+      <div class="why-group-head">
+        <div class="why-group-title">A 组 · 货盘与经营结构矛盾 5WHY（01–05）</div>
+        <span class="pill good">聚焦品类迁移 · 内外背离 · 功能空心</span>
+      </div>
+
+      <details class="why-card" open>
+        <summary class="why-summary"><div class="why-main"><div class="why-q">01 ｜ 为什么 Q2 越热长裤反而连涨（12.6%→15.3%），短裤跌到 55% 售罄？</div><div class="why-ans">→ 破局：压缩常规短裤 20%，放量大地砂岩凉感牛仔与四面弹防蚊攀岩裤，严控洗水异味。</div></div><span class="why-btn-lbl">5WHY 推演 ▾</span></summary>
+        <div class="why-chain">
+          <div class="why-step"><div class="wl">WHY 1</div>盛夏天数暴涨，长裤占比反超短裤连涨 3 年。</div>
+          <div class="why-step"><div class="wl">WHY 2</div>防晒+防蚊+强空调+防磕碰四场景叠加，短裤无法通穿。</div>
+          <div class="why-step"><div class="wl">WHY 3</div>轻薄凉感牛仔/四面弹同时解决了凉、防晒、防蚊。</div>
+          <div class="why-step"><div class="wl">WHY 4</div>旧企划给短裤留过多 SKC，棉醋酸牛仔仅下 11 万件。</div>
+          <div class="why-step"><div class="wl">WHY 5</div>夏季下装已从“露肤散热”升级为“物理防护+接触制冷”。</div>
+        </div>
+      </details>
+
+      <details class="why-card">
+        <summary class="why-summary"><div class="why-main"><div class="why-q">02 ｜ 为什么外部 Q2 T 恤连涨（抖音 15.5%），巴拉短袖 T 份额却连降且 180g 凉茶售罄仅 60%？</div><div class="why-ans">→ 破局：170G 强制升紧度防透与色牢度；180g 衍生 165g 轻凉版下沉主价带；扩 240g 锦粘珠地。</div></div><span class="why-btn-lbl">5WHY 推演 ▾</span></summary>
+        <div class="why-chain">
+          <div class="why-step"><div class="wl">WHY 1</div>外部大盘涨而我司短 T 跌至 24.2%，180g 凉茶售罄偏低。</div>
+          <div class="why-step"><div class="wl">WHY 2</div>1.5 亿主力 170G 占 Q2 负面榜首（88条太透/褪色），拉低复购。</div>
+          <div class="why-step"><div class="wl">WHY 3</div>180g 凉茶口碑封神（仅5负面/退8%），但略厚且定价偏高。</div>
+          <div class="why-step"><div class="wl">WHY 4</div>低价走量盘牺牲防透，科技升级盘缺轻量与价格梯度。</div>
+          <div class="why-step"><div class="wl">WHY 5</div>缺少“165-175g 轻凉防透+高色牢度+合理倍率”全民大底座。</div>
+        </div>
+      </details>
+
+      <details class="why-card">
+        <summary class="why-summary"><div class="why-main"><div class="why-q">03 ｜ 为什么 26Q1 摇粒绒（4.5折/退46%）与部分毛衫高退货，27Q1 仍惯性下超百万件？</div><div class="why-ans">→ 破局：建立“折率×退货×VOC”熔断门槛；砍 250G 摇粒绒，换风壳贴膜、轻细灯芯绒与 280G 超级纤维空气层。</div></div><span class="why-btn-lbl">5WHY 推演 ▾</span></summary>
+        <div class="why-chain">
+          <div class="why-step"><div class="wl">WHY 1</div>250G 摇粒绒占 Q1 面料负面 45.6%(104条)，27Q1 仍下 36 万件。</div>
+          <div class="why-step"><div class="wl">WHY 2</div>实物薄软塌+异味违背早春保暖预期；纯棉毛衫易起球。</div>
+          <div class="why-step"><div class="wl">WHY 3</div>单层薄摇粒绒北方不抗风、南方显闷；四面弹空气层退 43.8%。</div>
+          <div class="why-step"><div class="wl">WHY 4</div>复盘被“94.7% 高售罄”误导，忽略它是 4.5 折清仓换来的。</div>
+          <div class="why-step"><div class="wl">WHY 5</div>面料库复购缺少「折率 × 净退货 × VOC 负面」三指标联合熔断。</div>
+        </div>
+      </details>
+
+      <details class="why-card">
+        <summary class="why-summary"><div class="why-main"><div class="why-q">04 ｜ 为什么蝉翼丝防晒封神（售罄87%/8折）仍有 10% 透气退货，75D 机械弹退货归因达 26%？</div><div class="why-ans">→ 破局：清退 75D 与 460T；推微孔高透蝉翼丝 2.0(带背带) + 柔和尼龙复合皱 + 热区镂空针织 + 凯赛泰纶®510。</div></div><span class="why-btn-lbl">5WHY 推演 ▾</span></summary>
+        <div class="why-chain">
+          <div class="why-step"><div class="wl">WHY 1</div>75D 机械弹 26% 退货骂薄透，蝉翼丝 10% 退货骂不透气。</div>
+          <div class="why-step"><div class="wl">WHY 2</div>家长底线是“防晒但绝不捂痱子”，抖音话术推高预期。</div>
+          <div class="why-step"><div class="wl">WHY 3</div>高密物理遮光与高透气天然互斥，30℃+ 湿热排汽偏慢。</div>
+          <div class="why-step"><div class="wl">WHY 4</div>验收只盯静态 UPF50+，缺动态出汗透湿率体感测试。</div>
+          <div class="why-step"><div class="wl">WHY 5</div>停留在物理遮光 1.0，未切换“原纱抗UV+微孔透湿”2.0 平台。</div>
+        </div>
+      </details>
+
+      <details class="why-card">
+        <summary class="why-summary"><div class="why-main"><div class="why-q">05 ｜ 为什么 27Q2 裙类下单 252 万件功能吊牌率仅 25%，且内外大盘连年下滑？</div><div class="why-ans">→ 破局：公主裙切水溶蕾丝 + 凉感天丝防扎里布；轻松裙推皱感泡泡纱 + 微褶棉麻 + CVC 烂花，吊牌冲 60%+。</div></div><span class="why-btn-lbl">5WHY 推演 ▾</span></summary>
+        <div class="why-chain">
+          <div class="why-step"><div class="wl">WHY 1</div>巴拉 Q2 裙装连跌至 11.0%(售罄63%)，淘/抖同跌。</div>
+          <div class="why-step"><div class="wl">WHY 2</div>网纱扎肤闷热、浅色走光、机洗起皱三大日常痛点无解。</div>
+          <div class="why-step"><div class="wl">WHY 3</div>27Q2 日常裙 75% 无功能吊牌，高度依赖普通硬网纱。</div>
+          <div class="why-step"><div class="wl">WHY 4</div>研发预算偏重 T 恤与户外，裙装被当成纯拍照颜值款。</div>
+          <div class="why-step"><div class="wl">WHY 5</div>纯颜值裙在日常场景正被“凉感 T + 防蚊阔腿裤”替代。</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="why-group" data-whygrp="voc">
+      <div class="why-group-head">
+        <div class="why-group-title warn">B 组 · 消费者负面评价专项 5WHY 与三源对策方案（06–09 · 结合材料号 × WOW趋势 × 27企划框架）</div>
+        <span class="pill warn">每条均附 2 套可拍板建议方案（主力稳妥 A + 趋势引领 B）</span>
+      </div>
+
+      <details class="why-card voc-why" open>
+        <summary class="why-summary"><div class="why-main"><div class="why-q">06 ｜ 【薄透负面】为什么夏季主力 T 恤与长裤集中爆发「太透 / 太薄」（Q2 占 21.6% · 长裤面料退货 24.6%）？</div><div class="why-ans">→ 方案：A. 三联富钛 FULLTI® 防透纱 + 165g 轻凉底座（主力稳妥）；B. 微孔高透蝉翼 2.0 + 激光砂岩凉感丹宁替 75D（趋势突破）。</div></div><span class="why-btn-lbl">5WHY + 方案 ▾</span></summary>
+        <div class="why-chain">
+          <div class="why-step"><div class="wl">WHY 1</div>Q2 太透(64条)+太薄(36条)占 21.6%；长裤面料退货 24.6% 超半数骂薄透。</div>
+          <div class="why-step"><div class="wl">WHY 2</div>家长要“薄凉不闷汗”，但极度介意透出内衣/纸尿裤、没筋骨显廉价。</div>
+          <div class="why-step"><div class="wl">WHY 3</div>170G 速干与 75D 机械弹为控成本压低织物紧度，普通纤维遇强光/出汗透光骤升。</div>
+          <div class="why-step"><div class="wl">WHY 4</div>研发验收仅卡克重与干态手感，浅白/浅粉等高危浅色缺“遮蔽率”硬指标。</div>
+          <div class="why-step"><div class="wl">WHY 5</div>底盘停留在“减克重换凉快”的粗放路线，未用防透纤维与高密轻结构解耦薄与透。</div>
+        </div>
+        <div class="why-sols">
+          <div class="why-sols-hdr"><span>对应落地方案（融合：专业材料号 × WOW 28SS 趋势 × 27 自然年企划框架）</span><span class="muted">绿色=主力规模推荐 · 琥珀=趋势溢价突破</span></div>
+          <div class="sol-grid">
+            <div class="sol-card">
+              <div class="sol-title">方案 A（推荐·主力稳妥）｜三联富钛防透纱 + 165g 轻凉超级纤维底座</div>
+              <div class="sol-srcs">
+                <span class="src-chip mp">材料号·三联新材料：富钛 FULLTI® / FUTIMERE™ 原纱防透汗无痕</span>
+                <span class="src-chip m27">27框架·储备一代：速干凉感TEE(COOLMAX) &amp; 巴拉T</span>
+                <span class="src-chip m27">27框架·开发一代：棉棉家族·棉小章(魏桥亚微米镶嵌纺)</span>
+              </div>
+              <div class="sol-body">170G 吸湿速干切入三联富钛原纱（芯部高浓纳米 TiO₂ 强散射遮光，湿态汗无痕不透底）；180g 凉茶衍生 165g 轻凉版承接主走量带；浅色大货增设“强光+湿态遮蔽率”强制验货卡点。</div>
+            </div>
+            <div class="sol-card alt">
+              <div class="sol-title">方案 B（趋势突破·高溢价下装）｜微孔高透性能尼龙 + 砂岩凉感丹宁替 75D</div>
+              <div class="sol-srcs">
+                <span class="src-chip mp">材料号·NTMT：环谷无电制冷 &amp; 凯赛泰纶®510 生物基原纱防晒</span>
+                <span class="src-chip wow">WOW 28SS：《野游人生》微透性能尼龙 /《牛仔色盘Ⅰ》脆饼沙褐</span>
+                <span class="src-chip m27">27框架·开发一代：可收纳轻外搭(10D东丽/台华) &amp; 万磨裤(待补)</span>
+              </div>
+              <div class="sol-body">清退 75D 轻量机械弹；防晒便服与轻外搭切微孔高透蝉翼丝 2.0 + 柔和尼龙复合皱；中大童夏季长裤扩量棉天丝/棉醋酸大地砂岩凉感牛仔，用物理防透结构+接触制冷承接长裤红利。</div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="why-card voc-why">
+        <summary class="why-summary"><div class="why-main"><div class="why-q">07 ｜ 【水洗负面】为什么「易皱 / 褪色 / 缩水」（Q2 占 24.1% · 激增 2.5 倍）成为老客复购杀手？</div><div class="why-ans">→ 方案：A. 亨斯迈高牢度 + 赛络纺控缩结构 + 5 次机洗企标（全盘底座）；B. 皱感泡泡纱/微褶棉麻 + 自苏醒丝免熨（裙衬破局）。</div></div><span class="why-btn-lbl">5WHY + 方案 ▾</span></summary>
+        <div class="why-chain">
+          <div class="why-step"><div class="wl">WHY 1</div>Q2 易皱(50)+褪色(45)+缩水(17)=112 条占 24.1%，短 T 独占 70 条，集中抱怨“洗一次就旧”。</div>
+          <div class="why-step"><div class="wl">WHY 2</div>童装高频流汗日洗日晒、家庭多用机洗烘干，一次发灰起皱或缩短直接劝退复购。</div>
+          <div class="why-step"><div class="wl">WHY 3</div>主力平纹纯棉/棉混纺缺固色与免熨整理；120g 网眼等松散组织预缩不足纬缩超标。</div>
+          <div class="why-step"><div class="wl">WHY 4</div>送检仅测标准 1 次轻柔手洗，与家庭 5–10 次普通机洗+暴晒工况严重脱节。</div>
+          <div class="why-step"><div class="wl">WHY 5</div>品控仍停留在“首穿吊牌卖相”，未建立童装“10 次洗护生命周期保型保色”企标。</div>
+        </div>
+        <div class="why-sols">
+          <div class="why-sols-hdr"><span>对应落地方案（融合：专业材料号 × WOW 28SS 趋势 × 27 自然年企划框架）</span><span class="muted">绿色=主力规模推荐 · 琥珀=趋势溢价突破</span></div>
+          <div class="sol-grid">
+            <div class="sol-card">
+              <div class="sol-title">方案 A（推荐·品质护城河）｜亨斯迈高牢度固色 + 赛络纺/密织控缩 + 5 次机洗红线</div>
+              <div class="sol-srcs">
+                <span class="src-chip mp">材料号·段工谈材料/NTMT：赛络纺紧密高固色 &amp; 莱赛尔织密控缩(≤2%)</span>
+                <span class="src-chip m27">27框架·储备一代：软软牛仔/运动裤(亨斯迈高牢度染料)</span>
+                <span class="src-chip m27">27框架·基础迭代：严控色牢度与缩水护城河 &amp; 玩具连体衣(待补)</span>
+              </div>
+              <div class="sol-body">145G/170G 主力针织与牛仔全线导入亨斯迈高牢度活性染料；120g 透气网眼与莱赛尔家居服靠织密+预缩整理把缩水锁死在 ≤3%，大货验收标准由 1 次手洗升级为 5 次家庭机洗模拟。</div>
+            </div>
+            <div class="sol-card alt">
+              <div class="sol-title">方案 B（趋势突破·天然免熨）｜皱感泡泡纱 + 微褶棉麻 + 自苏醒丝回复肌理</div>
+              <div class="sol-srcs">
+                <span class="src-chip mp">材料号·三联/NTMT：自苏醒丝 SELFWAKEUP™ 抗皱回复 &amp; 兰精零碳天丝</span>
+                <span class="src-chip wow">WOW 28SS：《面料白皮书》糖果皱感泡泡纱 /《环岛假日》微褶棉麻</span>
+                <span class="src-chip m27">27框架·储备/开发一代：乐园公主裙(防透抗皱专利) &amp; 轻松裙/廓形衬衫(待补)</span>
+              </div>
+              <div class="sol-body">用“肌理免熨”替代死磕平纹压烫：夏季衬衫与美美轻松裙全面切皱感泡泡纱、双层竹纤维纱与微褶棉麻，洗后天然凹凸不贴肤无需熨烫，同步将裙类功能吊牌由 25% 拉升至 60%+。</div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="why-card voc-why">
+        <summary class="why-summary"><div class="why-main"><div class="why-q">08 ｜ 【耐久负面】为什么春季「起球 / 易变形」（Q1 占 17.5% · 毛衫占 71.9%）一穿就炸差评？</div><div class="why-ans">→ 方案：A. 280G 超级纤维空气层 + 紧密赛络纺/SORONA 保型纱（主力清退起球）；B. 兰精零碳天丝细针毛衫 + 轻细灯芯绒替摇粒绒（趋势溢价）。</div></div><span class="why-btn-lbl">5WHY + 方案 ▾</span></summary>
+        <div class="why-chain">
+          <div class="why-step"><div class="wl">WHY 1</div>Q1 起球(31)+易变形(9)占 17.5%，毛衫中占比高达 71.9%；四面弹空气层退 43.8%。</div>
+          <div class="why-step"><div class="wl">WHY 2</div>儿童滑梯、书包肩带与爬行摩擦极高频，对“穿一两次起毛球、领口松垮”零容忍。</div>
+          <div class="why-step"><div class="wl">WHY 3</div>常规环锭纺短纤毛羽多、低捻仿貂毛抱合力差、传统氨纶洗后回弹疲劳快。</div>
+          <div class="why-step"><div class="wl">WHY 4</div>选料偏重货架“初摸软糯蓬松”，用低捻弱捻纱线换手软却牺牲了耐磨耐洗度。</div>
+          <div class="why-step"><div class="wl">WHY 5</div>仍沿用成人静态起球测试标准，缺少针对童装高频摩擦部位的抗起球企标门槛。</div>
+        </div>
+        <div class="why-sols">
+          <div class="why-sols-hdr"><span>对应落地方案（融合：专业材料号 × WOW 28SS 趋势 × 27 自然年企划框架）</span><span class="muted">绿色=主力规模推荐 · 琥珀=趋势溢价突破</span></div>
+          <div class="sol-grid">
+            <div class="sol-card">
+              <div class="sol-title">方案 A（推荐·主力刮骨换代）｜超级纤维空气层 + 紧密赛络纺 &amp; SORONA® 生物基弹力</div>
+              <div class="sol-srcs">
+                <span class="src-chip mp">材料号·三联/段工：SORONA® 索捻丝 S800 保型弹力 &amp; 紧密赛络纺降毛羽</span>
+                <span class="src-chip m27">27框架·研究/储备一代：黑标羊毛衫(Woolmark) / 巴拉T保型 / 云朵毛衫</span>
+                <span class="src-chip m27">27框架·基础迭代：严控起毛起球痛点 &amp; 软弹裤(待补)</span>
+              </div>
+              <div class="sol-body">280G 超级纤维空气层(退5.3%)全面替换四面弹空气层；砍掉近 60w 低效腈涤棉与环锭纺精梳棉毛衫，集中转紧密赛络纺与抗起球腈纶尼龙羊毛优化版，设儿童高频摩擦位抗起球 ≥4 级红线。</div>
+            </div>
+            <div class="sol-card alt">
+              <div class="sol-title">方案 B（趋势突破·高触感替代）｜兰精零碳天丝细针毛衫 + 轻细坑灯芯绒/丝绒</div>
+              <div class="sol-srcs">
+                <span class="src-chip mp">材料号·NTMT/从材料到纺织品：兰精零碳天丝细针纱 &amp; 东丽 3GT 无氨高弹</span>
+                <span class="src-chip wow">WOW 28SS：《面料白皮书》轻盈丝绒/轻量细坑灯芯绒 &amp;《触见原生》花纱</span>
+                <span class="src-chip m27">27框架·开发一代：植物小软衣(兰精背书企标) &amp; 软弹裤</span>
+              </div>
+              <div class="sol-body">放大 27Q2 已验证的 2/40Nm 生态黏胶/零碳天丝轻薄针织毛衫，拉升毛织吊牌(26%→55%+)；用轻盈丝绒与轻量细坑灯芯绒承接被砍掉的 250G 摇粒绒份额，兼顾复古绒感与耐磨保型。</div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="why-card voc-why">
+        <summary class="why-summary"><div class="why-main"><div class="why-q">09 ｜ 【异味与渠道放大】为什么「化工异味 / 钻绒」（54条）叠加抖音高负面（57.1%）与高退货（74.1%）同步爆发？</div><div class="why-ans">→ 方案：A. 400 项化学管控 + 生物基抗菌除味 + 抖音爆款三项复检（立即止血）；B. 无氟 C0/ePE 膜 + 热区镂空去重味涂层（源头治本）。</div></div><span class="why-btn-lbl">5WHY + 方案 ▾</span></summary>
+        <div class="why-chain">
+          <div class="why-step"><div class="wl">WHY 1</div>异味共 54 条（羽绒服占 34.4%、50D 四面弹/牛仔批次发臭），抖音以 12.4% 常规声量贡献 57.1% 负面与 74.1% 退货。</div>
+          <div class="why-step"><div class="wl">WHY 2</div>母婴童装家长对“洗两遍仍有刺鼻化工味”极度恐慌，直播间高话术更放大开箱落差。</div>
+          <div class="why-step"><div class="wl">WHY 3</div>旺季追单赶工时，牛仔洗水/烫膜防绒助剂未充分中和且省略静置散味，密闭袋直发终端。</div>
+          <div class="why-step"><div class="wl">WHY 4</div>大货放行只认首样理化检测（甲醛/pH 合格），缺感官嗅辨抽检与追单批次复检。</div>
+          <div class="why-step"><div class="wl">WHY 5</div>“首样合格即放行”的静态品控已跟不上内容电商脉冲爆单下的大货批次波动风险。</div>
+        </div>
+        <div class="why-sols">
+          <div class="why-sols-hdr"><span>对应落地方案（融合：专业材料号 × WOW 28SS 趋势 × 27 自然年企划框架）</span><span class="muted">绿色=主力规模推荐 · 琥珀=趋势溢价突破</span></div>
+          <div class="sol-grid">
+            <div class="sol-card">
+              <div class="sol-title">方案 A（推荐·合规止血）｜400 项管控 + 生物基抗菌除味 + 抖音爆款三项前置复检</div>
+              <div class="sol-srcs">
+                <span class="src-chip mp">材料号·NTMT面料黑科技峰会：生物酶复合抗菌除味 &amp; 植物抑味整理</span>
+                <span class="src-chip m27">27框架·储备一代：合规基线(400项化学管控/ITS/百草低敏)</span>
+                <span class="src-chip m27">27框架·研究/储备一代：黑标/玩具羽绒(广检A类清洁度1000+/1500+)</span>
+              </div>
+              <div class="sol-body">洗水/染整厂写入“开袋嗅辨异味一票否决”并保留散味工序；羽绒切 20D 高密防绒尼龙 + 广检 A 类高清洁度除味；抖音爆款大货追单前置“防透 / 除味 / 透气”三项实物复检后放行。</div>
+            </div>
+            <div class="sol-card alt">
+              <div class="sol-title">方案 B（趋势突破·源头无味）｜无氟 C0/ePE 膜 + 蜂窝热区透气结构去重味涂层</div>
+              <div class="sol-srcs">
+                <span class="src-chip mp">材料号·NTMT/从材料到纺织品：UNIFI Resist 2.0 / 陶氏 C0 / eVent 无氟膜 &amp; 三沐相变锦纶</span>
+                <span class="src-chip wow">WOW 28SS：《无畏岩途》GORE-TEX ePE 无氟膜 /《破风行迹》热区蜂窝镂空</span>
+                <span class="src-chip m27">27框架·开发一代：幼儿园功能(江南大学热湿舒适评级) &amp; 超柔棉服(SORONA 3.0)</span>
+              </div>
+              <div class="sol-body">用原纱无氟防水、物理微孔与热区蜂窝镂空替代重溶剂涂层与老旧烫膜，从源头杜绝化工味残留与 30℃+ 闷汗发馊，并把“无氟环保 + 动态热湿透气”转化为抖音直播可视化卖点。</div>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 08 SCENE CHAMPION MATRIX (Interactive Scene Pills) -->
+  <section id="matrix">
+    <div class="sec-head"><span class="sec-num">08</span><h2>五大场景 × 温度带：冠军面料交互矩阵</h2></div>
+    <p class="sec-lead">点击切换五大核心场景，一屏看清从春季 8℃ 到盛夏 ≥25℃ 的唯一冠军平台面料与红线禁用料。</p>
+
+    <div class="pill-bar">
+      <button class="sel-btn active" onclick="switchGroup(event,'sc','sc-1')">校园日常</button>
+      <button class="sel-btn" onclick="switchGroup(event,'sc','sc-2')">运动户外</button>
+      <button class="sel-btn" onclick="switchGroup(event,'sc','sc-3')">出游防护</button>
+      <button class="sel-btn" onclick="switchGroup(event,'sc','sc-4')">节庆高光</button>
+      <button class="sel-btn" onclick="switchGroup(event,'sc','sc-5')">居家婴童</button>
+    </div>
+
+    <div id="sc-1" class="sel-panel active" data-grp="sc">
+      <div class="grid-4">
+        <div class="vcard"><div class="vtag">8–15℃ (28Q1)</div><div class="vtitle">180g凉茶长T + 超级纤维空气层</div><div class="vdesc">配棉超级纤维斜纹牛仔，兼顾耐洗保型与低退货(&lt;6%)。</div></div>
+        <div class="vcard"><div class="vtag">15–20℃ (春/初夏)</div><div class="vtitle">泡泡纱/竹纤维衬衫 + 柔弹牛仔</div><div class="vdesc">190g轻磨毛单面 + 双层竹纤维纱布，免熨透气。</div></div>
+        <div class="vcard good"><div class="vtag">20–25℃ / ≥25℃ (28Q2)</div><div class="vtitle">170G防透2.0 + 165g轻凉 + 锦粘珠地</div><div class="vdesc">下装配砂岩竹节/棉醋酸轻薄牛仔 + 易去污功能T。</div></div>
+        <div class="vcard warn"><div class="vtag warn">红线禁用</div><div class="vtitle">280G四面弹空气层 · 无防透浅单面</div><div class="vdesc">同步淘汰易起球 32S/2 纯棉精梳环锭纺毛衫。</div></div>
+      </div>
+    </div>
+    <div id="sc-2" class="sel-panel" data-grp="sc">
+      <div class="grid-4">
+        <div class="vcard"><div class="vtag">8–15℃ (28Q1)</div><div class="vtitle">风壳贴膜(Recycle) + 无氟轻软壳</div><div class="vdesc">搭微小网格化纤与锦纶耐磨四面弹长裤。</div></div>
+        <div class="vcard"><div class="vtag">15–20℃ (春/初夏)</div><div class="vtitle">风壳斜纹贴膜 + 135G轻空棉</div><div class="vdesc">配棉感锦纶四面弹运动裤，轻盈速干。</div></div>
+        <div class="vcard good"><div class="vtag">20–25℃ / ≥25℃ (28Q2)</div><div class="vtitle">热区镂空速干T + 攀岩万磨裤</div><div class="vdesc">COOLMAX/轻空棉加腋下镂空；0.3消光格尼龙配膝部耐磨补强。</div></div>
+        <div class="vcard warn"><div class="vtag warn">红线禁用</div><div class="vtitle">250G抗静电摇粒绒(退46%)</div><div class="vdesc">严查未除味批次四面弹，化工异味零容忍。</div></div>
+      </div>
+    </div>
+    <div id="sc-3" class="sel-panel" data-grp="sc">
+      <div class="grid-4">
+        <div class="vcard"><div class="vtag">8–15℃ (28Q1)</div><div class="vtitle">20D亲肤防绒轻羽绒 / 暖芯棉3.0</div><div class="vdesc">SORONA 可机洗轻暖，防钻绒与除味双升级。</div></div>
+        <div class="vcard"><div class="vtag">15–20℃ (春/初夏)</div><div class="vtitle">10D超轻可收纳 + 柔和尼龙复合皱</div><div class="vdesc">C0 无氟防泼水，解决早晚温差便携收纳。</div></div>
+        <div class="vcard good"><div class="vtag">20–25℃ / ≥25℃ (28Q2)</div><div class="vtitle">微孔高透蝉翼丝2.0 + 钛纤云柔丝</div><div class="vdesc">配内置便携背带 + 凯赛泰纶®510 生物基原纱 UPF50+。</div></div>
+        <div class="vcard warn"><div class="vtag warn">红线禁用</div><div class="vtitle">75D轻量机械弹 · 460T起皱尼龙</div><div class="vdesc">两者退货分别达 26%(面料归因) 与 39.7%，全面清退。</div></div>
+      </div>
+    </div>
+    <div id="sc-4" class="sel-panel" data-grp="sc">
+      <div class="grid-4">
+        <div class="vcard"><div class="vtag">8–15℃ (28Q1)</div><div class="vtitle">355G香风花呢 + 抗起球羊毛混纺</div><div class="vdesc">香风花呢 26Q1 售罄 89.3%，兼顾挺括与低退货。</div></div>
+        <div class="vcard"><div class="vtag">15–20℃ (春/初夏)</div><div class="vtitle">零碳天丝春毛衫 + 水溶蕾丝裙</div><div class="vdesc">外层轻奢镂空蕾丝，内衬切换亲肤天丝防扎里布。</div></div>
+        <div class="vcard good"><div class="vtag">20–25℃ / ≥25℃ (28Q2)</div><div class="vtitle">CVC烂花 + 皱感泡泡纱 + 微褶棉麻</div><div class="vdesc">CVC 烂花售罄 91.2%；叠穿防透抗皱棉天丝轻裙。</div></div>
+        <div class="vcard warn"><div class="vtag warn">红线禁用</div><div class="vtitle">44%腈涤棉毛衫 · 无里布硬网纱</div><div class="vdesc">严控低售罄(66%)与无功能吊牌纯颜值裙。</div></div>
+      </div>
+    </div>
+    <div id="sc-5" class="sel-panel" data-grp="sc">
+      <div class="grid-4">
+        <div class="vcard"><div class="vtag">8–15℃ (28Q1)</div><div class="vtitle">170G棉氨抗菌HOME + 云芯棉3.0</div><div class="vdesc">国标 A 类低敏，承接京东/唯品高囤货需求。</div></div>
+        <div class="vcard"><div class="vtag">15–20℃ (春/初夏)</div><div class="vtitle">60S超柔棉拉架 + 植物小软衣</div><div class="vdesc">60S 超柔棉拉架 26Q1 退货仅 3.1%，兰精天丝背书。</div></div>
+        <div class="vcard good"><div class="vtag">20–25℃ / ≥25℃ (28Q2)</div><div class="vtitle">145G云芯棉3.0 + 控缩透气网眼</div><div class="vdesc">180G莫代尔30D + 120g控缩网眼提花 + 百草低敏棉。</div></div>
+        <div class="vcard warn"><div class="vtag warn">红线禁用</div><div class="vtitle">高退货移圈浮雕提花 · 未控缩网眼</div><div class="vdesc">移圈浮雕提花退货 34.9%，重点锁死婴童水洗缩水率。</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 28Q1 / 28Q2 EXECUTION -->
+  <section id="action28">
+    <div class="sec-head"><span class="sec-num">09</span><h2>重点输出：28Q1 / 28Q2 执行仪表盘（含针·梭·牛·毛四维拆分）</h2></div>
+    <p class="sec-lead">先看全季四代研发路线与跨季总纲，再按面料部<strong>针织 / 梭织 / 牛仔 / 毛织</strong>四大织造组直接领任务——基准体量严格对齐 27PLM 原生「面种」字段。</p>
+
+    <div class="chart-box"><svg viewBox="0 0 850 192" width="100%" style="display:block;max-width:850px;"><text x="10" y="20" font-size="12.5" font-weight="700" fill="#1A1D1C">28Q1 / 28Q2 四代商品群研发与锁价关键路线图</text>
+<line x1="155" y1="34" x2="155" y2="184" stroke="#E4E2DA" stroke-width="1"/>
+<text x="240.0" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6A6760">2026-12 锁价</text>
+<line x1="325" y1="34" x2="325" y2="184" stroke="#E4E2DA" stroke-width="1"/>
+<text x="410.0" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6A6760">2027 Q1 打样/企标</text>
+<line x1="495" y1="34" x2="495" y2="184" stroke="#E4E2DA" stroke-width="1"/>
+<text x="580.0" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6A6760">2027 Q2 锁坯/测款</text>
+<line x1="665" y1="34" x2="665" y2="184" stroke="#E4E2DA" stroke-width="1"/>
+<text x="750.0" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6A6760">2027 Q3 28SS定版</text>
+<text x="10" y="73" font-size="11" font-weight="700" fill="#1A1D1C">研究一代 · 引领</text>
+<rect x="331.0" y="60" width="498.0" height="20" fill="#144C3B" fill-opacity="0.16" stroke="#144C3B" stroke-width="1.2"/>
+<text x="339.0" y="73" font-size="10.5" fill="#1A1D1C">黑标生物基防晒 / 相变调温 / 羊毛T <tspan fill="#6A6760">(东华·凯赛·东丽)</tspan></text>
+<text x="10" y="105" font-size="11" font-weight="700" fill="#1A1D1C">储备一代 · 心智</text>
+<rect x="161.0" y="92" width="421.5" height="20" fill="#2D755E" fill-opacity="0.16" stroke="#2D755E" stroke-width="1.2"/>
+<text x="169.0" y="105" font-size="10.5" fill="#1A1D1C">170G防透2.0 / 165g轻凉 / 锦粘珠地 / 砂岩牛仔 <tspan fill="#6A6760">(魏桥·COOLMAX·兰精)</tspan></text>
+<text x="10" y="137" font-size="11" font-weight="700" fill="#1A1D1C">开发一代 · 迭代</text>
+<rect x="161.0" y="124" width="413.0" height="20" fill="#628E7E" fill-opacity="0.16" stroke="#628E7E" stroke-width="1.2"/>
+<text x="169.0" y="137" font-size="10.5" fill="#1A1D1C">蝉翼丝2.0 / 泡泡纱裙 / 5个待补系列企标 <tspan fill="#6A6760">(台华·江南·天纺标)</tspan></text>
+<text x="10" y="169" font-size="11" font-weight="700" fill="#1A1D1C">基础迭代 · 引流</text>
+<rect x="161.0" y="156" width="583.0" height="20" fill="#9C7324" fill-opacity="0.16" stroke="#9C7324" stroke-width="1.2"/>
+<text x="169.0" y="169" font-size="10.5" fill="#1A1D1C">12月锁棉与天丝底盘 / 质检红线熔断 <tspan fill="#6A6760">(核心织厂集采)</tspan></text></svg></div>
+    <div class="chart-box"><svg viewBox="0 0 885 220" width="100%" style="display:block;max-width:885px;"><text x="10" y="20" font-size="12" font-weight="700" fill="#1A1D1C">27PLM 针·梭·牛·毛 四维下单结构（Q1 1,153w vs Q2 2,514w）</text>
+<text x="10" y="34" font-size="9.8" fill="#6A6760">灰=27Q1春季占比 · 彩条=27Q2夏季占比（按 PLM 原生「面种」字段）</text>
+<line x1="455" y1="8" x2="455" y2="215" stroke="#E4E2DA" stroke-width="1"/>
+<text x="10" y="62" font-size="11" font-weight="700" fill="#1A1D1C">针织 Knit</text>
+<rect x="118" y="49" width="138.3" height="8" fill="#CECCC4"/>
+<rect x="118" y="58" width="171.6" height="9" fill="#185C48"/>
+<text x="295.6" y="63" font-size="9.6" font-family="BalabalaNum,sans-serif" fill="#3D403E">Q1 46.1%(532w) / <tspan font-weight="700" fill="#185C48">Q2 57.2%(1439w)</tspan></text>
+<text x="10" y="94" font-size="11" font-weight="700" fill="#1A1D1C">梭织 Woven</text>
+<rect x="118" y="81" width="67.5" height="8" fill="#CECCC4"/>
+<rect x="118" y="90" width="82.8" height="9" fill="#3E7A66"/>
+<text x="206.8" y="95" font-size="9.6" font-family="BalabalaNum,sans-serif" fill="#3D403E">Q1 22.5%(260w) / <tspan font-weight="700" fill="#3E7A66">Q2 27.6%(694w)</tspan></text>
+<text x="10" y="126" font-size="11" font-weight="700" fill="#1A1D1C">牛仔 Denim</text>
+<rect x="118" y="113" width="36.9" height="8" fill="#CECCC4"/>
+<rect x="118" y="122" width="29.4" height="9" fill="#567D9A"/>
+<text x="160.9" y="127" font-size="9.6" font-family="BalabalaNum,sans-serif" fill="#3D403E">Q1 12.3%(142w) / <tspan font-weight="700" fill="#567D9A">Q2 9.8%(248w)</tspan></text>
+<text x="10" y="158" font-size="11" font-weight="700" fill="#1A1D1C">毛织 Sweater</text>
+<rect x="118" y="145" width="39.9" height="8" fill="#CECCC4"/>
+<rect x="118" y="154" width="1.2" height="9" fill="#9C7324"/>
+<text x="163.9" y="159" font-size="9.6" font-family="BalabalaNum,sans-serif" fill="#3D403E">Q1 13.3%(154w) / <tspan font-weight="700" fill="#9C7324">Q2 0.4%(10w)</tspan></text>
+<text x="10" y="190" font-size="11" font-weight="700" fill="#1A1D1C">其他(内裤/文胸)</text>
+<rect x="118" y="177" width="17.4" height="8" fill="#CECCC4"/>
+<rect x="118" y="186" width="14.7" height="9" fill="#8E8B82"/>
+<text x="141.4" y="191" font-size="9.6" font-family="BalabalaNum,sans-serif" fill="#3D403E">Q1 5.8%(66w) / <tspan font-weight="700" fill="#8E8B82">Q2 4.9%(124w)</tspan></text>
+<text x="475" y="20" font-size="12" font-weight="700" fill="#1A1D1C">四大织造维度功能吊牌覆盖率（精准定位补课赛道）</text>
+<text x="475" y="34" font-size="9.8" fill="#6A6760">浅=27Q1 · 深=27Q2 · 毛织(Q1 26%)与梭织(55%)严重滞后</text>
+<text x="475" y="62" font-size="11" font-weight="700" fill="#1A1D1C">针织 Knit</text>
+<rect x="572" y="49" width="190" height="8" fill="#F0EFEA"/>
+<rect x="572" y="49" width="100.3" height="8" fill="#B8B5AD"/>
+<rect x="572" y="59" width="190" height="9" fill="#F0EFEA"/>
+<rect x="572" y="59" width="129.0" height="9" fill="#9C7324"/>
+<text x="768" y="64" font-size="9.8" font-family="BalabalaNum,sans-serif" fill="#9C7324">Q1 53% · <tspan font-weight="700">Q2 68%</tspan></text>
+<text x="475" y="100" font-size="11" font-weight="700" fill="#1A1D1C">梭织 Woven</text>
+<rect x="572" y="87" width="190" height="8" fill="#F0EFEA"/>
+<rect x="572" y="87" width="103.4" height="8" fill="#B8B5AD"/>
+<rect x="572" y="97" width="190" height="9" fill="#F0EFEA"/>
+<rect x="572" y="97" width="104.1" height="9" fill="#9C7324"/>
+<text x="768" y="102" font-size="9.8" font-family="BalabalaNum,sans-serif" fill="#9C7324">Q1 54% · <tspan font-weight="700">Q2 55%</tspan></text>
+<text x="475" y="138" font-size="11" font-weight="700" fill="#1A1D1C">牛仔 Denim</text>
+<rect x="572" y="125" width="190" height="8" fill="#F0EFEA"/>
+<rect x="572" y="125" width="183.0" height="8" fill="#B8B5AD"/>
+<rect x="572" y="135" width="190" height="9" fill="#F0EFEA"/>
+<rect x="572" y="135" width="187.9" height="9" fill="#185C48"/>
+<text x="768" y="140" font-size="9.8" font-family="BalabalaNum,sans-serif" fill="#185C48">Q1 96% · <tspan font-weight="700">Q2 99%</tspan></text>
+<text x="475" y="176" font-size="11" font-weight="700" fill="#1A1D1C">毛织 Sweater</text>
+<rect x="572" y="163" width="190" height="8" fill="#F0EFEA"/>
+<rect x="572" y="163" width="49.6" height="8" fill="#B8B5AD"/>
+<rect x="572" y="173" width="190" height="9" fill="#F0EFEA"/>
+<rect x="572" y="173" width="97.9" height="9" fill="#B84A39"/>
+<text x="768" y="178" font-size="9.8" font-family="BalabalaNum,sans-serif" fill="#B84A39">Q1 26% · <tspan font-weight="700">Q2 52%</tspan></text>
+<text x="475" y="208" font-size="9.6" fill="#6A6760">注：牛仔吊牌近 100%；28SS 重点拉升 Q1 毛织(26%→55%+) 与 Q2 梭织(55%→75%+)。</text></svg></div>
+
+    <div class="grid-2">
+      <div class="vcard good">
+        <div>
+          <div class="vtag">28Q1 春季执行总纲（1–3 月 · 过渡 + 倒春寒）</div>
+          <div class="vtitle">扩长T/早春轻羽 · 换风壳/轻绒 · 砍摇粒绒/旧空气层</div>
+          <div class="vdesc" style="margin-top:8px;">
+            <strong>扩：</strong>长袖 T(+15%)、早春轻羽绒/棉服(+25%)；卫衣缩 15%–20%。<br>
+            <strong>换：</strong>风壳贴膜(Recycle)/复合皱 + 180g 凉茶长T + 280G 超级纤维空气层 + 轻细坑灯芯绒。<br>
+            <strong>砍：</strong>250G 单层摇粒绒砍量 ≥60%，停用四面弹空气层与 44% 腈涤棉毛衫。<br>
+            <strong>区：</strong>华南 2 月中旬切轻薄包；东北/华北延长轻羽与抗菌内衣期。
+          </div>
+        </div>
+      </div>
+      <div class="vcard good">
+        <div>
+          <div class="vtag">28Q2 夏季执行总纲（4–6 月 · 盛夏 + 防晒爆发）</div>
+          <div class="vtitle">修T恤大盘 · 扩凉感长裤/蝉翼2.0 · 补裙类功能</div>
+          <div class="vdesc" style="margin-top:8px;">
+            <strong>扩：</strong>凉感长裤(+20%)、防晒便服(+35%)、婴童连体(+15%)；常规短裤缩 20%。<br>
+            <strong>换：</strong>170G 防透 2.0 + 165g 轻凉 T + 240g 锦粘珠地；砂岩凉感牛仔 + 蝉翼丝 2.0(背带) + 泡泡纱/蕾丝裙。<br>
+            <strong>砍：</strong>清退 75D 机械弹与 460T 起皱尼龙；加“无异味+防透度”强制验货卡点。<br>
+            <strong>锁：</strong>趁 26-12 窗口先锁棉/天丝坯布，提前签锦纶长协价。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Knit / Woven / Denim / Sweater Interactive Execution Breakdown -->
+    <div style="margin-top:22px;">
+      <div class="why-group-head" style="margin-top:8px;">
+        <div class="why-group-title">按织造研发组拆分：28Q1 / 28Q2 针 · 梭 · 牛 · 毛 四维执行任务包</div>
+        <span class="pill good">点击下方组别胶囊可切单组 Q1 vs Q2 详细任务单</span>
+      </div>
+      <div class="pill-bar">
+        <button class="sel-btn active" onclick="switchGroup(event,'zsnm','zm-all')">四维总览 (2×2)</button>
+        <button class="sel-btn" onclick="switchGroup(event,'zsnm','zm-knit')">针织组 · Knit (Q1 46% / Q2 57%)</button>
+        <button class="sel-btn" onclick="switchGroup(event,'zsnm','zm-woven')">梭织组 · Woven (Q1 23% / Q2 28%)</button>
+        <button class="sel-btn" onclick="switchGroup(event,'zsnm','zm-denim')">牛仔组 · Denim (Q1 12% / Q2 10%)</button>
+        <button class="sel-btn" onclick="switchGroup(event,'zsnm','zm-sweater')">毛织组 · Sweater (Q1 13% / Q2 0.4%)</button>
+      </div>
+
+      <!-- All 4 overview -->
+      <div id="zm-all" class="sel-panel active" data-grp="zsnm">
+        <div class="grid-2">
+          <div class="vcard good">
+            <div>
+              <div class="vtag">针织组 · KNIT（27Q1 532w · 27Q2 1,439w · 最大盘）</div>
+              <div class="vtitle">修 170G 防透色牢 · 推 165g 轻凉 · 砍摇粒绒与旧空气层</div>
+              <div class="vdesc" style="margin-top:6px;">
+                <strong>28Q1：</strong>长 T 主推 180g 凉茶 + 190g 轻磨毛；280G 超级纤维空气层替四面弹；<strong>250G 摇粒绒砍 ≥60%</strong> 改轻盈丝绒/灯芯绒；内衣锁 170G 抗菌 HOME。<br>
+                <strong>28Q2：</strong>170G 速干升级高支双纱 + 富钛防透与亨斯迈固色；180g 衍生 165g 轻凉版；扩 240g 锦粘珠地与热区镂空速干；120g 网眼锁缩水 ≤3%。
+              </div>
+            </div>
+            <div class="vmetric">锁价与产学研：12月逢低锁棉与粘胶 · 落地魏桥微纳米镶嵌纺</div>
+          </div>
+
+          <div class="vcard good">
+            <div>
+              <div class="vtag">梭织组 · WOVEN（27Q1 260w · 27Q2 694w · 吊牌急需补课）</div>
+              <div class="vtitle">蝉翼 2.0 攻透气 · 泡泡纱/水溶蕾丝救裙衬 · 清退 75D/460T</div>
+              <div class="vdesc" style="margin-top:6px;">
+                <strong>28Q1：</strong>便服主推风壳贴膜(Recycle) + 柔和尼龙复合皱 + ePE 无氟轻软壳；早春羽绒切 20D 防绒尼龙治肤感纺钻绒与异味。<br>
+                <strong>28Q2：</strong>防晒切微孔高透蝉翼丝 2.0(带背带) + 钛纤云柔丝；<strong>清退 75D 机械弹与 460T 硬皱尼龙</strong>；衬衫/裙导入皱感泡泡纱、双层竹纤维纱、水溶蕾丝 + 天丝里布；万磨裤加膝部耐磨。
+              </div>
+            </div>
+            <div class="vmetric">锁价与产学研：提前签锦纶长协 · 凯赛泰纶®510 + 无氟 C0/ePE</div>
+          </div>
+
+          <div class="vcard mid">
+            <div>
+              <div class="vtag mid">牛仔组 · DENIM（27Q1 142w · 27Q2 248w · 吊牌 99% 优等生）</div>
+              <div class="vtitle">承接 Q2 长裤连涨红利 · 切大地砂岩色盘 · 死守洗水无异味</div>
+              <div class="vdesc" style="margin-top:6px;">
+                <strong>28Q1：</strong>稳棉超级纤维斜纹牛仔、柔弹粗斜纹竹节牛仔与棉莱赛尔复古斜纹，全线升级高牢度染料防洗后泛白。<br>
+                <strong>28Q2：</strong>吃掉常规短裤 20% SKC，放量微弹竹节牛仔、棉天丝凉爽抗菌牛仔与棉醋酸轻薄牛仔；导入 WOW《牛仔色盘Ⅰ》<strong>脆饼/沙褐大地砂岩色 + 激光格纹肌理</strong>。
+              </div>
+            </div>
+            <div class="vmetric">红线与锁价：洗水厂“开袋无化工味一票否决”+ 逢低锁天丝/莱赛尔</div>
+          </div>
+
+          <div class="vcard warn">
+            <div>
+              <div class="vtag warn">毛织组 · SWEATER（27Q1 154w · 27Q2 10w · 吊牌仅 26% 重灾区）</div>
+              <div class="vtitle">砍 60w 低效起球毛衫 · 切赛络纺/零碳天丝 · 抗起球 ≥4 级</div>
+              <div class="vdesc" style="margin-top:6px;">
+                <strong>28Q1：</strong>严控 44%腈纶34%涤22%棉(退30%) 与常规环锭纺精梳棉(起球重灾，毛衫负面 72%)；集中转 32S/2 抗起球腈纶尼龙羊毛优化版、紧密赛络纺及生态粘胶/零碳天丝春毛衫。<br>
+                <strong>28Q2：</strong>保持极简精准(0.4%)，聚焦 2/40Nm 生态黏胶零碳天丝空调房薄开衫与 2/60S 赛络纺针织 Polo。
+              </div>
+            </div>
+            <div class="vmetric">硬指标：Q1 吊牌率 26%→55%+ · 抗起球 ≥4 级 · 退货压降至 ≤18%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Single group panels: Knit -->
+      <div id="zm-knit" class="sel-panel" data-grp="zsnm">
+        <div class="grid-2">
+          <div class="vcard good">
+            <div class="vtag">针织组 · 28Q1 春季任务单（27Q1 基准 531.8w · 占 46.1% · 含内裤文胸 66w）</div>
+            <div class="vtitle">长袖T / 卫裤 / 居家内着换代，彻底清掉 250G 摇粒绒</div>
+            <div class="vdesc" style="margin-top:6px;">
+              <strong>扩量平台：</strong>180g 凉茶长袖T(+15%)、280G 超级纤维空气层(售罄85.8%/退5.3%)、170G 抗菌平纹 HOME、60S 超柔棉拉架(退3.1%)。<br>
+              <strong>淘汰替换：</strong>250G 抗静电摇粒绒(36.2w/4.5折/104负面) 砍量 ≥60%，改用轻盈丝绒/细坑灯芯绒；280G 四面弹空气层(退43.8%) 全面清退。<br>
+              <strong>软弹裤补全：</strong>209w 针织裤切 280G 超级纤维空气层与高密棉氨卫衣，收紧普通重磅卫衣 15–20%。
+            </div>
+            <div class="vmetric">Q1 验收：高险针织料占比降 50% · 吊牌率 52.8% → 68%+</div>
+          </div>
+          <div class="vcard good">
+            <div class="vtag">针织组 · 28Q2 夏季任务单（27Q2 基准 1,439.0w · 占 57.2% · 含内裤文胸 124w）</div>
+            <div class="vtitle">打赢短袖 T 1.5 亿保卫战，构建“轻凉不透”全民底座</div>
+            <div class="vdesc" style="margin-top:6px;">
+              <strong>硬伤修补：</strong>170G 吸湿速干(186w/88负面) + 145G 单面(44w) 强制升支数紧度 + 三联富钛 FULLTI® 防透 + 亨斯迈高牢度染料。<br>
+              <strong>爆品扩容：</strong>180g 凉茶衍生 165g 轻凉版下沉主价带；240g 锦粘珠地(售罄75.3%/0负面) 直接扩量；运动 T 导入热区蜂窝镂空结构；婴童锁 145G 云芯棉 3.0。<br>
+              <strong>红线质控：</strong>浅色大货强光湿态防透度必检；120g 网眼提花增设 5 次机洗缩水 ≤3% 红线；停用移圈浮雕提花(退34.9%)。
+            </div>
+            <div class="vmetric">Q2 验收：短T份额回升 ≥25.5% · 170G 薄透褪色负面降 70%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Single group panels: Woven -->
+      <div id="zm-woven" class="sel-panel" data-grp="zsnm">
+        <div class="grid-2">
+          <div class="vcard good">
+            <div class="vtag">梭织组 · 28Q1 春季任务单（27Q1 基准 259.7w · 占 22.5% · 吊牌 54.4%）</div>
+            <div class="vtitle">防风三防便服提速 + 早春轻羽绒根治钻绒与异味</div>
+            <div class="vdesc" style="margin-top:6px;">
+              <strong>主力升级：</strong>风壳贴膜(Recycle，售罄83.2%/74折/退11.5%) 扩量；导入微小网格化纤、柔和微光泽尼龙复合皱与 GORE-TEX ePE / C0 无氟三防轻软壳。<br>
+              <strong>痛点整改：</strong>肤感纺烫膜防绒版(10.5w/退45.6%/32负面) 切换 20D 高密防绒亲肤尼龙 + 广检 A 类除味工艺 + SORONA 暖芯科技棉 3.0。<br>
+              <strong>衬衫/裤装：</strong>双面斜纹 T8 控耐脏；梭织裤导入 205G 轻磨毛防风弹力斜纹。
+            </div>
+            <div class="vmetric">Q1 验收：早春轻羽/防风便服增 25% · 羽绒异味钻绒投诉归零</div>
+          </div>
+          <div class="vcard good">
+            <div class="vtag">梭织组 · 28Q2 夏季任务单（27Q2 基准 693.5w · 占 27.6% · 吊牌 54.8%）</div>
+            <div class="vtitle">防晒蝉翼 2.0 封神放大 + 泡泡纱/蕾丝彻底补齐裙类与衬衫</div>
+            <div class="vdesc" style="margin-top:6px;">
+              <strong>防晒与万磨裤：</strong>蝉翼丝(56.2w/售罄86.7%) 升微孔高透 2.0 + 内置便携背带攻克 10% 透气退货；测凯赛生物基泰纶®510；50D/棉感锦纶四面弹做防蚊万磨裤(加膝部耐磨补强)，<strong>清退 75D 机械弹(26%面料退货) 与 460T 起皱尼龙(退39.7%)</strong>。<br>
+              <strong>裙类/衬衫补课：</strong>取代 36.8w 普通加密网纱，公主裙切水溶蕾丝 + 凉感天丝防扎里布；美美轻松裙 &amp; 轻量衬衫切皱感泡泡纱 + 双层竹纤维纱(售罄81.8%) + CVC 烂花(售罄91.2%)。
+            </div>
+            <div class="vmetric">Q2 验收：防晒增 35%+ · 裙类吊牌 25%→60%+ · 提前签锦纶长协</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Single group panels: Denim -->
+      <div id="zm-denim" class="sel-panel" data-grp="zsnm">
+        <div class="grid-2">
+          <div class="vcard mid">
+            <div class="vtag mid">牛仔组 · 28Q1 春季任务单（27Q1 基准 141.8w · 占 12.3% · 吊牌 96.3%）</div>
+            <div class="vtitle">巩固软弹耐磨心智，全线升级高牢度抗泛白</div>
+            <div class="vdesc" style="margin-top:6px;">
+              <strong>主力底盘：</strong>棉超级纤维斜纹牛仔(17.0w)、高色牢度弹力牛仔(13.2w)、微弹粗纹理斜纹牛仔(12.0w)、棉莱赛尔复古斜纹(11.3w)、超级纤维海绵牛仔(10.2w)。<br>
+              <strong>结构升级：</strong>持续强化“软软牛仔”弹力回弹与柔软触感，切换高牢度染化料与无氨 3GT 弹力测试，减少洗后发白起皱。<br>
+              <strong>区域配货：</strong>重配华东(长裤 1.21x)、华北与西部春季主力长裤与牛仔便服。
+            </div>
+            <div class="vmetric">Q1 验收：维持吊牌率 ≥96% · 电商退货率稳控 ≤8%</div>
+          </div>
+          <div class="vcard mid">
+            <div class="vtag mid">牛仔组 · 28Q2 夏季任务单（27Q2 基准 247.5w · 占 9.8% · 吊牌 98.9%）</div>
+            <div class="vtitle">吃下 Q2 长裤连涨最大红利，大地砂岩色盘拉开溢价</div>
+            <div class="vdesc" style="margin-top:6px;">
+              <strong>放量方向：</strong>配合全盘压缩常规短裤 20%，重点放大微弹超级纤维竹节牛仔(25.8w)、高色牢度棉天丝凉爽牛仔(40.3w 合计)、醋酸天丝轻薄牛仔(15.6w)。<br>
+              <strong>趋势溢价：</strong>落地 WOW《牛仔色盘Ⅰ》与《白皮书》<strong>脆饼/沙褐大地砂岩色 + 激光格纹肌理丹宁</strong>，打破纯蓝牛仔同质化。<br>
+              <strong>洗水红线：</strong>针对 26Q2 批次化工味差评，强制执行“洗水厂开袋嗅辨一票否决 + 保留静置散味工序”，严防追单偷工减料。
+            </div>
+            <div class="vmetric">Q2 验收：凉感牛仔售罄指数 ≥1.10 · 异味归零 · 12月逢低锁天丝</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Single group panels: Sweater -->
+      <div id="zm-sweater" class="sel-panel" data-grp="zsnm">
+        <div class="grid-2">
+          <div class="vcard warn">
+            <div class="vtag warn">毛织组 · 28Q1 春季任务单（27Q1 基准 153.5w · 占 13.3% · 吊牌仅 26.1%）</div>
+            <div class="vtitle">刮骨疗毒：砍 60w 起球低效单，攻克 71.9% 起球变形痛点</div>
+            <div class="vdesc" style="margin-top:6px;">
+              <strong>坚决清退/严控：</strong>32S/2 44%腈纶34%涤22%棉(29.4w/售罄66.2%/退30.1%)、32S/2 100%精梳棉环锭纺(29.7w/起球变形 25 负面) 及低捻扎肤仿貂毛锦纶。<br>
+              <strong>替代升级：</strong>聚焦 32S/2 抗起毛球腈纶尼龙羊毛(39.5w 优化版)、紧密赛络纺纯棉、生态黏胶/兰精零碳天丝春毛衫与 Woolmark 可机洗羊毛混纺。<br>
+              <strong>企标红线：</strong>设立儿童高频摩擦（袖口/书包肩带位）<strong>抗起球 ≥4 级</strong>与机洗领口防松垮硬门槛，把功能吊牌从 26.1% 拉升至 55%+。
+            </div>
+            <div class="vmetric">Q1 验收：起球变形负面降 60% · 毛衫退货压至 ≤18%</div>
+          </div>
+          <div class="vcard warn">
+            <div class="vtag warn">毛织组 · 28Q2 夏季任务单（27Q2 基准 10.2w · 占 0.4% · 吊牌 51.5%）</div>
+            <div class="vtitle">小而精定位：专攻空调房薄开衫与精致凉感针织 Polo</div>
+            <div class="vdesc" style="margin-top:6px;">
+              <strong>精选纱线：</strong>放大 27Q2 已验证的 <strong>2/40Nm 50%生态黏胶 50%零碳天丝</strong>(4.2w) 与 <strong>2/60S 精梳棉赛络纺</strong>、棉/优可丝/莱赛尔三混细针纱线。<br>
+              <strong>场景落位：</strong>严控规模不贪大，专打华南/华东强空调房轻薄防晒针织开衫与高光节庆镂空针织套衫，拉高正价溢价与连带率。<br>
+              <strong>成本节奏：</strong>借 26-12 粘胶短纤与莱赛尔稳中偏弱窗口提前锁定细支再生纤维素纱线价格。
+            </div>
+            <div class="vmetric">Q2 验收：保持精简高毛利 · 零扎肤/零起球高口碑</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>巴拉巴拉 · 28Q1 / 28Q2 春夏材料策略报告（V4 VOC深化版）· 内部决策用</div>
+    <div>27PLM (4,317 SKC) · SMBD 24Q1–26Q4 · 观远 BI 26SS VOC (93精选/170全量原声) · WOW-TREND 28SS (36份) · 情报通 24–26 · ERA5 9城气温 · 26-12 原料行情</div>
+  </footer>
+</main>
+
+<script>
+const VOC_QUOTES = [{"season": "26Q2", "type": "neg", "bucket": "thin", "mat": "75D涤纶轻量超柔机械弹", "cat": "长裤", "ch": "京东", "style": "208226108211", "l3": "面料太薄", "txt": "颜色倒是蛮好看的，但是感觉面料真的是超级薄，感觉就三伏天34度以上的天气穿才合适，气温稍低点都感觉有点凉似的。行吧，倒替着换着穿吧"}, {"season": "26Q2", "type": "neg", "bucket": "wash", "mat": "蝉翼丝（2025版本）", "cat": "便服", "ch": "京东", "style": "202226105202", "l3": "易皱", "txt": "你本来计划是买了2件，一件紫色的，一件白色的，紫色的那件。因为尺寸不合适，然后申请换货的时候没有货了，导致就退掉了，留下了这个件白色的衣服很轻薄材质也非常的柔软但是版型不是很好容易起褶"}, {"season": "26Q2", "type": "neg", "bucket": "odor_breath", "mat": "50D超柔涤氨四面弹吸湿速干版本", "cat": "长裤", "ch": "唯品会", "style": "202226108201", "l3": "有异味", "txt": "去年买一件还挺好，今年长了，想再买一件，结果买的这件洗了2遍都是臭的，不正常的臭味，不敢给小孩穿，不知是平台敷衍，还是品牌方敷衍，不解决具体问题"}, {"season": "26Q1", "type": "neg", "bucket": "pill", "mat": "超柔绒（加厚版）织格子", "cat": "长袖衬衫", "ch": "唯品会", "style": "208126102201", "l3": "易变形", "txt": "【风格款式】上身效果还行，亲肤的给小朋友买的，感觉尺寸有一点点略微的偏大，嗯风格款式呢也是比较普通简单大于简单一点的亲肤它也比较亲肤，确实是纯棉的，只是清洗之后略微有点容易变形。"}, {"season": "26SS退货", "type": "ret", "bucket": "ret", "mat": "全棉超柔彩色牛仔", "cat": "中裤", "ch": "京东", "style": "201226109103", "l3": "做工粗糙", "txt": "布料像磨破了一样，布料线断了都出来了。你家现在的衣服质量是越来越次了"}, {"season": "26Q1", "type": "neg", "bucket": "quality", "mat": "13S/1 100%锦纶（1.3cm仿貂毛）", "cat": "毛衫", "ch": "抖音", "style": "202126103015", "l3": "质量差", "txt": "超级差的一次购物，就穿一次就这样了，买过这么多毛衣，都没遇到过质量这么差的，还扎皮肤，掉红球，给孩子穿真是慎买！！！！！！！亲们自己看图吧，客服还不给解决，说正常现象！ 面料材质：超级差"}, {"season": "26Q1", "type": "neg", "bucket": "thin", "mat": "风壳贴膜(Recycle)印新年图案", "cat": "便服", "ch": "唯品会", "style": "208126105102", "l3": "面料太透", "txt": "感觉，不错，大小合适，摸着很柔软，就是出一些肉色或者白色的就好了，夏天容易透出来颜色，品质本身没问题"}, {"season": "26Q2", "type": "neg", "bucket": "wash", "mat": "微弹超级纤维竹节牛仔", "cat": "长裤", "ch": "京东", "style": "202226108018", "l3": "褪色", "txt": "这条儿童牛仔裤做工很好，水洗面料柔软不发硬，弹力适中。加宽松紧腰不勒肚子，版型宽松，孩子跑跳活动无束缚，尺码标准，水洗轻微掉色，耐磨百搭，上学日常穿都合适。"}, {"season": "26Q2", "type": "neg", "bucket": "odor_breath", "mat": "460T抗紫外起皱尼龙——BP（玉立）", "cat": "便服", "ch": "抖音", "style": "208226105202", "l3": "质量差", "txt": "防晒衣 防晒我不知道 但是确实不透气还不如我朋友几十块钱买的 信任与辉 可是这个价格对应这个质量真的太差了 防晒衣最基础的凉感值应该是有的吧"}, {"season": "26Q1", "type": "neg", "bucket": "pill", "mat": "32S/2 100%精梳棉（环锭纺）", "cat": "毛衫", "ch": "京东", "style": "209126103203", "l3": "起球", "txt": "特意买大一码，穿着宽松，衣服也比较柔软，就是好像有点起球，袖子稍微长点卷一下到秋天穿估计刚好"}, {"season": "26SS退货", "type": "ret", "bucket": "ret", "mat": "460T抗紫外起皱尼龙——BP（玉立）", "cat": "便服", "ch": "抖音", "style": "208226105202", "l3": "版型不合适", "txt": "不喜欢这个材质，摩擦有声音，下摆有松紧绳收紧，不适合屁股大的"}, {"season": "26Q2", "type": "neg", "bucket": "quality", "mat": "平纹天丝人棉", "cat": "家居服", "ch": "抖音", "style": "206226171201", "l3": "质量差", "txt": "裤子穿了一小会儿就裂开了，开始以为是小朋友在哪里挂到了，拿到裁缝师傅准备秀个小字母啥的，裁缝师傅说料子有问题是腐料做的，用手指扣下都会破，还是大品牌居然也是这样的差劲"}, {"season": "26Q2", "type": "neg", "bucket": "thin", "mat": "460T抗紫外起皱尼龙——BP（玉立）", "cat": "便服", "ch": "唯品会", "style": "208226105202", "l3": "面料太薄", "txt": "【风格款式】面料一般般，不是那种特别冰冰凉凉的，而且很薄的面料还是不是很喜欢。"}, {"season": "26Q2", "type": "neg", "bucket": "wash", "mat": "170G挺括单面布-吸湿速干", "cat": "短袖T恤", "ch": "天猫", "style": "202226117203", "l3": "缩水", "txt": "这个衣服洗了就缩水，拿回来试衣服长度刚好，洗了明显变短，还要我量长度，都说了没尺子我拿同样品牌140做对比，就是短了啊，面料还一般……"}, {"season": "26Q2", "type": "neg", "bucket": "odor_breath", "mat": "145G单面布", "cat": "长裤", "ch": "天猫", "style": "209226108201", "l3": "冷漠敷衍", "txt": "收到很臭，绒也不是很好，还是牌子的呢！价格不稳定的，凑单买完发现更加便宜了，赶紧退了重新下单。客服态度也不好，再也不来了。包装也差劲"}, {"season": "26Q1", "type": "neg", "bucket": "pill", "mat": "13S/1 100%锦纶（1.3cm仿貂毛）", "cat": "毛衫", "ch": "天猫", "style": "202126103015", "l3": "起球", "txt": "第一天穿就严重起球，联系客服说是正常情况，要求退货客服说你穿过了，这售后问题处理的真是服气"}, {"season": "26SS退货", "type": "ret", "bucket": "ret", "mat": "蝉翼丝（2025版本）", "cat": "便服", "ch": "天猫", "style": "202226105202", "l3": "有异味", "txt": "衣服味道超级难闻 做工也全是线头 以后买到高仿了呢"}, {"season": "26Q2", "type": "neg", "bucket": "quality", "mat": "460T抗紫外起皱尼龙——BP（玉立）", "cat": "便服", "ch": "抖音", "style": "208226105202", "l3": "质量差", "txt": "质量太差了！质量太差了！质量太差了！才穿了几天，小孩之间拉扯把拉链拉坏了，拉扯开裂了！看图……服务也很差！咨询客服拉链型号！四五天没人管！！！"}, {"season": "26Q2", "type": "neg", "bucket": "thin", "mat": "棉锦微皱平布", "cat": "套装", "ch": "京东", "style": "201226104012", "l3": "面料太透", "txt": "面料很舒服，但是裤子有点透能看到内裤&hellip;&hellip;"}, {"season": "26Q2", "type": "neg", "bucket": "wash", "mat": "蝉翼丝（2025版本）", "cat": "便服", "ch": "京东", "style": "202226105202", "l3": "易皱", "txt": "衣服颜色比较清新，大小也比较标准。料子比较薄，穿了防晒的话比较合适，就是很容易皱。而且帽子的设计好像只是装饰，发挥的实际作用并不大。"}, {"season": "26Q1", "type": "neg", "bucket": "odor_breath", "mat": "风壳斜纹贴膜（Recycle）", "cat": "便服", "ch": "京东", "style": "201126105104", "l3": "有异味", "txt": "式样是不错，颜色款式都还行，就是里面摇粒绒白不白，黄不黄的，感觉放了好久，算了，看比年头便宜，随便穿吧，号码知道130，还算童款呢"}, {"season": "26Q2", "type": "neg", "bucket": "pill", "mat": "170G挺括单面布-吸湿速干", "cat": "短袖T恤", "ch": "拼多多", "style": "202226117203", "l3": "易皱", "txt": "超级高的性价比，就是洗的有点皱，不过几十块钱小孩子穿穿无所谓了，不起球面料纯棉的"}, {"season": "26SS退货", "type": "ret", "bucket": "ret", "mat": "170G挺括单面布", "cat": "短袖T恤", "ch": "淘宝", "style": "208226117208", "l3": "面料太薄", "txt": "太薄了，消的不行，不知道是不是贴牌，反正不对"}, {"season": "26Q2", "type": "neg", "bucket": "quality", "mat": "75D涤纶轻量超柔机械弹", "cat": "长裤", "ch": "京东", "style": "208226108211", "l3": "质量差", "txt": "这个裤子我觉得真不咋地，感觉不像巴拉巴拉的，拿到手非常非常薄，一点质感都没有，70多块买的，寄回家给小朋友的，回家才看到了，不是很满意"}, {"season": "26Q1", "type": "neg", "bucket": "thin", "mat": "250G双刷双摇抗静电摇粒绒（导电丝）", "cat": "便服", "ch": "抖音", "style": "208126105201", "l3": "面料太薄", "txt": "还行吧，没有想象中厚，比较薄一点，保温效果么还是有的，毕竟价格不高"}, {"season": "26Q1", "type": "neg", "bucket": "wash", "mat": "180g棉超级纤维单面2.0（凉茶速干抗菌）", "cat": "长袖T恤", "ch": "京东", "style": "201126100102", "l3": "缩水", "txt": "巴拉巴拉，这个牌子的衣服买着放心，穿着也舒服，然后给孩子买也很安全，没有甲醛，就是有一个问题缩小了，但是很柔软，下次我要买大一码"}, {"season": "26Q2", "type": "neg", "bucket": "odor_breath", "mat": "460T抗紫外起皱尼龙——BP（玉立）", "cat": "便服", "ch": "京东", "style": "208226105202", "l3": "面料闷热", "txt": "挺好的，还有透气孔的，还不错，秋天，和春天穿都可以，夏天当防晒衣的话，估计还是有点热的吧，我觉得。哈哈哈啊哈哈哈哈，不错哦。"}, {"season": "26Q2", "type": "neg", "bucket": "pill", "mat": "170G挺括单面布-吸湿速干", "cat": "短袖T恤", "ch": "拼多多", "style": "202226117203", "l3": "尺码偏大", "txt": "一直穿他家的衣服，码数感觉有一点点偏大，不起球，不缩水，色差也没有，挺好的"}, {"season": "26SS退货", "type": "ret", "bucket": "ret", "mat": "75D涤纶轻量超柔机械弹", "cat": "长裤", "ch": "天猫", "style": "208226108211", "l3": "材质面料与页面不符", "txt": "不想要这种面料的，学校不让穿这种，以为是棉的"}, {"season": "26Q1", "type": "neg", "bucket": "quality", "mat": "肤感纺烫膜（防绒版）", "cat": "羽绒服", "ch": "京东", "style": "209126107201", "l3": "质量差", "txt": "衣服收到了，有点偏大，而且洗的话容易跑绒，质量不是很好，价格偏贵，性价比太低了，感觉有点贵，不知道是不是正品不行，价格能合理点就好了"}, {"season": "26Q2", "type": "neg", "bucket": "thin", "mat": "145G单面布", "cat": "长裤", "ch": "天猫", "style": "209226108201", "l3": "面料太薄", "txt": "假的 跟店里买的完全不一样 同个款式这个明显很薄 跟专柜比差远了"}, {"season": "26Q1", "type": "neg", "bucket": "wash", "mat": "275G棉魔法纱双面拉架布（单向导湿版）", "cat": "长裤", "ch": "京东", "style": "202126108009", "l3": "褪色", "txt": "不是特别厚的那种面料，垂感比较好，不打折子，小孩子衣服裤子年年都在巴拉巴拉买，这个稍微有点掉色，之前他家买的黑裤子都一点不掉色"}, {"season": "26Q1", "type": "neg", "bucket": "odor_breath", "mat": "250G双刷双摇抗静电摇粒绒（导电丝）", "cat": "便服", "ch": "京东", "style": "208126105201", "l3": "面料太薄", "txt": "衣服没有去年买的质量好也比较薄洗了两次起球，洗了之后衣服放置后有一股很难闻的味道，衣橱里很臭，一件件翻找才发现是这件衣服"}, {"season": "26Q2", "type": "neg", "bucket": "pill", "mat": "180g棉超级纤维单面2.0（凉茶速干抗菌）色织彩条", "cat": "短袖T恤", "ch": "拼多多", "style": "202226117030", "l3": "穿着不方便", "txt": "颜色没有色差，然后很难穿，身上不起球，推荐购买，非常好看，推荐大家购买"}, {"season": "26SS退货", "type": "ret", "bucket": "ret", "mat": "高色牢度棉醋酸轻薄牛仔", "cat": "长裤", "ch": "天猫", "style": "202226108113", "l3": "面料厚实", "txt": "有厚度，料子是棉的，夏天太热了，和客服说过了"}, {"season": "26Q1", "type": "neg", "bucket": "quality", "mat": "400g法式罗纹磨毛", "cat": "卫衣", "ch": "京东", "style": "202126121007", "l3": "尺码偏小", "txt": "红色卫衣很漂亮，孩子很喜欢，摸着很舒服，大小也很合适；秋衣秋裤比较薄，孩子平时穿160码的，这次买了165码的，试穿后觉得小了点。"}, {"season": "26Q2", "type": "neg", "bucket": "thin", "mat": "50D超柔涤氨四面弹吸湿速干版本", "cat": "长裤", "ch": "唯品会", "style": "202226108201", "l3": "面料太薄", "txt": "【面料材质】面料是纯棉的，但是不怎么结实，稍微薄了些。"}, {"season": "26Q2", "type": "neg", "bucket": "wash", "mat": "170G挺括单面布", "cat": "短袖T恤", "ch": "京东", "style": "208226117208", "l3": "缩水", "txt": "纯棉材质，柔软舒服，宝宝穿着很合适。印花清晰，肩头有按扣，穿脱方便。11个月宝宝买的80码，穿了两星期有点小了，可能有点缩水。"}, {"season": "26Q1", "type": "neg", "bucket": "odor_breath", "mat": "风壳米通版贴膜印户外", "cat": "便服", "ch": "天猫", "style": "201126105107", "l3": "质量差", "txt": "应该不是正品，和实体店的不一样，做工，还有里面的一件马甲，质量真的是很差，是不透气做工粗糙的那种。"}, {"season": "26Q2", "type": "neg", "bucket": "pill", "mat": "170G挺括单面布-吸湿速干-色织条111", "cat": "短袖T恤", "ch": "唯品会", "style": "208226117214", "l3": "易变形", "txt": "布料摸着很舒服，图案很可爱，刚开始腰还合适，穿几次腰就变大了"}, {"season": "26SS退货", "type": "ret", "bucket": "ret", "mat": "170G挺括单面布", "cat": "短袖T恤", "ch": "抖音", "style": "208226117208", "l3": "质量差", "txt": "直播间的质量跟实体店的质量不一样，差太多了"}, {"season": "26Q1", "type": "neg", "bucket": "quality", "mat": "风壳贴膜(Recycle)印新年图案", "cat": "便服", "ch": "抖音", "style": "208126105102", "l3": "质量差", "txt": "衣服质量不太好，尤其内搭，毛粗很，就是娃喜欢那个图案，没办法，留了，白花冤枉钱，买了一个裤子质量差很，还160，实在没办法，退了"}, {"season": "26Q1", "type": "neg", "bucket": "thin", "mat": "280G超级纤维空气层", "cat": "卫衣", "ch": "京东", "style": "201126121103", "l3": "面料太薄", "txt": "厚度算不上卫衣，和普通长袖厚度差不多"}, {"season": "26Q2", "type": "neg", "bucket": "wash", "mat": "170G挺括单面布-吸湿速干", "cat": "短袖T恤", "ch": "拼多多", "style": "202226117203", "l3": "褪色", "txt": "配色很好看，虽然深色，但黄色字母很醒目。宽松版型，肥瘦都能穿，耐脏好洗。轻微掉色，多洗两遍，整体可以"}, {"season": "26Q1", "type": "neg", "bucket": "odor_breath", "mat": "肤感纺烫膜（防绒版）", "cat": "羽绒服", "ch": "京东", "style": "209126107201", "l3": "质量差", "txt": "质量很差，钻绒，钻的绒还不是朵绒，是带梗子的，巴拉家买了很多，这是第一次差评"}, {"season": "26Q2", "type": "neg", "bucket": "pill", "mat": "微弹超级纤维竹节牛仔", "cat": "长裤", "ch": "京东", "style": "202226108018", "l3": "质量差", "txt": "裤子版型不错，但面料差，才穿了四天，裤裆部分起球严重"}, {"season": "26SS退货", "type": "ret", "bucket": "ret", "mat": "CVC烂花度假烂花", "cat": "连衣裙", "ch": "淘宝", "style": "200226111001", "l3": "有异味", "txt": "一股刺鼻的味道，晾了一晚上还是很大味道"}, {"season": "26Q2", "type": "neg", "bucket": "quality", "mat": "145G单面布", "cat": "长裤", "ch": "天猫", "style": "209226108201", "l3": "质量差", "txt": "明明买的开档两用 结果根本无法开档 真的是客服还态度巨差 解释不清楚直接一个退货申请发来 质量也是巨差 态度不好 不会再买了"}, {"season": "26Q2", "type": "neg", "bucket": "thin", "mat": "170G挺括单面布", "cat": "短袖T恤", "ch": "京东", "style": "208226117208", "l3": "面料太薄", "txt": "太薄了，应该是贴牌的，凑合能穿"}, {"season": "26Q1", "type": "neg", "bucket": "wash", "mat": "超柔绒（加厚版）织格子", "cat": "长袖衬衫", "ch": "拼多多", "style": "208126102201", "l3": "易皱", "txt": "大品牌质量好，洗完了有点褶皱，但是质量很好，孩子说很舒服，不缩水，颜色真正"}, {"season": "26Q2", "type": "neg", "bucket": "odor_breath", "mat": "棉锦弹力泡泡布", "cat": "连衣裙", "ch": "天猫", "style": "202226111052", "l3": "面料太透", "txt": "还可以，材质凉快透气，版型也适合胖宝。 就是略透了一点"}, {"season": "26Q1", "type": "neg", "bucket": "pill", "mat": "13S/1 100%锦纶（1.3cm仿貂毛）", "cat": "毛衫", "ch": "抖音", "style": "202126103015", "l3": "起球", "txt": "穿了一天，就起球了！整个正面，全起毛球了！闹心"}, {"season": "26SS退货", "type": "ret", "bucket": "ret", "mat": "170G挺括单面布-吸湿速干", "cat": "短袖T恤", "ch": "拼多多", "style": "202226117202", "l3": "面料太薄", "txt": "面料太薄太透，商家可以七天无理由退货"}, {"season": "26Q1", "type": "neg", "bucket": "quality", "mat": "280G四面弹空气层", "cat": "套装", "ch": "京东", "style": "208126104203", "l3": "尺码偏大", "txt": "衣服确实偏大，面料很好，孩子爱穿，上身效果也好看，裤腰不勒，面料很厚实，适合广州的冬天，非常不错，推荐给大家！好物值得分享"}, {"season": "26Q1", "type": "neg", "bucket": "thin", "mat": "250G双刷双摇抗静电摇粒绒（导电丝）", "cat": "便服", "ch": "抖音", "style": "208126105201", "l3": "面料太薄", "txt": "不怎么样，衣服特别薄，也没型"}, {"season": "26Q2", "type": "neg", "bucket": "wash", "mat": "75D涤纶轻量超柔机械弹", "cat": "长裤", "ch": "抖音", "style": "208226108211", "l3": "易皱", "txt": "手感还是很好，就是太皱了，我熨烫好了，看穿了之后皱不皱了"}, {"season": "26Q2", "type": "neg", "bucket": "odor_breath", "mat": "170G挺括单面布-吸湿速干-色织条111", "cat": "短袖T恤", "ch": "抖音", "style": "208226117214", "l3": "褪色", "txt": "面料闷热不透气 长度偏长 洗完之后掉色严重"}, {"season": "26Q2", "type": "neg", "bucket": "pill", "mat": "180g棉超级纤维单面2.0（凉茶速干抗菌）", "cat": "短袖T恤", "ch": "唯品会", "style": "202226117111", "l3": "起球", "txt": "会起球，沾灰，找客服不处理，不建议购买这款"}, {"season": "26SS退货", "type": "ret", "bucket": "ret", "mat": "460T抗紫外起皱尼龙——BP（玉立）", "cat": "便服", "ch": "京东", "style": "208226105202", "l3": "透气性差", "txt": "衣服材质像塑料布，透气性不好，不想要"}, {"season": "26Q2", "type": "neg", "bucket": "quality", "mat": "170G挺括单面布-吸湿速干", "cat": "短袖T恤", "ch": "京东", "style": "202226117202", "l3": "尺码偏大", "txt": "这一款纯棉的短袖还不错，孩子上初一老师要求穿白色的，然后就多买了两件，孩子穿有点儿大，我就穿了也还不错，我门价廉，推荐购买"}, {"season": "26Q2", "type": "neg", "bucket": "thin", "mat": "170G挺括单面布彩色条纹小间距", "cat": "短袖T恤", "ch": "唯品会", "style": "208226117229", "l3": "面料太薄", "txt": "买给宝宝衣物，就是有点薄"}, {"season": "26Q2", "type": "neg", "bucket": "wash", "mat": "棉感锦纶四面弹", "cat": "长裤", "ch": "唯品会", "style": "202226108104", "l3": "褪色", "txt": "【面料材质】面料挺舒服的，大小合适，就是有点轻微掉色。"}, {"season": "26Q2", "type": "neg", "bucket": "odor_breath", "mat": "195g棉超级纤维珠地", "cat": "套装", "ch": "抖音", "style": "201226104104", "l3": "易皱", "txt": "面料偏热，裤子太爱皱了，看着很难受"}, {"season": "26Q2", "type": "neg", "bucket": "pill", "mat": "180g棉超级纤维单面2.0（凉茶速干抗菌）", "cat": "短袖T恤", "ch": "唯品会", "style": "202226117111", "l3": "起球", "txt": "【产品性价比】一般，不好【面料材质】起球"}, {"season": "26SS退货", "type": "ret", "bucket": "ret", "mat": "275G棉魔法纱双面拉架布（单向导湿版）", "cat": "长裤", "ch": "京东", "style": "202126108009", "l3": "面料太薄", "txt": "收到灰色跳线，粉色凸起。面料太薄了"}, {"season": "26Q1", "type": "neg", "bucket": "thin", "mat": "280G四面弹空气层", "cat": "套装", "ch": "抖音", "style": "208126104203", "l3": "面料太薄", "txt": "面料在厚实些就更好了"}, {"season": "26Q2", "type": "neg", "bucket": "wash", "mat": "170G挺括单面布-吸湿速干-色织条111", "cat": "短袖T恤", "ch": "唯品会", "style": "208226117214", "l3": "易皱", "txt": "【颜色感受】衣服质量还可以，就是皱皱巴巴的，不好熨平整"}, {"season": "26Q2", "type": "neg", "bucket": "odor_breath", "mat": "145G单面布", "cat": "长裤", "ch": "天猫", "style": "209226108201", "l3": "有异味", "txt": "拆开有异味。 挺适合当季的。"}, {"season": "26Q1", "type": "neg", "bucket": "pill", "mat": "280G四面弹空气层", "cat": "套装", "ch": "抖音", "style": "208126104203", "l3": "起球", "txt": "穿一天裤子就有点起球了"}, {"season": "26SS退货", "type": "ret", "bucket": "ret", "mat": "460T抗紫外起皱尼龙——BP（玉立）", "cat": "便服", "ch": "抖音", "style": "208226105202", "l3": "面料太薄", "txt": "衣服很好，就是太溥了，穿的时间少"}, {"season": "26Q2", "type": "neg", "bucket": "thin", "mat": "170G挺括单面布", "cat": "短袖T恤", "ch": "京东", "style": "208226117208", "l3": "面料太薄", "txt": "囤货啊，很薄，明年穿"}, {"season": "26Q1", "type": "neg", "bucket": "wash", "mat": "超柔绒（加厚版）织格子", "cat": "长袖衬衫", "ch": "唯品会", "style": "208126102201", "l3": "褪色", "txt": "什么破衣服洗了一次，颜色完全变了，超级难看！"}, {"season": "26Q2", "type": "neg", "bucket": "pill", "mat": "50D超柔涤氨四面弹吸湿速干版本", "cat": "长裤", "ch": "唯品会", "style": "202226108201", "l3": "起球", "txt": "【亲肤度】比较容易起球"}, {"season": "26SS退货", "type": "ret", "bucket": "ret", "mat": "75D涤纶轻量超柔机械弹", "cat": "长裤", "ch": "天猫", "style": "208226108211", "l3": "面料太薄", "txt": "裤子非常薄，透光，没法当裤子穿"}, {"season": "26Q2", "type": "neg", "bucket": "thin", "mat": "170G挺括单面布彩色条纹小间距", "cat": "短袖T恤", "ch": "唯品会", "style": "208226117229", "l3": "面料太薄", "txt": "颜色好看，但是有点薄"}, {"season": "26Q1", "type": "neg", "bucket": "wash", "mat": "超柔绒（加厚版）织格子", "cat": "长袖衬衫", "ch": "拼多多", "style": "208126102201", "l3": "缩水", "txt": "纯棉的 颜色挺好看 洗过会有点缩水 样子好看"}, {"season": "26SS退货", "type": "ret", "bucket": "ret", "mat": "170G挺括单面布-吸湿速干-色织条111", "cat": "短袖T恤", "ch": "抖音", "style": "208226117214", "l3": "质量差", "txt": "质量很好只是我小孩太瘦了穿不得"}, {"season": "26Q1", "type": "neg", "bucket": "wash", "mat": "32S/2 100%精梳棉（环锭纺）", "cat": "毛衫", "ch": "拼多多", "style": "209126103203", "l3": "褪色", "txt": "衣服很柔软弹性也大，清洗时有些轻微褪色"}, {"season": "26SS退货", "type": "ret", "bucket": "ret", "mat": "170G挺括单面布-吸湿速干-色织条111", "cat": "短袖T恤", "ch": "抖音", "style": "208226117214", "l3": "做工粗糙", "txt": "还没穿呢有点起球，做工粗糙线头"}, {"season": "26Q2", "type": "neg", "bucket": "wash", "mat": "460T抗紫外起皱尼龙——BP（玉立）", "cat": "便服", "ch": "唯品会", "style": "208226105202", "l3": "易皱", "txt": "还不错，我熨了一下，看起来不皱了。"}, {"season": "26SS退货", "type": "ret", "bucket": "ret", "mat": "超柔绒（加厚版）织格子", "cat": "长袖衬衫", "ch": "京东", "style": "208126102201", "l3": "面料太薄", "txt": "秋衣秋裤太薄了，想要厚一点的"}, {"season": "26SS退货", "type": "ret", "bucket": "ret", "mat": "460T抗紫外起皱尼龙——BP（玉立）", "cat": "便服", "ch": "抖音", "style": "208226105202", "l3": "面料过硬", "txt": "这个摸着太硬了，质量不是很好"}, {"season": "26SS退货", "type": "ret", "bucket": "ret", "mat": "75D涤纶轻量超柔机械弹", "cat": "长裤", "ch": "抖音", "style": "208226108211", "l3": "面料太薄", "txt": "裤子材质太薄，穿起来没有型"}, {"season": "26Q2", "type": "pos", "bucket": "pos", "mat": "50D超柔涤氨四面弹吸湿速干版本", "cat": "长裤", "ch": "唯品会", "style": "202226108201", "l3": "面料凉爽", "txt": "很好看，质量好，衣服衣服穿着舒服，凉快亲肤，好评好评"}, {"season": "26Q2", "type": "pos", "bucket": "pos", "mat": "蝉翼丝（2025版本）", "cat": "便服", "ch": "唯品会", "style": "202226105202", "l3": "抗污性好", "txt": "【上身效果】140身高，这码数合适，可以穿个两年【亲肤度】料子很好，价格还便宜，性价比很高 【颜色感受】黑色耐脏，小男孩穿最合适，拼接了白色，显得没那么沉闷。"}, {"season": "26Q2", "type": "pos", "bucket": "pos", "mat": "460T抗紫外起皱尼龙——BP（玉立）", "cat": "便服", "ch": "京东", "style": "208226105202", "l3": "防晒效果好", "txt": "面料舒适度很不错，摸着很舒服。防嗮效果也是很不错，之前孩已晒的黢黑的，现在好多了。衣服整体效果好看，我还是相中款式比较好看买的，但是透气性也是很不错的。"}, {"season": "26Q2", "type": "pos", "bucket": "pos", "mat": "170G挺括单面布", "cat": "短袖T恤", "ch": "京东", "style": "208226117208", "l3": "面料柔软", "txt": "面料柔软舒服，摸起来很细腻，贴身穿不闷不扎，透气性也不错。做工走线整齐，没有多余线头，洗后不缩水不变形。尺码标准，穿脱方便，活动起来不受限，性价比高。"}, {"season": "26Q2", "type": "pos", "bucket": "pos", "mat": "棉天丝凉爽抗菌牛仔", "cat": "长裤", "ch": "京东", "style": "201226108106", "l3": "抗污性好", "txt": "巴拉巴拉的衣服裤子买了很多了，有时候也去实体店买，质量一直很好，面料柔软舒适，小孩喜欢穿，这个款式新颖很好看，这个颜色比较耐脏，很满意👍👍"}, {"season": "26Q1", "type": "pos", "bucket": "pos", "mat": "风壳斜纹贴膜（Recycle）", "cat": "便服", "ch": "京东", "style": "201126105104", "l3": "面料柔软", "txt": "款式很好，布料舒服，保暖很不错，就买贵了30多块钱，过了保价期怎么办，肠子悔青了，买早了竟还没上身。宝宝很喜欢红色，内搭很柔软暖和。"}, {"season": "26Q1", "type": "pos", "bucket": "pos", "mat": "肤感纺烫膜（防绒版）", "cat": "羽绒服", "ch": "京东", "style": "209126107201", "l3": "面料柔软", "txt": "防水不知道，还没穿，也没有清洗，买来先囤到这儿了，现在暂时还不是太冷，孩子挺喜欢的，摸起来绵绵的，不知道洗了以后会不会跑毛。"}, {"season": "26Q1", "type": "pos", "bucket": "pos", "mat": "高弹春亚纺贴膜", "cat": "便服", "ch": "京东", "style": "201126105009", "l3": "面料柔软", "txt": "宝贝非常喜欢，衣服柔软舒适，冬天穿羽绒服外面做罩衣穿，春秋天做风衣外套穿，非常好！"}, {"season": "26Q2", "type": "pos", "bucket": "pos", "mat": "CVC烂花度假烂花", "cat": "连衣裙", "ch": "唯品会", "style": "200226111001", "l3": "保暖性好", "txt": "保暖内衣套装过几天穿正好，面料细腻柔软，穿上很暖和舒服，是厚的不锗"}, {"season": "26Q2", "type": "pos", "bucket": "pos", "mat": "170G挺括单面布-吸湿速干", "cat": "短袖T恤", "ch": "唯品会", "style": "202226117203", "l3": "面料柔软", "txt": "【上身效果】很好 【亲肤度】软软的很好【风格款式】很软很舒服"}];
+const BUCKET_META = {
+  thin: { lbl: "太透·太薄", cls: "warn" },
+  wash: { lbl: "褪色·易皱·缩水", cls: "mid" },
+  pill: { lbl: "起球·易变形", cls: "mid" },
+  odor_breath: { lbl: "异味·钻绒·闷热", cls: "warn" },
+  ret: { lbl: "真实退货", cls: "mid" },
+  quality: { lbl: "综合质量", cls: "warn" },
+  pos: { lbl: "正向口碑", cls: "good" }
+};
+let curVocBucket = 'all';
+let curVocSeason = 'all';
+let vocExpanded = false;
+
+function escHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function setVocBucket(b, btn) {
+  curVocBucket = b;
+  vocExpanded = false;
+  document.querySelectorAll('#vocBucketBar .sel-btn').forEach(el => el.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderVocQuotes();
+}
+
+function setVocSeason(s, btn) {
+  curVocSeason = s;
+  vocExpanded = false;
+  document.querySelectorAll('#vocSeasonBar .voc-season-btn').forEach(el => el.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderVocQuotes();
+}
+
+function toggleVocExpand() {
+  vocExpanded = !vocExpanded;
+  renderVocQuotes();
+}
+
+function renderVocQuotes() {
+  const kw = (document.getElementById('vocSearchInput')?.value || '').trim().toLowerCase();
+  const list = VOC_QUOTES.filter(q => {
+    if (curVocBucket !== 'all' && q.bucket !== curVocBucket) return false;
+    if (curVocSeason !== 'all' && q.season !== curVocSeason) return false;
+    if (kw) {
+      const hay = `${q.mat} ${q.cat} ${q.ch} ${q.l3} ${q.txt} ${q.style}`.toLowerCase();
+      if (!hay.includes(kw)) return false;
+    }
+    return true;
+  });
+  const limit = vocExpanded ? list.length : 8;
+  const shown = list.slice(0, limit);
+  const grid = document.getElementById('vocGrid');
+  if (!shown.length) {
+    grid.innerHTML = '<div class="muted" style="padding:14px 4px;">当前筛选条件下暂无匹配原声，可切换季度或清空搜索词。</div>';
+  } else {
+    grid.innerHTML = shown.map(q => {
+      const bm = BUCKET_META[q.bucket] || { lbl: q.l3 || '原声', cls: '' };
+      const cardCls = q.bucket === 'pos' ? 'qcard good' : (q.bucket === 'ret' ? 'qcard ret' : 'qcard');
+      const pillCls = bm.cls ? `pill ${bm.cls}` : 'pill';
+      return `<div class="${cardCls}">
+        <div class="qmeta">
+          <span class="${pillCls}">${escHtml(q.l3 || bm.lbl)}</span>
+          <span>${escHtml(q.season)} · ${escHtml(q.ch || '全渠道')} · ${escHtml(q.cat)}</span>
+        </div>
+        <div class="qmat">${escHtml(q.mat)} <span class="muted">(${escHtml(q.style)})</span></div>
+        <div class="qtxt">“${escHtml(q.txt)}”</div>
+      </div>`;
+    }).join('');
+  }
+  const note = document.getElementById('vocCountNote');
+  const btn = document.getElementById('vocMoreBtn');
+  note.textContent = `当前命中 ${list.length} 条真实原声（正在展示 ${shown.length} 条）`;
+  if (list.length <= 8) {
+    btn.style.display = 'none';
+  } else {
+    btn.style.display = 'inline-block';
+    btn.textContent = vocExpanded ? `收起至精选前 8 条 ▴` : `展开当前筛选全部 ${list.length} 条原声 ▾`;
+  }
+}
+
+function filterWhyGroup(grp, btn) {
+  document.querySelectorAll('#whyFilterBar .sel-btn').forEach(el => el.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('.why-group').forEach(el => {
+    el.style.display = (grp === 'all' || el.dataset.whygrp === grp) ? 'block' : 'none';
+  });
+}
+
+function switchGroup(ev, grp, targetId) {
+  const bar = ev.target.closest('.pill-bar, .temp-strip');
+  bar.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+  ev.target.closest('button').classList.add('active');
+  document.querySelectorAll(`[data-grp="${grp}"]`).forEach(p => p.classList.remove('active'));
+  document.getElementById(targetId).classList.add('active');
+}
+let allOpen = false;
+function toggleAllDrawers() {
+  allOpen = !allOpen;
+  document.querySelectorAll('details.drawer, details.why-card').forEach(d => d.open = allOpen);
+  vocExpanded = allOpen;
+  renderVocQuotes();
+  document.getElementById('toggleAllBtn').textContent = allOpen ? '收起全部明细' : '展开全部明细';
+}
+
+renderVocQuotes();
+</script>
+</body>
+</html>

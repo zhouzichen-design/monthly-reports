@@ -1,0 +1,1152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>12月 AI创新与应用月度汇报 | Bala Canvas &amp; Bala Vision</title>
+  <style>
+:root {
+  color-scheme: light dark;
+  --page: #f4f1ea;
+  --panel: #e9edf2;
+  --ink: #161514;
+  --muted: #4a4845;
+  --subtle: #76736d;
+  --line: #d4d8df;
+  --accent: #1f4478;
+  --issue-color: #254b82;
+  --accent-bg: #dde6f2;
+  --success: #2f5b47;
+  --badge-bg: #dde6f2;
+  --badge-ink: #1a3a66;
+  --art: #141e2e;
+  --art-line: #496082;
+  --art-heading: #f2f6fc;
+  --art-text: #ced9e8;
+  --glass: rgb(244 241 234 / 94%);
+  --gutter: clamp(1.125rem, 5vw, 4rem);
+  --measure: 72rem;
+  --section-gap: clamp(3.4rem, 6vw, 5.5rem);
+  --block-gap: clamp(1.75rem, 3.2vw, 2.75rem);
+  --header-offset: 5.25rem;
+  --display-font: ReportLatin,"Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  --label-font: ReportLatin,ReportHan,ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-family: ReportLatin,ReportHan,-apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-optical-sizing: auto;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --page: #131822;
+    --panel: #1d2534;
+    --ink: #eff3f8;
+    --muted: #c0cad8;
+    --subtle: #8b98ab;
+    --line: #314056;
+    --accent: #8db7f0;
+    --accent-bg: #22344e;
+    --badge-bg: #22344e;
+    --badge-ink: #b9d4f7;
+    --success: #9ed4b5;
+    --glass: rgb(19 24 34 / 94%);
+  }
+}
+@media screen and (prefers-contrast: more) {
+  :root { --muted: #222327; --subtle: #3a3d42; --line: #6d737e; }
+}
+@media screen and (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root { --muted: #eef2f7; --subtle: #cfd8e5; --line: #8f9bb0; }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--page); color: var(--ink); font-size: .96875rem; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+main:focus { outline: none; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, h4, p, figure { margin: 0; }
+h2, h3 { text-wrap: pretty; }
+
+.skip-link {
+  position: fixed;
+  z-index: 6;
+  inset: .5rem auto auto .5rem;
+  translate: 0 -150%;
+  padding: .65rem 1rem;
+  background: var(--page);
+}
+.skip-link:focus { translate: 0; }
+
+/* Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding-top: env(safe-area-inset-top, 0px);
+  border-bottom: 1px solid var(--line);
+  background: var(--page);
+}
+@media screen and (prefers-reduced-transparency: no-preference) and (prefers-contrast: no-preference) {
+  @supports (backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px)) {
+    .topbar { background: var(--glass); -webkit-backdrop-filter: saturate(1.2) blur(15px); backdrop-filter: saturate(1.2) blur(15px); }
+  }
+}
+.topbar-inner, main {
+  max-width: calc(var(--measure) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+.topbar-inner {
+  min-height: 3.9rem;
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+  gap: clamp(.65rem, 2vw, 1.5rem);
+  align-items: center;
+}
+.brand {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  min-height: 44px;
+  font-size: .875rem;
+  font-weight: 750;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.brand span {
+  margin-inline-start: .55rem;
+  padding-inline-start: .55rem;
+  border-inline-start: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.chapters { display: flex; gap: .125rem; min-width: 0; }
+.short-label { display: none; }
+.chapters a, .archive-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: .72rem;
+  font-size: .875rem;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.chapters a { position: relative; color: var(--muted); }
+.chapters a::after {
+  content: "";
+  position: absolute;
+  inset: auto .55rem 0;
+  height: 2px;
+  background: var(--accent);
+  scale: 0 1;
+}
+.chapters a[aria-current] { background: var(--panel); color: var(--ink); font-weight: 700; }
+.chapters a[aria-current]::after { scale: 1 1; }
+.archive-link { justify-self: end; padding-inline-end: 0; color: var(--accent); }
+@media (hover: hover) {
+  .chapters a:hover { background: var(--panel); color: var(--ink); }
+  .archive-link:hover { text-decoration: underline; text-underline-offset: .25em; }
+}
+
+/* Typography tokens */
+.eyebrow, .section-index, .kicker, .phase {
+  font-size: .72rem;
+  line-height: 1.45;
+  letter-spacing: .12em;
+  font-weight: 700;
+  font-family: var(--label-font);
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+/* Hero */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  gap: clamp(1.8rem, 5vw, 4.5rem);
+  align-items: center;
+  padding-block: clamp(2.8rem, 5.2vw, 4.6rem) clamp(2.8rem, 4.8vw, 4.2rem);
+}
+.eyebrow { border-left: 3px solid var(--issue-color); padding-left: .65rem; }
+.hero h1 {
+  margin-block: 1rem 1.35rem;
+  font-family: var(--display-font);
+  font-size: clamp(2.2rem, 4.5vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -.04em;
+  font-weight: 800;
+}
+.hero h1 em { color: var(--accent); font-style: normal; }
+.lede { max-width: 32rem; font-size: clamp(.98rem, 1.35vw, 1.12rem); color: var(--muted); line-height: 1.78; }
+.hero-meta { margin-top: 1.6rem; }
+.beta {
+  display: inline-block;
+  padding: .34rem .72rem;
+  color: var(--badge-ink);
+  background: var(--badge-bg);
+  font-size: .84rem;
+  font-weight: 650;
+  letter-spacing: .02em;
+}
+.hero-art {
+  display: grid;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--art);
+  color: var(--art-text);
+}
+.viewfinder {
+  min-height: 12.25rem;
+  aspect-ratio: 2 / 1;
+  background: var(--art) url("assets/ink-prism.webp") center / cover no-repeat;
+}
+.hero-art .grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem clamp(.85rem, 2vw, 1.4rem);
+  padding: clamp(1.2rem, 2.6vw, 2rem);
+  border-top: 1px solid var(--art-line);
+}
+.hero-art .cell { min-width: 0; }
+.hero-art .cell:first-child {
+  grid-column: 1 / -1;
+  padding-bottom: clamp(.9rem, 2vw, 1.2rem);
+  border-bottom: 1px solid var(--art-line);
+}
+.hero-art strong {
+  display: block;
+  margin-block: .48rem .2rem;
+  font-size: clamp(1.08rem, 1.9vw, 1.5rem);
+  line-height: 1.2;
+  letter-spacing: -.03em;
+  color: var(--art-heading);
+}
+.hero-art .cell:first-child strong {
+  margin-block: .6rem .4rem;
+  font-size: clamp(1.45rem, 2.6vw, 2.35rem);
+}
+.hero-art small { display: block; font-size: .8rem; line-height: 1.5; opacity: .88; }
+.hero-art small:first-child { font: 700 .7rem/1.5 var(--label-font); letter-spacing: .1em; opacity: .75; }
+
+/* Sections */
+section[id] {
+  scroll-margin-top: calc(var(--header-offset) + env(safe-area-inset-top, 0px));
+  padding-block: var(--section-gap);
+  border-top: 1px solid var(--line);
+}
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 1.15rem clamp(1.5rem, 4.8vw, 4rem);
+  margin-bottom: clamp(1.8rem, 4vw, 2.8rem);
+}
+.section-head h2 {
+  margin-top: .45rem;
+  font-family: var(--display-font);
+  font-size: clamp(1.85rem, 3.5vw, 3rem);
+  font-weight: 760;
+  letter-spacing: -.04em;
+  line-height: 1.15;
+}
+.section-head p { max-width: 31rem; color: var(--muted); }
+.block-gap { margin-top: var(--block-gap); }
+
+/* 01 Summary */
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, .95fr);
+  gap: clamp(1.4rem, 4vw, 3.2rem);
+  align-items: center;
+  padding: clamp(1.4rem, 3.2vw, 2.5rem);
+  border-inline-start: 3px solid var(--accent);
+  background: var(--panel);
+}
+.summary-main h3 { font-size: clamp(1.25rem, 2vw, 1.6rem); font-weight: 720; letter-spacing: -.02em; margin-bottom: .7rem; }
+.summary-main p { color: var(--muted); }
+.summary-main p + p { margin-top: .6rem; }
+.summary-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.metric .value { font-variant-numeric: tabular-nums; font-size: clamp(1.65rem, 3vw, 2.5rem); font-weight: 760; letter-spacing: -.04em; line-height: 1.1; }
+.metric.accent .value { color: var(--accent); }
+.metric .label { margin-top: .4rem; font-size: .84rem; color: var(--muted); line-height: 1.45; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 1.6rem;
+  border-block: 1px solid var(--line);
+}
+.stat { padding: 1.25rem 1rem 1.25rem 0; }
+.stat + .stat { padding-inline-start: 1.35rem; border-inline-start: 1px solid var(--line); }
+.stat .num { font-variant-numeric: tabular-nums; font-size: clamp(1.25rem, 2.2vw, 1.75rem); font-weight: 750; letter-spacing: -.035em; line-height: 1.15; }
+.stat .caption { margin-top: .35rem; font-size: .84rem; color: var(--muted); line-height: 1.45; }
+
+/* Unified Exhibit Panel (L1 surface) */
+.exhibit {
+  padding: clamp(1.3rem, 2.8vw, 2.25rem);
+  background: var(--panel);
+}
+.exhibit-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  gap: clamp(1.25rem, 3.2vw, 2.6rem);
+  align-items: center;
+}
+.exhibit-split.reverse { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); }
+.exhibit-copy { min-width: 0; display: flex; flex-direction: column; }
+.exhibit-copy h3, .plain-col h3 {
+  margin-block: .42rem .68rem;
+  font-size: clamp(1.2rem, 1.85vw, 1.48rem);
+  font-weight: 720;
+  line-height: 1.32;
+  letter-spacing: -.02em;
+}
+.exhibit-copy p, .plain-col p { color: var(--muted); }
+.exhibit-copy p + p { margin-top: .6rem; }
+.exhibit video, .exhibit img { width: 100%; border-radius: .35rem; display: block; }
+.exhibit video { background: var(--art); }
+
+.exhibit-sub {
+  margin-top: clamp(1.25rem, 2.5vw, 1.85rem);
+  padding-top: clamp(1.15rem, 2.2vw, 1.6rem);
+  border-top: 1px solid var(--line);
+}
+.sub-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: .85rem;
+  font-size: .78rem;
+  color: var(--subtle);
+  letter-spacing: .04em;
+}
+
+/* Actions (restrained: 1 primary + 1 subtle link) */
+.action-row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1.15rem; }
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 42px;
+  padding: .5rem 1.05rem;
+  font-size: .86rem;
+  font-weight: 650;
+  cursor: pointer;
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  transition: filter 140ms ease;
+}
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+@media (hover: hover) {
+  .btn-primary:hover { filter: brightness(1.1); }
+  .btn-link:hover { text-decoration: underline; text-underline-offset: .25em; }
+}
+
+.status { margin-top: 1rem; font-size: .82rem; font-weight: 650; color: var(--success); }
+.status::before {
+  content: "";
+  display: inline-block;
+  width: .36rem;
+  height: .36rem;
+  margin-inline-end: .45rem;
+  background: currentColor;
+  vertical-align: .12rem;
+}
+
+/* Clickable image hover */
+.zoomable { display: block; cursor: pointer; overflow: hidden; border-radius: .35rem; border: 1px solid var(--line); background: var(--page); }
+.zoomable img { border-radius: 0; transition: transform 280ms cubic-bezier(.2,.7,.2,1); }
+@media (hover: hover) {
+  .zoomable:hover img { transform: scale(1.018); }
+}
+.cap { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; margin-top: .45rem; font-size: .8rem; color: var(--subtle); }
+.cap i { font-style: normal; color: var(--accent); }
+
+/* Grids inside exhibits */
+.shot-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.shot-2 img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.deck-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .85rem; }
+.deck-4 img { aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+
+/* Editorial two-column on L0 paper (no nested boxes) */
+.editorial-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  padding-top: var(--block-gap);
+  border-top: 1px solid var(--line);
+}
+.plain-col { min-width: 0; display: flex; flex-direction: column; }
+.plain-col + .plain-col { padding-inline-start: clamp(1.4rem, 3vw, 2.5rem); border-inline-start: 1px solid var(--line); }
+
+.clean-list { margin: .85rem 0 0; padding: 0; list-style: none; }
+.clean-list li { padding-block: .55rem; border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted); }
+.clean-list li b { color: var(--ink); font-weight: 680; }
+
+/* Mini KPIs */
+.mini { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem 1rem; margin-top: 1.15rem; }
+.mini.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mini > div { padding-top: .55rem; border-top: 1px solid var(--line); }
+.mini b { display: block; font-variant-numeric: tabular-nums; font-size: clamp(1.08rem, 1.7vw, 1.4rem); font-weight: 750; letter-spacing: -.03em; line-height: 1.18; }
+.mini span { display: block; margin-top: .25rem; font-size: .8rem; color: var(--muted); line-height: 1.4; }
+
+/* 327 Lookbook Strip */
+.look-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, .85fr);
+  gap: 1.25rem 2.5rem;
+  align-items: end;
+}
+.look-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: .75rem;
+  margin-top: 1.4rem;
+}
+.look-tile { margin: 0; cursor: pointer; }
+.look-tile .img-wrap { overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: .25rem; }
+.look-tile img { aspect-ratio: 2 / 3; object-fit: cover; object-position: top center; transition: transform 280ms ease; }
+@media (hover: hover) { .look-tile:hover img { transform: scale(1.025); } }
+.look-tile figcaption { margin-top: .4rem; font-size: .76rem; color: var(--subtle); text-align: center; }
+
+.flat-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .85rem 1.5rem;
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: .82rem;
+  color: var(--muted);
+}
+.flat-thumbs { display: flex; gap: .5rem; }
+.flat-thumbs a { width: 52px; height: 52px; background: #fff; border: 1px solid var(--line); padding: 3px; border-radius: .2rem; display: block; flex: none; }
+.flat-thumbs img { width: 100%; height: 100%; object-fit: contain; }
+
+/* 04 Compliance & Honors (clean editorial balance) */
+.compliance-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  gap: clamp(1.25rem, 2.8vw, 2.2rem);
+  align-items: stretch;
+}
+.avatar-row { display: grid; grid-template-columns: 152px minmax(0, 1fr); gap: 1.35rem; align-items: start; margin-top: .9rem; }
+.avatar-frame { background: #fff; border: 1px solid var(--line); padding: .35rem; border-radius: .25rem; }
+.avatar-frame img { aspect-ratio: 3 / 4; object-fit: cover; object-position: top; }
+.avatar-frame span { display: block; text-align: center; font-size: .72rem; color: #4a4845; padding-top: .32rem; }
+
+.honors-stack { display: flex; flex-direction: column; justify-content: space-between; gap: 1.4rem; }
+.honor-row { padding-block: 1rem; border-top: 1px solid var(--line); }
+.honor-row:first-of-type { border-top: 2px solid var(--accent); }
+.honor-rank { font-family: var(--label-font); font-size: .72rem; font-weight: 700; color: var(--accent); letter-spacing: .06em; }
+.honor-row h4 { margin: .25rem 0 .22rem; font-size: 1.05rem; font-weight: 720; }
+.honor-row p { font-size: .86rem; color: var(--muted); }
+
+/* 05 Magic Mirror (flat editorial hierarchy, zero box-in-box) */
+.value-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 1.4rem;
+  margin-top: 1.25rem;
+}
+.value-3 > div { padding-top: .65rem; border-top: 1px solid var(--line); }
+.value-3 b { display: block; font-size: .92rem; color: var(--ink); }
+.value-3 span { display: block; margin-top: .25rem; font-size: .81rem; color: var(--muted); line-height: 1.5; }
+
+.support-block { margin-top: clamp(2rem, 4vw, 3rem); }
+.support-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 1.5rem; margin-bottom: 1.35rem; }
+.support-head h3 { font-size: clamp(1.15rem, 1.8vw, 1.4rem); font-weight: 720; }
+.support-5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-top: 1px solid var(--ink);
+}
+.support-col {
+  padding: 1.15rem 1rem 0 0;
+  min-width: 0;
+}
+.support-col + .support-col {
+  padding-inline-start: 1.05rem;
+  border-inline-start: 1px solid var(--line);
+}
+.support-col .s-no { font-family: var(--label-font); font-size: .72rem; font-weight: 700; color: var(--accent); letter-spacing: .08em; }
+.support-col h4 { margin: .4rem 0 .2rem; font-size: .96rem; font-weight: 720; line-height: 1.3; }
+.support-col .dept { font-size: .75rem; color: var(--subtle); margin-bottom: .5rem; }
+.support-col p { font-size: .82rem; color: var(--muted); line-height: 1.58; }
+
+/* 06 Roadmap */
+.roadmap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.roadmap-item { min-width: 0; padding-inline: clamp(1rem, 2vw, 1.6rem); }
+.roadmap-item:first-child { padding-inline-start: 0; }
+.roadmap-item:last-child { padding-inline-end: 0; }
+.roadmap-item + .roadmap-item { border-inline-start: 1px solid var(--line); }
+.roadmap-item h3 { margin-block: .45rem .55rem; font-size: clamp(1.12rem, 1.6vw, 1.32rem); font-weight: 720; }
+.roadmap-item p { color: var(--muted); font-size: .9rem; }
+
+/* Modals */
+.report-viewer, .lightbox {
+  width: min(96vw, 94rem);
+  height: 92dvh;
+  max-width: none;
+  max-height: none;
+  padding: clamp(.45rem, 1.2vw, 1rem);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--page);
+}
+.report-viewer::backdrop, .lightbox::backdrop { background: rgb(0 0 0 / 76%); }
+.report-viewer[open], .lightbox[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.report-frame { width: 100%; height: 100%; min-width: 0; min-height: 0; border: 1px solid var(--line); background: #fff; }
+.report-actions { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .55rem; }
+.report-actions .modal-title { font-size: .9rem; font-weight: 700; color: var(--ink); margin-inline-end: auto; }
+.report-actions a, .report-actions button { display: inline-flex; align-items: center; min-height: 40px; color: var(--accent); font: inherit; font-size: .86rem; }
+.report-actions a { text-decoration: underline; text-underline-offset: .22em; }
+.report-actions button { padding-inline: .85rem; border: 1px solid var(--line); background: var(--page); cursor: pointer; }
+.lightbox-body { min-height: 0; overflow: auto; display: grid; place-items: center; padding: .5rem; background: var(--panel); }
+.lightbox-body img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+html:has(dialog[open]) { overflow: hidden; }
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line);
+  font-size: .8rem;
+  color: var(--subtle);
+}
+
+/* Responsive */
+@media (max-width: 65rem) {
+  :root { --header-offset: 7.15rem; }
+  .topbar-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; }
+  .chapters { grid-column: 1 / -1; grid-row: 2; overflow-x: auto; padding: 0 .2rem .28rem; scrollbar-width: thin; }
+  .deck-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .look-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .support-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 0; gap: 1rem 1.5rem; }
+  .support-col, .support-col + .support-col { padding: 1rem 0 0; border-inline-start: 0; border-top: 1px solid var(--line); }
+}
+
+@media (max-width: 48rem) {
+  .hero, .section-head, .summary, .exhibit-split, .exhibit-split.reverse,
+  .editorial-2, .compliance-2, .look-head { grid-template-columns: minmax(0, 1fr); }
+  .plain-col + .plain-col { padding-inline-start: 0; padding-top: 1.5rem; border-inline-start: 0; border-top: 1px solid var(--line); }
+  .hero h1 { font-size: clamp(2.05rem, 8.2vw, 3.5rem); }
+  .roadmap { grid-template-columns: minmax(0, 1fr); }
+  .roadmap-item, .roadmap-item:first-child, .roadmap-item:last-child { padding: 1.05rem 0; }
+  .roadmap-item + .roadmap-item { border-inline-start: 0; border-top: 1px solid var(--line); }
+  .value-3 { grid-template-columns: minmax(0, 1fr); }
+  .avatar-row { grid-template-columns: 120px minmax(0, 1fr); }
+  .mini { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 33rem) {
+  .chapters { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; padding: 0; }
+  .chapters a { padding-inline: .1rem; font-size: .8125rem; }
+  .chapters .wide-label { display: none; }
+  .chapters .short-label { display: inline; }
+  .stats, .summary-side { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat { padding: 1rem .75rem 1rem 0; }
+  .stat + .stat { padding-inline-start: .85rem; }
+  .stat:nth-child(3) { padding-inline-start: 0; border-inline-start: 0; }
+  .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .shot-2, .support-5 { grid-template-columns: minmax(0, 1fr); }
+  .look-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .avatar-row { grid-template-columns: minmax(0, 1fr); }
+  .avatar-frame { max-width: 170px; }
+  .brand span { margin-inline-start: .35rem; padding-inline-start: .35rem; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@page { size: A4 landscape; margin: 12mm; }
+@media print {
+  :root { color-scheme: light; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .topbar { position: static; }
+  .topbar-inner { display: block; padding-inline: 0; }
+  .chapters, .archive-link, .skip-link, dialog { display: none; }
+  main { padding-inline: 0; }
+}
+  </style>
+<link rel="stylesheet" href="/monthly-reports/assets/report-fonts.css?v=776dc9b060">
+</head>
+<body>
+  <a class="skip-link" href="#top">跳到报告正文</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">BALABALA <span>AI 创意设计</span></a>
+      <nav class="chapters" aria-label="月报章节">
+        <a href="#overview" aria-label="本月摘要"><span class="wide-label">本月摘要</span><span class="short-label">摘要</span></a>
+        <a href="#platforms" aria-label="双平台升级"><span class="wide-label">双平台</span><span class="short-label">平台</span></a>
+        <a href="#delivery" aria-label="重点交付"><span class="wide-label">重点交付</span><span class="short-label">交付</span></a>
+        <a href="#compliance" aria-label="版权与荣誉"><span class="wide-label">版权荣誉</span><span class="short-label">荣誉</span></a>
+        <a href="#mirror" aria-label="魔镜提案"><span class="wide-label">魔镜提案</span><span class="short-label">魔镜</span></a>
+        <a href="#next">下一步</a>
+      </nav>
+      <a class="archive-link" href="/monthly-reports/">月报档案</a>
+    </div>
+  </header>
+
+<main id="top" tabindex="-1">
+  <!-- HERO -->
+  <div class="hero" aria-labelledby="report-title">
+    <div>
+      <div class="eyebrow">DECEMBER 2026 / MONTHLY REPORT</div>
+      <h1 id="report-title">能力成型，<br><em>全面进场。</em></h1>
+      <p class="lede">12 月巴拉智绘上线 3D 鞋履设计与门店洞察 360 一期，巴拉视界整合批量换装；业务侧交付年度大会视觉包与 28SS 材料策略，跑通 327 订货会全自动批跑，并落定版权虚拟人合作。</p>
+      <div class="hero-meta"><span class="beta">No.09 · 2026 年度收官</span></div>
+    </div>
+    <div class="hero-art">
+      <div class="viewfinder" aria-hidden="true"></div>
+      <div class="grid">
+        <div class="cell">
+          <small>BALA CANVAS · 3D &amp; STORE 360</small>
+          <strong>3D 鞋履设计与门店洞察上线</strong>
+          <small>5 款经典鞋型拆解换色 · 巡店识款打通</small>
+        </div>
+        <div class="cell">
+          <small>ORDER FAIR 327</small>
+          <strong>14 分 18 秒 / 181 张</strong>
+          <small>8 并发全自动批跑 · 零报错</small>
+        </div>
+        <div class="cell">
+          <small>INNOVATION AWARD</small>
+          <strong>年度二等奖 · 第 2 名</strong>
+          <small>双平台商标公告期满 · 觉屿 1.2 万落地</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 01 SUMMARY -->
+  <section id="overview">
+    <div class="section-head">
+      <div><div class="section-index">01 / EXECUTIVE SUMMARY</div><h2>本月工作摘要</h2></div>
+      <p>从 11 月打通内测底座，到 12 月把 3D 交互、批量自动化与年终视觉全部送上真实业务一线。</p>
+    </div>
+    <div class="summary">
+      <div class="summary-main">
+        <h3>双平台补齐硬能力，年终业务集中收官</h3>
+        <p>平台端上线「3D 鞋履设计」「门店洞察 360」巡店识款，并完成巴拉视界批量换装、对照检查与版型微调一体化整合。</p>
+        <p>业务端交付商品系统 12.30 大会动态演示与 90 秒年终片《现在，换代》、28SS 春夏材料策略交互报告，并跑通 327 订货会全自动批跑与 AI 陈列验证。</p>
+      </div>
+      <div class="summary-side">
+        <div class="metric accent"><div class="value">5 款</div><div class="label">3D 经典童鞋上线 Canvas</div></div>
+        <div class="metric"><div class="value">14分18秒</div><div class="label">327 全自动批跑 181 张</div></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num">44 张</div><div class="caption">AI 陈列透明 PNG 样件（22 款）</div></div>
+      <div class="stat"><div class="num">1.2 万元</div><div class="caption">觉屿儿童写实虚拟人（14 天工期）</div></div>
+      <div class="stat"><div class="num">2 项荣誉</div><div class="caption">创新二等奖（第 2 名）+ 创新突破奖</div></div>
+      <div class="stat"><div class="num">12 / 27</div><div class="caption">双平台商标公告期满</div></div>
+    </div>
+  </section>
+
+  <!-- 02 PLATFORMS -->
+  <section id="platforms">
+    <div class="section-head">
+      <div><div class="section-index">02 / BALA CANVAS &amp; BALA VISION</div><h2>双平台核心能力升级</h2></div>
+      <p>直击鞋品 3D 推演、巡店识款与大批量换装三类高频作业场景。</p>
+    </div>
+
+    <article class="exhibit">
+      <div class="exhibit-split">
+        <figure>
+          <video controls preload="metadata" playsinline poster="assets/shoe-3d-poster.webp">
+            <source src="assets/shoe-3d.mp4" type="video/mp4">
+          </video>
+        </figure>
+        <div class="exhibit-copy">
+          <div class="kicker">BALA CANVAS · 3D FOOTWEAR</div>
+          <h3>「3D 鞋履设计」正式上线</h3>
+          <p>联动鞋品团队完成 <strong>5 款经典鞋型</strong>（小章鱼机能鞋、猫爪鞋、泡芙德训鞋、清风体测鞋、小章鱼学步鞋）3D 建模与工作台上线。支持 360° 旋转、一键爆炸拆解、10 类鞋材分区换色，一键保存标准六视图送入画布。</p>
+          <div class="action-row">
+            <button type="button" class="btn-primary" data-modal-src="assets/shoe-3d-studio.html" data-modal-title="童鞋 3D 定制台 · 实时交互体验">打开 3D 定制台体验 ⤢</button>
+            <a class="btn-link" href="assets/shoe-3d-studio.html" target="_blank" rel="noopener">新窗口全屏 ↗</a>
+          </div>
+          <div class="status">已上线巴拉智绘</div>
+        </div>
+      </div>
+
+      <div class="exhibit-sub">
+        <div class="sub-label"><span>巴拉智绘线上实机界面</span><span>点击放大查看</span></div>
+        <div class="shot-2">
+          <figure>
+            <a class="zoomable" href="assets/canvas-shoe-explode.webp" data-lightbox="巴拉智绘 · 猫爪鞋一键爆炸拆解（24 部件）">
+              <img src="assets/canvas-shoe-explode.webp" alt="巴拉智绘 3D 鞋履一键爆炸拆解界面" loading="lazy">
+            </a>
+            <figcaption class="cap"><span>猫爪鞋一键拆解（24 部件）</span><i>⤢</i></figcaption>
+          </figure>
+          <figure>
+            <a class="zoomable" href="assets/canvas-shoe-model.webp" data-lightbox="巴拉智绘 · 小章鱼机能鞋分区换色换材质（34 部件）">
+              <img src="assets/canvas-shoe-model.webp" alt="巴拉智绘小章鱼机能鞋分区换色换材质界面" loading="lazy">
+            </a>
+            <figcaption class="cap"><span>小章鱼机能鞋材质调色（34 部件）</span><i>⤢</i></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <div class="editorial-2 block-gap">
+      <article class="plain-col">
+        <div class="kicker">BALA VISION · BATCH TRY-ON</div>
+        <h3>巴拉视界：批量换装全链路整合</h3>
+        <p>解除 10MB 传图限制，完成「批量换装 + 对照检查 + 版型/长度微调」一体化整合与 UI 焕新，单次最高支持 10 套批跑与逐件核验。</p>
+        <figure style="margin-top:1rem">
+          <a class="zoomable" href="assets/vision-batch-check.webp" data-lightbox="巴拉视界 · 整套换装对照检查实机界面">
+            <img src="assets/vision-batch-check.webp" alt="巴拉视界整套换装对照检查实机界面" loading="lazy">
+          </a>
+          <figcaption class="cap"><span>整套换装对照检查实机界面</span><i>⤢</i></figcaption>
+        </figure>
+      </article>
+
+      <article class="plain-col">
+        <div class="kicker">BALA CANVAS · STORE 360</div>
+        <h3>「门店洞察 360」一期（巡店识款）上线</h3>
+        <p>store360 巡店识款模块接入巴拉智绘，把门店实拍与款式识别收口至同一工作台。</p>
+        <ul class="clean-list">
+          <li><b>一期已通</b>：手动选款全链路正式上线 Canvas</li>
+          <li><b>持续推进</b>：自动识款流程联调验证中</li>
+          <li><b>二期排期</b>：货盘分析（品类与色仓报告）待一期稳定后启动</li>
+        </ul>
+        <div class="status">手动选款已上线</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 03 DELIVERY -->
+  <section id="delivery">
+    <div class="section-head">
+      <div><div class="section-index">03 / BUSINESS DELIVERY</div><h2>年终重磅交付与业务赋能</h2></div>
+      <p>大会成片、28SS 交互报告、327 全自动批跑与 AI 陈列样件，全部实机可播、可点。</p>
+    </div>
+
+    <!-- 3.1 Annual Plan -->
+    <article class="exhibit">
+      <div class="exhibit-split">
+        <figure>
+          <video controls preload="metadata" playsinline poster="assets/year-end-poster.webp">
+            <source src="assets/year-end-90s.mp4" type="video/mp4">
+          </video>
+        </figure>
+        <div class="exhibit-copy">
+          <div class="kicker">ANNUAL CONFERENCE · FILM &amp; HTML DECK</div>
+          <h3>2027 年度经营计划大会视觉包 &amp; 《现在，换代》</h3>
+          <p>交付 90 秒整拍年终片《现在，换代》，以“AI 改写设计、拍摄与货品方式，拍板的始终是人”为主线，完整串联面料肌理、陈列与动态大片。</p>
+          <p>同步将 48 页大会稿升级为 <strong>64 步离线全屏单键 HTML 动态演示</strong>，彻底告别静态 PPT 限制。</p>
+          <div class="status">已交付 12.30 商品系统大会</div>
+        </div>
+      </div>
+
+      <div class="exhibit-sub">
+        <div class="sub-label"><span>单键 HTML 动态演示精选页面（64 步离线全屏）</span><span>点击放大查看原页</span></div>
+        <div class="deck-4">
+          <figure>
+            <a class="zoomable" href="assets/annual-plan-01.webp" data-lightbox="大会 HTML 演示精选 · 26 年商品系统复盘">
+              <img src="assets/annual-plan-01.webp" alt="26年商品系统复盘三列视觉页" loading="lazy">
+            </a>
+            <figcaption class="cap"><span>商品系统年度复盘</span><i>⤢</i></figcaption>
+          </figure>
+          <figure>
+            <a class="zoomable" href="assets/annual-plan-02.webp" data-lightbox="大会 HTML 演示精选 · 户外场景店迭代">
+              <img src="assets/annual-plan-02.webp" alt="户外场景店迭代对比页" loading="lazy">
+            </a>
+            <figcaption class="cap"><span>户外场景店迭代</span><i>⤢</i></figcaption>
+          </figure>
+          <figure>
+            <a class="zoomable" href="assets/annual-plan-03.webp" data-lightbox="大会 HTML 演示精选 · 商品群金字塔交互页">
+              <img src="assets/annual-plan-03.webp" alt="商品群金字塔交互页" loading="lazy">
+            </a>
+            <figcaption class="cap"><span>商品群金字塔交互</span><i>⤢</i></figcaption>
+          </figure>
+          <figure>
+            <a class="zoomable" href="assets/annual-plan-04.webp" data-lightbox="大会 HTML 演示精选 · 黑标时尚鹅绒温度梯队">
+              <img src="assets/annual-plan-04.webp" alt="黑标时尚鹅绒温度梯队页" loading="lazy">
+            </a>
+            <figcaption class="cap"><span>黑标鹅绒温度梯队</span><i>⤢</i></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3.2 28SS Report -->
+    <article class="exhibit block-gap">
+      <div class="exhibit-split reverse">
+        <div class="exhibit-copy">
+          <div class="kicker">MATERIAL STRATEGY · 28SS</div>
+          <h3>《28Q1 / 28Q2 春夏材料策略报告》</h3>
+          <p>面向面料部输出深化版交互报告（V4.2）：以 27PLM 与三年春夏实绩为底，叠加多渠道 VOC 原声与 WOW-TREND 28SS 趋势，给出双轨 9 条 5WHY、三源双方案与针·梭·牛·毛四维执行包。</p>
+          <div class="mini">
+            <div><b>3,667万</b><span>PLM 基准</span></div>
+            <div><b>4,317</b><span>分析 SKC</span></div>
+            <div><b>9 条</b><span>5WHY 根因</span></div>
+            <div><b>4 大战役</b><span>守盘/放大/熔断/锁价</span></div>
+          </div>
+          <div class="action-row">
+            <button type="button" class="btn-primary" data-modal-src="assets/fabric-28ss-report.html" data-modal-title="28Q1 / 28Q2 巴拉巴拉春夏材料策略报告">打开完整交互报告 ⤢</button>
+            <a class="btn-link" href="assets/fabric-28ss-report.html" target="_blank" rel="noopener">新标签页阅读 ↗</a>
+          </div>
+        </div>
+        <figure>
+          <a class="zoomable" href="assets/fabric-28ss-report.html" data-modal-src="assets/fabric-28ss-report.html" data-modal-title="28Q1 / 28Q2 巴拉巴拉春夏材料策略报告">
+            <img src="assets/report-28ss-cover.webp" alt="28Q1/28Q2 春夏材料策略报告交互首页" loading="lazy">
+          </a>
+          <figcaption class="cap"><span>点击打开完整交互报告</span><i>⤢</i></figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- 3.3 327 Order Fair Full Automation -->
+    <article class="exhibit block-gap">
+      <div class="look-head">
+        <div class="exhibit-copy">
+          <div class="kicker">ORDER FAIR 327 · FULL AUTOMATION</div>
+          <h3>327 订货会 AI 人台：跑通全自动化批跑流程</h3>
+          <p>面向订货会大批量人台需求，跑通<strong>完全自动化</strong>生图管线：基于市场交接 PPT，一次性自动产出 <strong>121 件单品白底 + 60 套模特上身（共 181 张）</strong>，8 并发仅耗时 <strong>14 分 18 秒</strong>（零报错，约 14 秒/套），含校准与质检回修端到端约 <strong>35 分钟</strong>。</p>
+        </div>
+        <div class="mini cols-2" style="margin-top:0">
+          <div><b>14分18秒</b><span>8 并发全自动 181 张 · 零报错</span></div>
+          <div><b>~35 分钟</b><span>含校准与回修端到端全流程</span></div>
+        </div>
+      </div>
+
+      <div class="look-strip">
+        <figure class="look-tile" data-lightbox-src="assets/327-look-1.webp" data-lightbox-title="327 全自动批跑 · 男童 8A 主题 01">
+          <div class="img-wrap"><img src="assets/327-look-1.webp" alt="男童8A主题01" loading="lazy"></div>
+          <figcaption>男童 · 8A 01</figcaption>
+        </figure>
+        <figure class="look-tile" data-lightbox-src="assets/327-look-2.webp" data-lightbox-title="327 全自动批跑 · 男童 8A 主题 02">
+          <div class="img-wrap"><img src="assets/327-look-2.webp" alt="男童8A主题02" loading="lazy"></div>
+          <figcaption>男童 · 8A 02</figcaption>
+        </figure>
+        <figure class="look-tile" data-lightbox-src="assets/327-look-3.webp" data-lightbox-title="327 全自动批跑 · 男童 7A 精致 01">
+          <div class="img-wrap"><img src="assets/327-look-3.webp" alt="男童7A精致01" loading="lazy"></div>
+          <figcaption>男童 · 7A 01</figcaption>
+        </figure>
+        <figure class="look-tile" data-lightbox-src="assets/327-look-4.webp" data-lightbox-title="327 全自动批跑 · 女童 7A 精致 01">
+          <div class="img-wrap"><img src="assets/327-look-4.webp" alt="女童7A精致01" loading="lazy"></div>
+          <figcaption>女童 · 7A 01</figcaption>
+        </figure>
+        <figure class="look-tile" data-lightbox-src="assets/327-look-5.webp" data-lightbox-title="327 全自动批跑 · 女童 8A 主题 01">
+          <div class="img-wrap"><img src="assets/327-look-5.webp" alt="女童8A主题01" loading="lazy"></div>
+          <figcaption>女童 · 8A 01</figcaption>
+        </figure>
+        <figure class="look-tile" data-lightbox-src="assets/327-look-6.webp" data-lightbox-title="327 全自动批跑 · 女童 8A 公主裙">
+          <div class="img-wrap"><img src="assets/327-look-6.webp" alt="女童8A公主裙" loading="lazy"></div>
+          <figcaption>女童 · 公主裙</figcaption>
+        </figure>
+      </div>
+
+      <div class="flat-bar">
+        <div class="flat-thumbs">
+          <a href="assets/327-flat-1.webp" data-lightbox="同批次全自动输出 · 单品白底图 01"><img src="assets/327-flat-1.webp" alt="单品白底图01" loading="lazy"></a>
+          <a href="assets/327-flat-2.webp" data-lightbox="同批次全自动输出 · 单品白底图 02"><img src="assets/327-flat-2.webp" alt="单品白底图02" loading="lazy"></a>
+        </div>
+        <span>同批次自动拆出 121 件白底单品并直接驱动上身成片，点击任意缩略图可看原图。</span>
+      </div>
+    </article>
+
+    <!-- 3.4 AI Display -->
+    <article class="exhibit block-gap">
+      <div class="exhibit-split">
+        <figure>
+          <a class="zoomable" href="assets/display-compare.webp" data-lightbox="AI 陈列专项 · 22 款正面拓展三连侧挂与三层叠放对照全图">
+            <img src="assets/display-compare.webp" alt="22款童装正面拓展侧挂与叠放透明PNG对照图" loading="lazy" style="max-height:24rem;object-fit:cover;object-position:top">
+          </a>
+          <figcaption class="cap"><span>点击放大查看 22 款完整对照</span><i>⤢</i></figcaption>
+        </figure>
+        <div class="exhibit-copy">
+          <div class="kicker">VISUAL MERCHANDISING · AI DISPLAY</div>
+          <h3>AI 陈列专项：正面拓展侧挂与叠放验证</h3>
+          <p>配合订货系统完成 22 款商品正面图拓展测试，输出 <strong>44 张</strong>透明底 PNG（每款对应三件侧挂 + 三层叠放，按款色编码直连板仓）；同步完成 2,000 SKC 并发洗图算力评估，留存 327 批次洗图支撑下季测试。</p>
+          <div class="mini cols-2">
+            <div><b>22 款 / 44 张</b><span>三连侧挂 + 三层叠放 PNG</span></div>
+            <div><b>2,000 SKC</b><span>下一季并发洗图排期对齐</span></div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 04 COMPLIANCE & HONORS -->
+  <section id="compliance">
+    <div class="section-head">
+      <div><div class="section-index">04 / COMPLIANCE &amp; HONORS</div><h2>版权破局、确权与年度荣誉</h2></div>
+      <p>补齐商用虚拟人版权与自研平台商标确权两块基石，并收获两项年度创新表彰。</p>
+    </div>
+
+    <div class="compliance-2">
+      <article class="exhibit" style="display:flex;flex-direction:column">
+        <div class="kicker">VIRTUAL MODEL · HIGH VALUE SOURCING</div>
+        <h3 style="margin-block:.42rem .2rem;font-size:clamp(1.2rem,1.85vw,1.48rem);font-weight:720">儿童写实虚拟人定制落地（觉屿科技）</h3>
+        <div class="avatar-row">
+          <figure class="avatar-frame">
+            <a href="assets/kid-model-e12.webp" data-lightbox="二审定型 · 中性幼童写实虚拟人基准形象">
+              <img src="assets/kid-model-e12.webp" alt="二审选定幼童写实虚拟人基准形象" loading="lazy">
+            </a>
+            <span>二审定型基准脸</span>
+          </figure>
+          <p style="color:var(--muted)">联合幼童业务定型中性基准脸，敲定<strong>觉屿科技</strong>以 <strong>1.2 万元</strong>高性价比拿下全套版权资产定制，以极低试错成本打通巴拉视界商用模特合规闭环。</p>
+        </div>
+        <div class="mini" style="margin-top:auto;padding-top:1.25rem">
+          <div><b>1.2 万元</b><span>含税总价</span></div>
+          <div><b>14 天</b><span>制作工期</span></div>
+          <div><b>2K PBR</b><span>写实贴图</span></div>
+          <div><b>UE5+绑定</b><span>全身与面部</span></div>
+        </div>
+      </article>
+
+      <div class="honors-stack">
+        <div>
+          <div class="kicker">ANNUAL INNOVATION AWARDS · 2025–2026</div>
+          <div class="honor-row" style="margin-top:.65rem">
+            <div class="honor-rank">主奖项 · 二等奖（全事业部第 2 名 / 3.736 分）</div>
+            <h4>《AI 驱动的童装色仓陈列交互平台》</h4>
+            <p>货盘色仓陈列交互创新实践获评委会高分认可。</p>
+          </div>
+          <div class="honor-row">
+            <div class="honor-rank">专项年度奖 · 创新突破奖（商品系统 × 品牌形象部）</div>
+            <h4>《AIGC 换装》</h4>
+            <p>跨部门打通 AI 换装至真实订货与视觉生产链路。</p>
+          </div>
+        </div>
+
+        <div style="padding-top:1rem;border-top:1px solid var(--line)">
+          <div class="kicker">TRADEMARK · IP PROTECTION</div>
+          <h4 style="margin:.38rem 0 .3rem;font-size:1.05rem;font-weight:720">「巴拉智绘」「巴拉视界」双商标公告期满</h4>
+          <p style="font-size:.88rem;color:var(--muted)">已于 <strong>12 月 27 日</strong>正式公告期满，无异议预计 2027 年 1 月 20 日前后拿证，完成自研平台品牌确权。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 MAGIC MIRROR PROPOSAL -->
+  <section id="mirror">
+    <div class="section-head">
+      <div><div class="section-index">05 / RETAIL AI PROPOSAL</div><h2>新场景孵化：<br>Balabala Buddies 魔镜</h2></div>
+      <p>将门店 AI 交互原型改造为巴拉巴拉专属魔镜，以 Balabala Buddies 承接即时试穿、选款数据采集与门店连带。</p>
+    </div>
+
+    <article class="exhibit">
+      <div class="exhibit-split">
+        <figure>
+          <video controls preload="metadata" playsinline poster="assets/magic-mirror-poster.webp">
+            <source src="assets/magic-mirror-demo.mp4" type="video/mp4">
+          </video>
+        </figure>
+        <div class="exhibit-copy">
+          <div class="kicker">CONCEPT DEMO → BALABALA UPGRADE</div>
+          <h3>即时上身试穿，同步沉淀选款数据</h3>
+          <p>基于 12 月跨部门共创沉淀的「多语种语音导购 + 商品检索 + 搭配间」原型（左图为概念演示），计划升级为巴拉巴拉自用的 <strong>Balabala Buddies 魔镜</strong>，服务亲子与外籍进店客群。</p>
+          <div class="value-3">
+            <div><b>即时上身试穿</b><span>魔镜一键看搭配与尺码，降低反复换衣门槛</span></div>
+            <div><b>反哺下季选货</b><span>沉淀真实点击与选款偏好数据，支持企划选货</span></div>
+            <div><b>提升门店连带</b><span>由单品找款延展至整套推荐，导购精准拿货</span></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="support-block">
+      <div class="support-head">
+        <div>
+          <div class="kicker">SUPPORT NEEDED</div>
+          <h3 style="margin-top:.3rem">巴拉巴拉进店试点所需 5 项协同支持</h3>
+        </div>
+      </div>
+      <div class="support-5">
+        <div class="support-col">
+          <div class="s-no">01</div>
+          <h4>IP 形象与规范</h4>
+          <div class="dept">品牌形象部 / IP 团队</div>
+          <p>明确出镜的 Balabala Buddies 角色资产、基础互动动效及门店大屏商用口径。</p>
+        </div>
+        <div class="support-col">
+          <div class="s-no">02</div>
+          <h4>商品池与数据回传</h4>
+          <div class="dept">商品企划 / 数字中心</div>
+          <p>开放试点店在售款结构化资料与双语字段，打通顾客选款偏好埋点回流。</p>
+        </div>
+        <div class="support-col">
+          <div class="s-no">03</div>
+          <h4>试点门店与硬件</h4>
+          <div class="dept">零售运营 / 空间工程部</div>
+          <p>锁定 1–2 家核心大店或文旅旗舰店，落位立式触控魔镜屏、摄像头与拾音点位。</p>
+        </div>
+        <div class="support-col">
+          <div class="s-no">04</div>
+          <h4>试穿与语音算力</h4>
+          <div class="dept">财务 / 部门预算</div>
+          <p>核定试点期实时上身试穿与多语种语音交互的 API Token 专项预算。</p>
+        </div>
+        <div class="support-col">
+          <div class="s-no">05</div>
+          <h4>导购协同与复盘</h4>
+          <div class="dept">零售运营 / 门店团队</div>
+          <p>指定接口人跑通 2–4 周“魔镜试穿 → 导购拿货”闭环，回收选款与连带数据。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 NEXT -->
+  <section id="next">
+    <div class="section-head">
+      <div><div class="section-index">06 / NEXT MOVES · 2027 Q1</div><h2>2027 开年重点</h2></div>
+      <p>将 12 月跑通的自动化管线、版权数字人与魔镜方案推向规模化产出。</p>
+    </div>
+    <div class="roadmap">
+      <div class="roadmap-item">
+        <div class="phase">01 / ORDER FAIR</div>
+        <h3>327 人台全自动规模产出</h3>
+        <p>依托已跑通的自动化批跑管线，1 月中下旬承接实拍静物图高效输出大批量 AI 人台。</p>
+      </div>
+      <div class="roadmap-item">
+        <div class="phase">02 / VISION &amp; IP</div>
+        <h3>版权数字人入库 &amp; 双商标拿证</h3>
+        <p>验收觉屿科技儿童写实虚拟人接入巴拉视界，同步取回双平台商标注册证书。</p>
+      </div>
+      <div class="roadmap-item">
+        <div class="phase">03 / RETAIL &amp; CANVAS</div>
+        <h3>魔镜试点立项与门店洞察纵深</h3>
+        <p>推动 Balabala Buddies 魔镜资源拉通落地，同步完成门店洞察 360 自动选款与二期排期。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer"><span>BALABALA / AI 创意设计</span><span>DECEMBER 2026 · INTERNAL REPORT</span></div>
+</main>
+
+<dialog class="report-viewer" id="interactive-modal" aria-label="交互内容预览">
+  <form class="report-actions" method="dialog">
+    <span class="modal-title" id="modal-title">交互预览</span>
+    <a id="modal-external" href="#" target="_blank" rel="noopener">在新标签页打开 ↗</a>
+    <button autofocus>关闭</button>
+  </form>
+  <iframe class="report-frame" id="modal-frame" title="交互预览窗口"></iframe>
+</dialog>
+
+<dialog class="lightbox" id="image-lightbox" aria-label="图片放大查看">
+  <form class="report-actions" method="dialog">
+    <span class="modal-title" id="lightbox-title">图片预览</span>
+    <a id="lightbox-external" href="#" target="_blank" rel="noopener">查看原图 ↗</a>
+    <button autofocus>关闭</button>
+  </form>
+  <div class="lightbox-body"><img id="lightbox-img" alt=""></div>
+</dialog>
+
+<!-- report-nav:start -->
+<style>
+html body .rn-bar{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:25;display:flex;align-items:stretch;height:44px;max-width:calc(100vw - 24px);margin:0;padding:0 4px;background:rgba(17,17,17,.9);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);color:#f3f2ee;border:1px solid rgba(255,255,255,.08);border-radius:999px;box-shadow:0 12px 32px rgba(0,0,0,.18);font:500 12px/1 ReportLatin,ReportHan,-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif;letter-spacing:.08em;-webkit-font-smoothing:antialiased;transition:opacity .3s,transform .3s}
+html body .rn-bar *{box-sizing:border-box;margin:0}
+html body .rn-bar a,html body .rn-bar .rn-i{display:flex;align-items:center;gap:9px;padding:0 15px;border-radius:999px;color:#f3f2ee;text-decoration:none;white-space:nowrap;background:transparent;transition:background .25s}
+html body .rn-bar a:hover{background:rgba(255,255,255,.1)}
+html body .rn-bar a:focus-visible{outline:1px solid #f3f2ee;outline-offset:-4px}
+html body .rn-bar .rn-dot{width:7px;height:7px;border-radius:50%;background:#f3f2ee;flex:none}
+html body .rn-bar .rn-sep{width:1px;align-self:center;height:16px;background:rgba(255,255,255,.2);flex:none}
+html body .rn-bar .rn-cur{color:#9a9993;font-family:ReportLatin,ReportHan,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.16em;font-size:11px}
+html body .rn-bar .rn-off{color:#5d5c58}
+html body .rn-space{height:84px}
+html.cover-shot body .rn-bar,html.cover-shot body .rn-space{display:none}
+@media (max-width:480px){html body .rn-bar .rn-cur,html body .rn-bar .rn-sep.rn-s2{display:none}html body .rn-bar a,html body .rn-bar .rn-i{padding:0 12px}}
+@media print{html body .rn-bar,html body .rn-space{display:none}}
+</style>
+<div class="rn-space" aria-hidden="true"></div>
+<div class="rn-bar" role="navigation" aria-label="月度汇报导航"><a class="rn-home" href="/monthly-reports/"><span class="rn-dot" aria-hidden="true"></span>月报档案</a><span class="rn-sep" aria-hidden="true"></span><a class="rn-prev" href="/monthly-reports/2026-11/" aria-label="上一期：11月">← 11月</a><span class="rn-i rn-cur">No.09 · 12</span><span class="rn-i rn-off" aria-hidden="true">最新 —</span></div>
+<!-- report-nav:end -->
+
+  <script>
+    if (new URLSearchParams(location.search).has('cover')) document.documentElement.classList.add('cover-shot');
+
+    const nav = document.querySelector('.chapters');
+    const links = [...nav.querySelectorAll('a')];
+    const sections = links.map(link => document.querySelector(link.hash));
+    const header = document.querySelector('.topbar');
+    let observer;
+
+    function observeChapters() {
+      observer?.disconnect();
+      const offset = Math.min(innerHeight - 1, Math.ceil(header.getBoundingClientRect().bottom + 50));
+      observer = new IntersectionObserver(() => {
+        const active = sections.findLastIndex(section => section.getBoundingClientRect().top <= offset);
+        links.forEach((link, index) => {
+          if (index === active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+        const link = links[active];
+        if (!link) return;
+        const { left, right } = link.getBoundingClientRect();
+        const bounds = nav.getBoundingClientRect();
+        if (left < bounds.left || right > bounds.right) {
+          nav.scrollLeft += (left + right - bounds.left - bounds.right) / 2;
+        }
+      }, { rootMargin: `-${offset}px 0px -${innerHeight - offset - 1}px 0px` });
+      sections.forEach(section => observer.observe(section));
+    }
+    addEventListener('resize', observeChapters);
+    observeChapters();
+
+    const modal = document.getElementById('interactive-modal');
+    const modalFrame = document.getElementById('modal-frame');
+    const modalTitle = document.getElementById('modal-title');
+    const modalExt = document.getElementById('modal-external');
+    function openInteractive(src, title) {
+      if (!modal.showModal) { window.open(src, '_blank', 'noopener'); return; }
+      modalTitle.textContent = title || '交互预览';
+      modalExt.href = src;
+      if (modalFrame.getAttribute('src') !== src) modalFrame.src = src;
+      modal.showModal();
+    }
+    document.querySelectorAll('[data-modal-src]').forEach(el => {
+      el.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        openInteractive(el.dataset.modalSrc, el.dataset.modalTitle);
+      });
+    });
+    modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+
+    const lb = document.getElementById('image-lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbTitle = document.getElementById('lightbox-title');
+    const lbExt = document.getElementById('lightbox-external');
+    function openLightbox(src, title) {
+      if (!lb.showModal) { window.open(src, '_blank', 'noopener'); return; }
+      lbImg.src = src;
+      lbImg.alt = title || '';
+      lbTitle.textContent = title || '图片预览';
+      lbExt.href = src;
+      lb.showModal();
+    }
+    document.querySelectorAll('a[data-lightbox]').forEach(el => {
+      el.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        openLightbox(el.getAttribute('href'), el.dataset.lightbox);
+      });
+    });
+    document.querySelectorAll('[data-lightbox-src]').forEach(el => {
+      el.addEventListener('click', () => openLightbox(el.dataset.lightboxSrc, el.dataset.lightboxTitle));
+    });
+    lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+  </script>
+</body>
+</html>
