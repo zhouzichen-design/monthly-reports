@@ -468,6 +468,40 @@ section[id] {
 .value-3 b { display: block; font-size: .92rem; color: var(--ink); }
 .value-3 span { display: block; margin-top: .25rem; font-size: .81rem; color: var(--muted); line-height: 1.5; }
 
+.receipt-case {
+  display: grid;
+  grid-template-columns: minmax(0, .44fr) minmax(0, .56fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: center;
+}
+.receipt-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  padding: 1rem 1rem .75rem;
+}
+.receipt-stage a {
+  display: block;
+  cursor: pointer;
+  border-radius: .2rem;
+  box-shadow: 0 10px 28px rgb(20 30 46 / 12%);
+  overflow: hidden;
+  transition: transform 240ms ease;
+}
+@media (hover: hover) {
+  .receipt-stage a:hover { transform: translateY(-2px); }
+}
+.receipt-stage img {
+  width: auto;
+  max-height: 29rem;
+  border-radius: 0;
+}
+.receipt-stage .cap { width: 100%; margin-top: .7rem; }
+.mini.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
 .support-block { margin-top: clamp(2rem, 4vw, 3rem); }
 .support-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 1.5rem; margin-bottom: 1.35rem; }
 .support-head h3 { font-size: clamp(1.15rem, 1.8vw, 1.4rem); font-weight: 720; }
@@ -546,7 +580,7 @@ html:has(dialog[open]) { overflow: hidden; }
 
 @media (max-width: 48rem) {
   .hero, .section-head, .summary, .exhibit-split, .exhibit-split.reverse,
-  .editorial-2, .compliance-2, .look-head { grid-template-columns: minmax(0, 1fr); }
+  .editorial-2, .compliance-2, .look-head, .receipt-case { grid-template-columns: minmax(0, 1fr); }
   .plain-col + .plain-col { padding-inline-start: 0; padding-top: 1.5rem; border-inline-start: 0; border-top: 1px solid var(--line); }
   .hero h1 { font-size: clamp(2.05rem, 8.2vw, 3.5rem); }
   .roadmap { grid-template-columns: minmax(0, 1fr); }
@@ -585,7 +619,7 @@ html:has(dialog[open]) { overflow: hidden; }
   main { padding-inline: 0; }
 }
   </style>
-<link rel="stylesheet" href="/monthly-reports/assets/report-fonts.css?v=776dc9b060">
+<link rel="stylesheet" href="/monthly-reports/assets/report-fonts.css?v=586731dfbf">
 </head>
 <body>
   <a class="skip-link" href="#top">跳到报告正文</a>
@@ -960,6 +994,29 @@ html:has(dialog[open]) { overflow: hidden; }
             <div><b>即时上身试穿</b><span>魔镜一键看搭配与尺码，降低反复换衣门槛</span></div>
             <div><b>反哺下季选货</b><span>沉淀真实点击与选款偏好数据，支持企划选货</span></div>
             <div><b>提升门店连带</b><span>由单品找款延展至整套推荐，导购精准拿货</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exhibit-sub">
+        <div class="sub-label"><span>现场实测产出案例 · 2026-12-25</span><span>点击小票查看高清全图</span></div>
+        <div class="receipt-case">
+          <figure class="receipt-stage">
+            <a href="assets/magic-mirror-receipt.webp" data-lightbox="魔镜现场实测小票 · 品牌形象高级总监 姚晟当场试验产出（NO.SF-261225MDZT）">
+              <img src="assets/magic-mirror-receipt.webp" alt="品牌形象高级总监姚晟现场体验魔镜生成的即时试穿与搭配小票，含全身AI试穿照、3件单品明细、总价937元与导购条形码" loading="lazy">
+            </a>
+            <figcaption class="cap"><span>NO.SF-261225MDZT · 现场实时出票</span><i>⤢</i></figcaption>
+          </figure>
+          <div class="exhibit-copy">
+            <div class="kicker">LIVE TEST CASE · 实机试穿出票</div>
+            <h3>品牌形象高级总监 姚晟现场实测案例</h3>
+            <p>12 月 25 日现场实机演示中，巴拉巴拉品牌形象部高级总监 <strong>姚晟（Yannick）</strong>当场体验魔镜原型：站定即生成自然还原的全身 AI 上身试穿照，系统同步拆出 3 件关联单品、款号与价格明细，实时打印带条形码的搭配小票。</p>
+            <p>顾客凭小票即可交由导购一键精准拿货试穿，单次交互自然形成整套 3 件连带，同时将真实选款与款号偏好回传后台，为下一季选货提供一手消费依据。</p>
+            <div class="mini cols-3">
+              <div><b>3 件 / ¥937</b><span>单次推荐整套连带</span></div>
+              <div><b>款号 + 条码</b><span>出票即交给导购拿货</span></div>
+              <div><b>选款留痕</b><span>真实偏好反哺下季选货</span></div>
+            </div>
           </div>
         </div>
       </div>
